@@ -18,7 +18,7 @@
     ['Pain', 'Boulangerie', 'pièce'], ['Biscuits', 'Épicerie', 'paquet'],
     // Huiles, sucre, sel, condiments
     ['Huile Dinor 1 L', 'Huiles', 'bouteille'], ['Huile Dinor 5 L', 'Huiles', 'bidon'], ['Huile Dinor 20 L', 'Huiles', 'bidon'],
-    ['Huile de palme', 'Huiles', 'litre'], ['Huile en vrac', 'Huiles', 'litre'], ['Huile d\'arachide 1 L', 'Huiles', 'bouteille'],
+    ['Huile de palme', 'Huiles', 'litre'], ['Huile au détail', 'Huiles', 'litre'], ['Huile d\'arachide 1 L', 'Huiles', 'bouteille'],
     ['Sucre en poudre 1 kg', 'Épicerie', 'paquet'], ['Sucre en poudre 50 kg', 'Épicerie', 'sac'], ['Sucre en morceaux', 'Épicerie', 'boîte'],
     ['Sel', 'Épicerie', 'paquet'], ['Poivre', 'Épicerie', 'sachet'], ['Piment', 'Épicerie', 'sachet'], ['Ail', 'Légumes', 'kg'],
     ['Bouillon Maggi', 'Épicerie', 'boîte'], ['Bouillon Jumbo', 'Épicerie', 'boîte'], ['Bouillon Adja', 'Épicerie', 'boîte'],
@@ -29,12 +29,12 @@
     ['Lait concentré sucré', 'Épicerie', 'boîte'], ['Lait caillé', 'Frais', 'pot'], ['Yaourt', 'Frais', 'pot'],
     ['Café Touba', 'Épicerie', 'paquet'], ['Nescafé', 'Épicerie', 'boîte'], ['Thé vert Ataya', 'Épicerie', 'paquet'], ['Thé Lipton', 'Épicerie', 'boîte'],
     ['Chocolat en poudre', 'Épicerie', 'boîte'], ['Beurre', 'Frais', 'pot'], ['Chocolat à tartiner', 'Épicerie', 'pot'], ['Œufs', 'Frais', 'plateau'],
-    // Vrac (vendu au kilo / au litre : boutons ¼ ½ ¾ et « 💰 Montant » à la vente)
-    ['Lait en poudre au kilo', 'Vrac', 'kg'], ['Café en grains au kilo', 'Vrac', 'kg'], ['Café Touba au kilo', 'Vrac', 'kg'], ['Thé vert au kilo', 'Vrac', 'kg'],
-    ['Sucre au kilo', 'Vrac', 'kg'], ['Sel au kilo', 'Vrac', 'kg'], ['Farine au kilo', 'Vrac', 'kg'], ['Semoule au kilo', 'Vrac', 'kg'], ['Couscous au kilo', 'Vrac', 'kg'],
-    ['Poivre au kilo', 'Vrac', 'kg'], ['Piment au kilo', 'Vrac', 'kg'], ['Gingembre au kilo', 'Vrac', 'kg'], ['Ail au kilo', 'Vrac', 'kg'], ['Clou de girofle au kilo', 'Vrac', 'kg'],
-    ['Haricots secs au kilo', 'Vrac', 'kg'], ['Arachides au kilo', 'Vrac', 'kg'], ['Pâte d\'arachide au kilo', 'Vrac', 'kg'], ['Beurre de karité au kilo', 'Vrac', 'kg'],
-    ['Lessive en poudre au kilo', 'Vrac', 'kg'], ['Charbon au kilo', 'Vrac', 'kg'], ['Vinaigre au litre', 'Vrac', 'litre'], ['Pétrole lampant au litre', 'Vrac', 'litre'], ['Lait caillé au litre', 'Vrac', 'litre'],
+    // Détail (vendu au kilo / au litre : boutons ¼ ½ ¾ et « 💰 Montant » à la vente)
+    ['Lait en poudre au kilo', 'Détail', 'kg'], ['Café en grains au kilo', 'Détail', 'kg'], ['Café Touba au kilo', 'Détail', 'kg'], ['Thé vert au kilo', 'Détail', 'kg'],
+    ['Sucre au kilo', 'Détail', 'kg'], ['Sel au kilo', 'Détail', 'kg'], ['Farine au kilo', 'Détail', 'kg'], ['Semoule au kilo', 'Détail', 'kg'], ['Couscous au kilo', 'Détail', 'kg'],
+    ['Poivre au kilo', 'Détail', 'kg'], ['Piment au kilo', 'Détail', 'kg'], ['Gingembre au kilo', 'Détail', 'kg'], ['Ail au kilo', 'Détail', 'kg'], ['Clou de girofle au kilo', 'Détail', 'kg'],
+    ['Haricots secs au kilo', 'Détail', 'kg'], ['Arachides au kilo', 'Détail', 'kg'], ['Pâte d\'arachide au kilo', 'Détail', 'kg'], ['Beurre de karité au kilo', 'Détail', 'kg'],
+    ['Lessive en poudre au kilo', 'Détail', 'kg'], ['Charbon au kilo', 'Détail', 'kg'], ['Vinaigre au litre', 'Détail', 'litre'], ['Pétrole lampant au litre', 'Détail', 'litre'], ['Lait caillé au litre', 'Détail', 'litre'],
     // Vendu au sachet (boîte ou carton ouvert)
     ['Nescafé sachet', 'Épicerie', 'sachet'], ['Lait Laicran sachet', 'Épicerie', 'sachet'], ['Café Touba sachet', 'Épicerie', 'sachet'],
     // Conserves
