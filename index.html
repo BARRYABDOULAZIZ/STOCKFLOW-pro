@@ -5222,7 +5222,7 @@
   ];
 
   // ===== Suggestions élargies (test : comptes AI_TEST_EMAILS) — inspirées des produits saisis par les commerçants (29/11/2026).
-  // Règle : une MARQUE n'est ajoutée que si elle a été vérifiée sur le web ; sinon on garde le nom générique (jamais de nom inventé). =====
+  // Règle : une MARQUE n'est ajoutée que si elle est vérifiée sur le web OU confirmée par Aziz ; sinon on garde le nom générique (jamais de nom inventé). =====
   // Tailles : GM = grand modèle, MM = moyen modèle, PM = petit modèle. Taper « mayo pm » ou « tomate gm » trouve la bonne taille.
   const suggTailles = (nom, cat, u, t) => (t || ['GM', 'PM']).map(x => [nom + ' ' + x, cat, u]);
   const SUGG_EXTRA = [
@@ -5259,6 +5259,14 @@
     ...suggTailles('Eau de Javel', 'Entretien', 'bouteille'), ['Seau d\'eau de Javel', 'Entretien', 'seau'], ['Balai', 'Entretien', 'pièce'], ['Serpillière', 'Entretien', 'pièce'], ['Raclette', 'Entretien', 'pièce'],
     // Papeterie, divers
     ['Cahier 50 pages', 'Papeterie', 'pièce'], ['Cahier 100 pages', 'Papeterie', 'pièce'], ['Stylo Bic', 'Papeterie', 'pièce'], ['Batterie 12 V', 'Maison', 'pièce'], ['Réchaud', 'Maison', 'pièce'], ['Thermos', 'Maison', 'pièce'], ['Ventilateur', 'Maison', 'pièce'],
+    // Marques confirmées par Aziz (29/11/2026) : connues dans les boutiques même si peu présentes sur internet
+    ...suggTailles('Moutarde Pathial', 'Épicerie', 'pot'), ...suggTailles("Moutarde Marin'Or", 'Épicerie', 'pot'), ...suggTailles('Piment Pathial', 'Épicerie', 'pot'), ["Piment Marin'Or", 'Épicerie', 'bouteille'],
+    ...suggTailles('Vinaigre Kadi', 'Épicerie', 'bouteille'), ...suggTailles('Vinaigre Diarra', 'Épicerie', 'bouteille'), ...suggTailles('Soja Amar', 'Épicerie', 'bouteille'), ['Soja Amar sachet', 'Épicerie', 'sachet'], ['Mayonnaise Amar 2 kg', 'Épicerie', 'pot'],
+    ['Lait Milcore 25 kg', 'Épicerie', 'sac'], ['Lait Paloma 25 kg', 'Épicerie', 'sac'], ['Lait Vilvi 25 kg', 'Épicerie', 'sac'], ['Lait Laito 5 kg', 'Épicerie', 'sac'], ['Lait Milko', 'Épicerie', 'pot'],
+    ['Café Kawsara', 'Épicerie', 'paquet'], ['Café Kawsara 5 kg', 'Épicerie', 'sac'], ...suggTailles('Thé vert blanc', 'Épicerie', 'paquet'), ['Huile Arida 5 L', 'Huiles', 'bidon'],
+    ['Beurre Bocage', 'Frais', 'pot'], ['Beurre Jana', 'Frais', 'pot'], ['Chocolat Chocopain 5 kg', 'Épicerie', 'seau'],
+    ['Jus Lana', 'Boissons', 'bouteille'], ['Boisson VIP ananas', 'Boissons', 'bouteille'], ['Pack d\'eau Bassam', 'Boissons', 'pack'],
+    ['Biscuit Baba', 'Épicerie', 'pièce'], ['Biscuit Bisking', 'Épicerie', 'sachet'], ['Chips Fiesta 25 F', 'Épicerie', 'sachet'], ['Savon Noura', 'Hygiène', 'pièce'], ['Couches Chanceux', 'Hygiène', 'paquet'],
     // Électricité
     ['Ampoule LED 5 W', 'Électricité', 'pièce'], ['Ampoule LED 10 W', 'Électricité', 'pièce'], ['Ampoule LED 15 W', 'Électricité', 'pièce'], ['Ampoule LED 20 W', 'Électricité', 'pièce'], ['Ampoule LED 40 W', 'Électricité', 'pièce'], ...suggTailles('Ampoule LED 3 couleurs', 'Électricité', 'pièce'),
     ['Hublot LED', 'Électricité', 'pièce'], ['Spot LED', 'Électricité', 'pièce'], ['Douille', 'Électricité', 'pièce'], ['Fil électrique 1,5', 'Électricité', 'rouleau'], ['Fil électrique 2,5', 'Électricité', 'rouleau'], ['Câble 0,75', 'Électricité', 'rouleau'],
