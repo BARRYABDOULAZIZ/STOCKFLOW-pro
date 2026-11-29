@@ -62,6 +62,68 @@
     ['Ciment 50 kg', 'Quincaillerie', 'sac'], ['Fer à béton', 'Quincaillerie', 'barre'], ['Clous', 'Quincaillerie', 'kg'], ['Peinture', 'Quincaillerie', 'pot'], ['Cadenas', 'Quincaillerie', 'pièce'],
   ];
 
+  // ===== Suggestions élargies (test : comptes AI_TEST_EMAILS) — inspirées des produits saisis par les commerçants (29/11/2026) =====
+  // Tailles : GM = grand modèle, MM = moyen modèle, PM = petit modèle. Taper « mayo pm » ou « tomate gm » trouve la bonne taille.
+  const suggTailles = (nom, cat, u, t) => (t || ['GM', 'PM']).map(x => [nom + ' ' + x, cat, u]);
+  const SUGG_EXTRA = [
+    // Sauces, condiments (GM / MM / PM)
+    ...suggTailles('Mayonnaise Jadida', 'Épicerie', 'pot', ['GM', 'MM', 'PM']), ['Mayonnaise Jadida tablette', 'Épicerie', 'tablette'], ['Mayonnaise Amar 2 kg', 'Épicerie', 'pot'], ['Mayonnaise 5 kg', 'Épicerie', 'seau'],
+    ...suggTailles('Moutarde Pathial', 'Épicerie', 'pot'), ...suggTailles("Moutarde Marin'Or", 'Épicerie', 'pot'), ['Moutarde 500 g', 'Épicerie', 'pot'],
+    ...suggTailles('Ketchup', 'Épicerie', 'bouteille'), ...suggTailles('Vinaigre Kadi', 'Épicerie', 'bouteille'), ...suggTailles('Vinaigre Diarra', 'Épicerie', 'bouteille'), ['Vinaigre Adja 1 L', 'Épicerie', 'bouteille'],
+    ...suggTailles('Soja Amar', 'Épicerie', 'bouteille'), ['Soja Amar sachet', 'Épicerie', 'sachet'], ...suggTailles('Piment Pathial', 'Épicerie', 'pot'), ["Piment Marin'Or", 'Épicerie', 'bouteille'],
+    ...suggTailles('Tomate Dieg bou Diar', 'Conserves', 'boîte'), ...suggTailles('Tomate Tama', 'Conserves', 'boîte'), ['Tomate Dieg bou Diar 1 kg', 'Conserves', 'boîte'], ['Tomate en sachet', 'Conserves', 'sachet'],
+    ...suggTailles('Petits pois', 'Conserves', 'boîte'), ...suggTailles('Maïs doux', 'Conserves', 'boîte'), ['Cornichons PM', 'Conserves', 'bocal'], ['Thon GM', 'Conserves', 'boîte'], ['Saucisson', 'Conserves', 'pièce'],
+    // Bouillons à la pièce (prix d'1 cube)
+    ['Bouillon Maggi cube', 'Épicerie', 'pièce'], ['Bouillon Maggi tablette', 'Épicerie', 'tablette'], ['Maggi Arôme', 'Épicerie', 'bouteille'], ['Bouillon Jumbo cube', 'Épicerie', 'pièce'], ['Bouillon Jumbo tablette', 'Épicerie', 'tablette'], ['Bouillon Adja cube', 'Épicerie', 'pièce'],
+    // Laits, petit-déjeuner
+    ...suggTailles('Lait Laicran', 'Épicerie', 'sachet'), ...suggTailles('Lait El Dorado pot', 'Épicerie', 'pot'), ...suggTailles('Lait Candia', 'Épicerie', 'sachet', ['GM', 'MM', 'PM']), ['Lait Milko', 'Épicerie', 'pot'], ['Cerelac', 'Épicerie', 'boîte'],
+    ['Lait Laito 5 kg', 'Épicerie', 'sac'], ['Lait Milcore 25 kg', 'Épicerie', 'sac'], ['Lait Paloma 25 kg', 'Épicerie', 'sac'], ['Lait Vilvi 25 kg', 'Épicerie', 'sac'],
+    ['Beurre Jadida 500 g', 'Frais', 'pot'], ['Beurre Bocage', 'Frais', 'pot'], ['Beurre Jana', 'Frais', 'pot'], ['Chocolat Chocopain 5 kg', 'Épicerie', 'seau'],
+    ['Café Kawsara', 'Épicerie', 'paquet'], ['Café Kawsara 5 kg', 'Épicerie', 'sac'], ['Nescafé carton 48', 'Épicerie', 'carton'], ...suggTailles('Thé vert blanc', 'Épicerie', 'paquet'),
+    ['Levure en grains', 'Épicerie', 'paquet'], ['Sucre vanillé', 'Épicerie', 'sachet'], ['Coco râpé', 'Épicerie', 'sachet'], ['Muscade', 'Épicerie', 'sachet'],
+    // Pâtes, céréales, gros sacs
+    ...suggTailles('Spaghetti', 'Épicerie', 'paquet'), ['Macaroni 5 kg', 'Épicerie', 'paquet'], ['Riz Vallée entier 25 kg', 'Céréales', 'sac'], ['Riz Vallée brisé 25 kg', 'Céréales', 'sac'],
+    ['Riz ordinaire 25 kg', 'Céréales', 'sac'], ['Riz ordinaire 50 kg', 'Céréales', 'sac'], ['Sucre importé 50 kg', 'Épicerie', 'sac'], ['Sucre local 50 kg', 'Épicerie', 'sac'], ['Farine 25 kg', 'Céréales', 'sac'],
+    ['Maïs 50 kg', 'Céréales', 'sac'], ['Lentilles 25 kg', 'Légumes secs', 'sac'], ['Oignons importés 25 kg', 'Légumes', 'sac'], ['Sel 25 kg', 'Épicerie', 'sac'], ['Son de blé 40 kg', 'Aliment bétail', 'sac'],
+    ['Aliment démarrage', 'Aliment bétail', 'sac'], ['Aliment croissance', 'Aliment bétail', 'sac'],
+    // Huiles
+    ['Huile Arida 5 L', 'Huiles', 'bidon'], ['Huile 20 L', 'Huiles', 'bidon'], ['Huile 1 L carton', 'Huiles', 'carton'],
+    // Boissons
+    ...suggTailles('Tampico', 'Boissons', 'bouteille'), ['Tampico sachet', 'Boissons', 'sachet'], ['Jus Lana', 'Boissons', 'bouteille'], ['Canette Pressea', 'Boissons', 'canette'], ['Boisson VIP ananas', 'Boissons', 'bouteille'], ['Pack d\'eau Bassam', 'Boissons', 'pack'],
+    // Biscuits, confiseries
+    ['Biscuit Baba', 'Épicerie', 'pièce'], ['Biscuit Bisko', 'Épicerie', 'pièce'], ['Biscuit Bisking', 'Épicerie', 'sachet'], ['Bonbons 50 F', 'Épicerie', 'paquet'], ['Bonbons 100 F', 'Épicerie', 'paquet'],
+    ['Chips Fiesta 25 F', 'Épicerie', 'sachet'], ...suggTailles('Chips Potato', 'Épicerie', 'sachet'), ['Crax chips', 'Épicerie', 'sachet'], ['Chewing-gum Hollywood', 'Épicerie', 'pièce'],
+    // Hygiène, entretien
+    ...suggTailles('Savon Madar', 'Hygiène', 'pièce'), ['Madar en poudre 1 kg', 'Entretien', 'paquet'], ['Savon Noura', 'Hygiène', 'pièce'], ['Savon Dove', 'Hygiène', 'pièce'], ['Mouchoirs', 'Hygiène', 'paquet'],
+    ...suggTailles('Couches Softcare', 'Hygiène', 'paquet', ['GM', 'MM', 'PM']), ['Serviettes Softcare', 'Hygiène', 'paquet'], ['Couches Chanceux', 'Hygiène', 'paquet'],
+    ...suggTailles('Eau de Javel', 'Entretien', 'bouteille'), ['Seau d\'eau de Javel', 'Entretien', 'seau'], ['Balai', 'Entretien', 'pièce'], ['Serpillière', 'Entretien', 'pièce'], ['Raclette', 'Entretien', 'pièce'],
+    // Papeterie, divers
+    ['Cahier 50 pages', 'Papeterie', 'pièce'], ['Cahier 100 pages', 'Papeterie', 'pièce'], ['Stylo Bic', 'Papeterie', 'pièce'], ['Batterie 12 V', 'Maison', 'pièce'], ['Réchaud', 'Maison', 'pièce'], ['Thermos', 'Maison', 'pièce'], ['Ventilateur', 'Maison', 'pièce'],
+    // Électricité
+    ['Ampoule LED 5 W', 'Électricité', 'pièce'], ['Ampoule LED 10 W', 'Électricité', 'pièce'], ['Ampoule LED 15 W', 'Électricité', 'pièce'], ['Ampoule LED 20 W', 'Électricité', 'pièce'], ['Ampoule LED 40 W', 'Électricité', 'pièce'], ...suggTailles('Ampoule LED 3 couleurs', 'Électricité', 'pièce'),
+    ['Hublot LED', 'Électricité', 'pièce'], ['Spot LED', 'Électricité', 'pièce'], ['Douille', 'Électricité', 'pièce'], ['Fil électrique 1,5', 'Électricité', 'rouleau'], ['Fil électrique 2,5', 'Électricité', 'rouleau'], ['Câble 0,75', 'Électricité', 'rouleau'],
+    ['Disjoncteur 10/30', 'Électricité', 'pièce'], ['Disjoncteur 30/60', 'Électricité', 'pièce'], ['Coffret disjoncteurs 2 rangées', 'Électricité', 'pièce'], ['Coffret disjoncteurs 4 rangées', 'Électricité', 'pièce'], ['Coffret disjoncteurs 6 rangées', 'Électricité', 'pièce'],
+    ['Interrupteur simple', 'Électricité', 'pièce'], ['Interrupteur double', 'Électricité', 'pièce'], ['Interrupteur va-et-vient', 'Électricité', 'pièce'], ['Prise de terre', 'Électricité', 'pièce'], ['Multiprise', 'Électricité', 'pièce'],
+    ['Rallonge 10 m', 'Électricité', 'pièce'], ['Rallonge 25 m', 'Électricité', 'pièce'], ['Chevilles N6', 'Électricité', 'paquet'], ['Chevilles N8', 'Électricité', 'paquet'], ['Chevilles N10', 'Électricité', 'paquet'], ['Télérupteur', 'Électricité', 'pièce'],
+    // Plomberie
+    ['Tuyau PVC 32', 'Plomberie', 'barre'], ['Tuyau PVC 40', 'Plomberie', 'barre'], ['Tuyau PVC 63', 'Plomberie', 'barre'], ['Tuyau PVC 75', 'Plomberie', 'barre'], ['Tuyau PVC 100', 'Plomberie', 'barre'], ['Tuyau PVC 110', 'Plomberie', 'barre'], ['Tuyau PVC 125', 'Plomberie', 'barre'],
+    ['Coude PVC 32', 'Plomberie', 'pièce'], ['Coude PVC 40', 'Plomberie', 'pièce'], ['Coude PVC 63', 'Plomberie', 'pièce'], ['Coude PVC 75', 'Plomberie', 'pièce'], ['Coude PVC 110', 'Plomberie', 'pièce'], ['Té PVC 40', 'Plomberie', 'pièce'], ['Té PVC 63', 'Plomberie', 'pièce'], ['Té PVC 110', 'Plomberie', 'pièce'],
+    ['Réducteur PVC 110/63', 'Plomberie', 'pièce'], ['Tuyau PEX 16/20', 'Plomberie', 'rouleau'], ['Coude PEX 16/20', 'Plomberie', 'pièce'], ['Té PEX 16/20', 'Plomberie', 'pièce'], ['Manchon PEX 16/20', 'Plomberie', 'pièce'],
+    ['Robinet', 'Plomberie', 'pièce'], ['Robinet lavabo', 'Plomberie', 'pièce'], ['Robinet équerre', 'Plomberie', 'pièce'], ['Vanne 1/2', 'Plomberie', 'pièce'], ['Vanne 3/4', 'Plomberie', 'pièce'], ['Flexible douche', 'Plomberie', 'pièce'], ['Flexible lavabo', 'Plomberie', 'pièce'], ['Flexible WC', 'Plomberie', 'pièce'],
+    ...suggTailles('Mécanisme de chasse', 'Plomberie', 'pièce'), ['Siphon de sol', 'Plomberie', 'pièce'], ['Colle PVC', 'Plomberie', 'pot'], ['Colle silicone', 'Quincaillerie', 'tube'], ['Lavabo', 'Plomberie', 'pièce'], ['Évier', 'Plomberie', 'pièce'],
+    ['WC chaise anglaise', 'Plomberie', 'pièce'], ['WC turc', 'Plomberie', 'pièce'], ['Colonne de douche', 'Plomberie', 'pièce'], ['Réservoir d\'eau 1000 L', 'Plomberie', 'pièce'], ['Réservoir d\'eau 2000 L', 'Plomberie', 'pièce'],
+    // Peinture, outillage, construction
+    ['Pinceau N50', 'Peinture', 'pièce'], ['Pinceau N70', 'Peinture', 'pièce'], ...suggTailles('Rouleau de peinture', 'Peinture', 'pièce'), ['Peinture à eau', 'Peinture', 'seau'], ['Peinture à huile', 'Peinture', 'pot'], ['Bombe de peinture', 'Peinture', 'pièce'],
+    ['Marteau', 'Quincaillerie', 'pièce'], ['Tournevis', 'Quincaillerie', 'pièce'], ['Pince', 'Quincaillerie', 'pièce'], ['Tenaille', 'Quincaillerie', 'pièce'], ['Clé à molette', 'Quincaillerie', 'pièce'], ...suggTailles('Clé à griffe', 'Quincaillerie', 'pièce'),
+    ['Scie à main', 'Quincaillerie', 'pièce'], ['Disque à couper', 'Quincaillerie', 'pièce'], ['Disque à meuler', 'Quincaillerie', 'pièce'], ['Meuleuse', 'Quincaillerie', 'pièce'], ['Perceuse', 'Quincaillerie', 'pièce'], ['Visseuse', 'Quincaillerie', 'pièce'],
+    ['Mètre ruban 3 m', 'Quincaillerie', 'pièce'], ['Mètre ruban 5 m', 'Quincaillerie', 'pièce'], ['Mètre ruban 8 m', 'Quincaillerie', 'pièce'], ['Niveau', 'Quincaillerie', 'pièce'], ['Pelle', 'Quincaillerie', 'pièce'], ['Brouette', 'Quincaillerie', 'pièce'],
+    ['Gants de travail', 'Quincaillerie', 'paire'], ['Chaussures de sécurité', 'Quincaillerie', 'paire'], ['Serrure', 'Quincaillerie', 'pièce'], ['Tôle', 'Quincaillerie', 'feuille'], ['Fer à béton 6', 'Quincaillerie', 'barre'], ['Fer à béton 8', 'Quincaillerie', 'barre'],
+    ['Fer à béton 10', 'Quincaillerie', 'barre'], ['Fer à béton 12', 'Quincaillerie', 'barre'], ['Carreaux 30×30', 'Quincaillerie', 'carton'], ['Carreaux 40×40', 'Quincaillerie', 'carton'], ['Carreaux 60×60', 'Quincaillerie', 'carton'], ['Contreplaqué', 'Quincaillerie', 'feuille'],
+  ];
+  // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
+  const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
+  function suggCatalogue() { return window.BB_TEST ? SUGG_ALL : SUGG_CATALOGUE; }
+
   const suggNorm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const suggWords = (n) => n.split(' ').filter(Boolean);
   // Initiales des mots importants : « Huile Dinor 5 L » → « hd », « Lait en poudre 400 g » → « lp »
@@ -88,7 +150,7 @@
       const s = suggScore(n, q); if (!s) return;
       seen.add(n); out.push({ type: 'stock', nom: p.nom, ref: p.ref, categorie: p.categorie || '', unite: p.unite || '', score: s + 10 });
     });
-    SUGG_CATALOGUE.forEach(([nom, categorie, unite]) => {
+    suggCatalogue().forEach(([nom, categorie, unite]) => {
       const n = suggNorm(nom); if (seen.has(n)) return;
       const s = suggScore(n, q); if (!s) return;
       out.push({ type: 'cat', nom, categorie, unite, score: s });
