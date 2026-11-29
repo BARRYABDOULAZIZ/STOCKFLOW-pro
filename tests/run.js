@@ -616,13 +616,13 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
       aiAskOk = false; expRefresh(); res.flag = EXP_POUR_TOUS;
       res.cache = document.getElementById('p-exp-box').style.display === 'none';
       state.products = [];
-      resetProductForm(); val('p-ref', 'LAIT1'); val('p-nom', 'Lait'); val('p-stock', '5'); val('p-expiration', plus(10));
+      resetProductForm(); val('p-ref', 'LAIT1'); val('p-nom', 'Lait'); val('p-stock', '5'); val('p-prixachat', '500'); val('p-prixvente', '700'); val('p-expiration', plus(10));
       document.getElementById('btnAddProduct').click(); await wait();
       res.horsTest = writes.some(hasExp);
       // 2) Compte de test : champ visible, date enregistrée
       aiAskOk = true; expRefresh(); writes.length = 0;
       res.visible = document.getElementById('p-exp-box').style.display !== 'none';
-      resetProductForm(); val('p-ref', 'LAIT2'); val('p-nom', 'Lait 2'); val('p-stock', '5'); val('p-expiration', plus(10));
+      resetProductForm(); val('p-ref', 'LAIT2'); val('p-nom', 'Lait 2'); val('p-stock', '5'); val('p-prixachat', '500'); val('p-prixvente', '700'); val('p-expiration', plus(10));
       document.getElementById('btnAddProduct').click(); await wait();
       res.ajout = writes.filter(hasExp).map(w => w[2].dateExpiration);
       res.colonne = toDbRow('produits', { dateExpiration: '2027-01-31' });
@@ -838,6 +838,33 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
       return res; })()`);
     eq([r.ok, r.perte, r.cher, r.zero], [[], ['perte'], ['cher'], ['zero']], 'anomalies détectées');
     eq([r.blocked, r.ask, r.saved, r.free], [0, true, 1, 1], '[écritures avant confirmation, bouton de confirmation, vente après confirmation, vente sans test]');
+    eq(p.errors, [], 'erreurs');
+    await p.close2();
+  });
+
+  await test('Contrôle anti-erreur des produits : erreurs manifestes bloquées, cas douteux confirmés, carte Accueil', async () => {
+    const p = await open(browser);
+    const r = await p.app(`(async () => { document.getElementById('loginOverlay').style.display = 'none'; document.querySelector('[data-tab="produits"]').click();
+      const k = (a, v, s) => { const x = pfProblems({ prixAchat: a, prixVente: v, stock: s }, 'sac'); return [x.block.length, x.warn.length]; };
+      const res = { sucre: k(27500, 4650, 1), riz: k(10800, 12500, 5530), tidiane: k(6, 1000, 3000), sansPrix: k(0, 0, 1), moutarde: k(1100, 5400, 20), maggi: k(18, 50, 92), ok: k(9000, 11500, 25) };
+      const writes = []; window.logAction = () => {};
+      state.db = { doc: (path) => ({ set: async (v) => writes.push(path), update: async () => writes.push(path) }), collection: (c) => ({ doc: (id) => ({ set: async () => writes.push(c + '/' + id) }) }), queueStock: async () => 0 };
+      state.products = [];
+      const val = (id, v) => { document.getElementById(id).value = v; };
+      const wait = () => new Promise(r => setTimeout(r, 150));
+      resetProductForm(); val('p-ref', 'SUC'); val('p-nom', 'Sucre'); val('p-stock', '1'); val('p-prixachat', '27500'); val('p-prixvente', '4650');
+      document.getElementById('btnAddProduct').click(); await wait();
+      res.bloque = writes.length; res.cadre = (document.getElementById('pfBlockBox') || {}).style ? document.getElementById('pfBlockBox').style.display !== 'none' : false;
+      val('p-prixvente', '30000'); document.getElementById('btnAddProduct').click(); await wait();
+      res.passe = writes.length;
+      state.products = [{ id: 'r', ref: 'RIZ', nom: 'Riz', stock: 5530, prixAchat: 10800, prixVente: 12500, seuil: 5 }, { id: 'm', ref: 'MOU', nom: 'Moutarde', stock: 3000, prixAchat: 6, prixVente: 1000, seuil: 5 }];
+      heroSansPrixRender([], []);
+      res.carte = (document.getElementById('heroSansPrix') || { textContent: '' }).textContent;
+      return res; })()`);
+    eq([r.sucre, r.riz, r.tidiane, r.sansPrix], [[1, 0], [1, 0], [1, 0], [1, 0]], 'erreurs manifestes bloquées');
+    eq([r.moutarde, r.maggi, r.ok], [[0, 1], [0, 1], [0, 0]], 'cas douteux à confirmer, cas normal libre');
+    eq([r.bloque, r.cadre, r.passe > 0], [0, true, true], '[écritures si bloqué, cadre rouge, enregistré après correction]');
+    eq([/quantité énorme/.test(r.carte), /prix impossible/.test(r.carte)], [true, true], 'carte Accueil');
     eq(p.errors, [], 'erreurs');
     await p.close2();
   });
