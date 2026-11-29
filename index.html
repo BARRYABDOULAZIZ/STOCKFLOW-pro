@@ -8557,7 +8557,7 @@
     let box = document.getElementById('pfBlockBox');
     const btn = document.getElementById('btnAddProduct');
     if (!msgs || !msgs.length) { if (box) box.style.display = 'none'; return; }
-    if (!box) { if (!btn) return; box = document.createElement('div'); box.id = 'pfBlockBox'; box.className = 'achat-warn'; box.style.margin = '10px 0'; btn.insertAdjacentElement('beforebegin', box); }
+    if (!box) { if (!btn) return; box = document.createElement('div'); box.id = 'pfBlockBox'; box.className = 'achat-warn'; box.style.margin = '10px 0'; (btn.parentElement || btn).insertAdjacentElement('beforebegin', box); }   // au-dessus de la rangée de boutons (pleine largeur)
     box.innerHTML = '<b>✋ ' + escapeHtml(tr('Impossible d\'enregistrer : corrige d\'abord')) + '</b>' + msgs.map(m => '<div style="margin-top:6px">' + escapeHtml(m) + '</div>').join('');
     box.style.display = '';
     toast(tr('Corrige l\'erreur avant d\'enregistrer.'));
