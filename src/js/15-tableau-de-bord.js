@@ -102,12 +102,17 @@
     const row = document.getElementById('dashboardHeroRow'); if (!row) return;
     let box = document.getElementById('heroSansPrix');
     list = list || []; perte = perte || [];
-    if (!list.length && !perte.length) { if (box) box.style.display = 'none'; return; }
+    let bad = { fou: [], gros: [] }; try { bad = pfBadProducts(); } catch (e) {}
+    if (!list.length && !perte.length && !bad.fou.length && !bad.gros.length) { if (box) box.style.display = 'none'; return; }
     if (!box) { box = document.createElement('div'); box.id = 'heroSansPrix'; box.className = 'hero-warn'; row.insertAdjacentElement('afterend', box); }
     const noms = (l) => l.slice(0, 3).map(p => escapeHtml(p.nom || '?')).join(', ') + (l.length > 3 ? '…' : '');
     let h = '';
     if (perte.length) h += '<div>🔴 <b>' + perte.length + ' ' + escapeHtml(tr(perte.length > 1 ? 'produits achetés plus cher que leur prix de vente' : 'produit acheté plus cher que son prix de vente')) + '</b> (' + noms(perte) + '). ' + escapeHtml(tr("Prix TOTAL tapé au lieu du prix d'une unité ?")) + ' <button type="button" class="btn-hw" data-hw="perte">✏️ ' + escapeHtml(tr('Corriger')) + '</button></div>';
     if (list.length) h += '<div' + (perte.length ? ' style="margin-top:8px"' : '') + '>⚠️ <b>' + list.length + ' ' + escapeHtml(tr(list.length > 1 ? 'produits sans prix de vente' : 'produit sans prix de vente')) + '</b> (' + noms(list) + ') : ' + escapeHtml(tr('pas comptés dans le bénéfice.')) + ' <button type="button" class="btn-hw" data-hw="prix">✏️ ' + escapeHtml(tr('Mettre le prix')) + '</button></div>';
+    const mt = () => (h ? ' style="margin-top:8px"' : '');
+    if (bad.gros.length) h += '<div' + mt() + '>🔴 <b>' + bad.gros.length + ' ' + escapeHtml(tr(bad.gros.length > 1 ? 'produits avec une quantité énorme' : 'produit avec une quantité énorme')) + '</b> (' + noms(bad.gros) + ') : ' + escapeHtml(tr('ton montant investi est faux.')) + ' <button type="button" class="btn-hw" data-hw="gros">✏️ ' + escapeHtml(tr('Corriger')) + '</button></div>';
+    if (bad.fou.length) h += '<div' + mt() + '>🔴 <b>' + bad.fou.length + ' ' + escapeHtml(tr(bad.fou.length > 1 ? 'produits avec un prix impossible' : 'produit avec un prix impossible')) + '</b> (' + noms(bad.fou) + ') : ' + escapeHtml(tr('vendu plus de 5 fois son prix d\'achat.')) + ' <button type="button" class="btn-hw" data-hw="fou">✏️ ' + escapeHtml(tr('Corriger')) + '</button></div>';
     box.innerHTML = h; box.style.display = '';
-    box.querySelectorAll('.btn-hw').forEach(b => b.onclick = () => { const p0 = (b.dataset.hw === 'perte' ? perte : list)[0]; const t = document.querySelector('nav.tabs button[data-tab="produits"]'); if (t) t.click(); setTimeout(() => { try { startEditProduct(p0.id); } catch (e) { console.error(e); } }, 120); });
+    const lists = { perte, prix: list, fou: bad.fou, gros: bad.gros };
+    box.querySelectorAll('.btn-hw').forEach(b => b.onclick = () => { const p0 = (lists[b.dataset.hw] || list)[0]; if (!p0) return; const t = document.querySelector('nav.tabs button[data-tab="produits"]'); if (t) t.click(); setTimeout(() => { try { startEditProduct(p0.id); if (pfCheckOn()) { const pb = pfProblems(p0); if (pb.block.length) pfShowBlock(pb.block, pb.field); } } catch (e) { console.error(e); } }, 120); });
   }

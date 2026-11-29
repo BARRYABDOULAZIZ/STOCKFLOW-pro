@@ -74,6 +74,7 @@
 
   function resetProductForm() {
     try { suggAuto = null; suggStockNom = null; } catch (e) {}
+    try { pfShowBlock([]); } catch (e) {}
     editingId = null;
     autofilledRef = null;
     ['p-ref','p-nom','p-barcode','p-fournisseur','p-categorie','p-emplacement','p-unite','p-expiration'].forEach(id => document.getElementById(id).value = '');
@@ -131,6 +132,23 @@
     if (!ref) { toast('La référence est obligatoire.'); return; }
     if (!nom) { toast('Le nom est obligatoire.'); return; }
     if (!state.db) { toast('Connexion non disponible — réessaie dans un instant.'); return; }
+
+    // Contrôle anti-erreur (test) : erreur manifeste = bloqué ; cas douteux = confirmation
+    if (pfCheckOn()) {
+      let fin = { stock: stockInput, prixAchat, prixVente };
+      if (!editingId) {
+        const ex = state.products.find(p => p.ref === ref);
+        if (ex) fin = {
+          stock: (Number(ex.stock) || 0) + stockInput,
+          prixAchat: document.getElementById('p-prixachat').value !== '' ? prixAchat : Number(ex.prixAchat) || 0,
+          prixVente: document.getElementById('p-prixvente').value !== '' ? prixVente : Number(ex.prixVente) || 0,
+        };
+      }
+      const pb = pfProblems(fin, unite);
+      if (pb.block.length) { pfShowBlock(pb.block, pb.field); return; }
+      pfShowBlock([]);
+      if (pb.warn.length && !confirm('⚠️ ' + nom + '\n\n' + pb.warn.join('\n\n') + '\n\n' + tr("OK = c'est juste, enregistrer\nAnnuler = je corrige"))) return;
+    }
 
     try {
       if (editingId) {
@@ -191,6 +209,50 @@
 
 
 
+
+  // ================= Contrôle anti-erreur à l'ajout / la modification (test : comptes AI_TEST_EMAILS) =================
+  // Erreurs manifestes (bloquées) : pas de prix de vente, vente à perte, vente > 5 × l'achat, stock d'un produit > 20 millions FCFA.
+  // Cas douteux (à confirmer) : vente entre 2 et 5 × l'achat, stock d'un produit entre 5 et 20 millions FCFA.
+  // Les seuils sont en FCFA et convertis pour les autres monnaies (valeurs approchées).
+  const PF_RATE = { XOF: 1, GNF: 14.3, GMD: 0.12, MRU: 0.066 };
+  function pfCheckOn() { return !!window.BB_TEST; }
+  function pfRate() { try { return PF_RATE[curCode()] || 1; } catch (e) { return 1; } }
+  function pfNb(n) { return Math.round(Number(n) || 0).toLocaleString('fr-FR'); }
+  function pfProblems(p, unite) {
+    const a = Number(p.prixAchat) || 0, v = Number(p.prixVente) || 0, s = Number(p.stock) || 0, r = pfRate();
+    const u = String(unite || p.unite || '').trim() || tr('pièce');
+    const block = [], warn = []; let field = null;
+    if (!(v > 0)) { block.push('🏷️ ' + tr('Il manque le prix de vente') + ' : ' + tr('combien tu vends 1') + ' ' + u + ' ?'); field = field || 'p-prixvente'; }
+    else if (a > 0 && a > v) { block.push('🔴 ' + tr('Tu vendrais à perte') + ' : ' + tr('acheté') + ' ' + euros(a) + ', ' + tr('vendu') + ' ' + euros(v) + '. ' + tr('Les 2 prix doivent être pour 1') + ' ' + u + ' (' + tr('pas le prix du carton ou du sac') + ').'); field = field || 'p-prixachat'; }
+    else if (a > 0 && v > 5 * a) { block.push('🔴 ' + tr('Prix impossible') + ' : ' + tr('acheté') + ' ' + euros(a) + ', ' + tr('vendu') + ' ' + euros(v) + ' (' + Math.round(v / a) + ' ' + tr('fois plus cher') + '). ' + tr("Tu as sûrement mélangé le prix d'un carton et celui d'une pièce.")); field = field || 'p-prixvente'; }
+    else if (a > 0 && v > 2 * a) warn.push('📈 ' + tr('Tu le vends') + ' ' + (Math.round(v / a * 10) / 10).toLocaleString('fr-FR') + ' ' + tr("fois le prix d'achat") + ' (' + euros(a) + ' → ' + euros(v) + '). ' + tr('Les 2 prix sont bien pour 1') + ' ' + u + ' ?');
+    const val = s * (a > 0 ? a : v);
+    if (val > 20e6 * r) { block.push('🔴 ' + tr('Quantité à vérifier') + ' : ' + pfNb(s) + ' ' + u + ' × ' + euros(a > 0 ? a : v) + ' = ' + euros(val) + '. ' + tr("C'est beaucoup trop pour un seul produit.")); field = field || 'p-stock'; }
+    else if (val > 5e6 * r) warn.push('📦 ' + tr('Ce produit représente') + ' ' + euros(val) + ' ' + tr('de stock') + ' (' + pfNb(s) + ' ' + u + '). ' + tr("C'est bien ça ?"));
+    return { block, warn, field };
+  }
+  function pfShowBlock(msgs, field) {
+    let box = document.getElementById('pfBlockBox');
+    const btn = document.getElementById('btnAddProduct');
+    if (!msgs || !msgs.length) { if (box) box.style.display = 'none'; return; }
+    if (!box) { if (!btn) return; box = document.createElement('div'); box.id = 'pfBlockBox'; box.className = 'achat-warn'; box.style.margin = '10px 0'; btn.insertAdjacentElement('beforebegin', box); }
+    box.innerHTML = '<b>✋ ' + escapeHtml(tr('Impossible d\'enregistrer : corrige d\'abord')) + '</b>' + msgs.map(m => '<div style="margin-top:6px">' + escapeHtml(m) + '</div>').join('');
+    box.style.display = '';
+    toast(tr('Corrige l\'erreur avant d\'enregistrer.'));
+    const f = field && document.getElementById(field);
+    if (f) { try { f.focus(); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+  }
+  // Produits déjà enregistrés avec une erreur manifeste (carte de l'Accueil) — hors « sans prix » et « perte », déjà signalés
+  function pfBadProducts() {
+    if (!pfCheckOn()) return { fou: [], gros: [] };
+    const r = pfRate(), fou = [], gros = [];
+    (state.products || []).forEach(p => {
+      const a = Number(p.prixAchat) || 0, v = Number(p.prixVente) || 0, s = Number(p.stock) || 0;
+      if (a > 0 && v > 5 * a) fou.push(p);
+      if (s * (a > 0 ? a : v) > 20e6 * r) gros.push(p);
+    });
+    return { fou, gros };
+  }
 
   // ================= Formulaire « Ajouter un produit » simplifié (pour tous) =================
   // 4 questions visibles (produit, combien, achat, vente) ; tout le reste rangé dans « ➕ Plus de détails ».
