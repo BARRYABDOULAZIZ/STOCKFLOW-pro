@@ -62,7 +62,7 @@
     ['Ciment 50 kg', 'Quincaillerie', 'sac'], ['Fer à béton', 'Quincaillerie', 'barre'], ['Clous', 'Quincaillerie', 'kg'], ['Peinture', 'Quincaillerie', 'pot'], ['Cadenas', 'Quincaillerie', 'pièce'],
   ];
 
-  // ===== Suggestions élargies (test : comptes AI_TEST_EMAILS) — inspirées des produits saisis par les commerçants (29/11/2026).
+  // ===== Suggestions élargies (pour tous depuis le 29/11/2026) — inspirées des produits saisis par les commerçants (29/11/2026).
   // Règle : une MARQUE n'est ajoutée que si elle est vérifiée sur le web OU confirmée par Aziz ; sinon on garde le nom générique (jamais de nom inventé). =====
   // Tailles : GM = grand modèle, MM = moyen modèle, PM = petit modèle. Taper « mayo pm » ou « tomate gm » trouve la bonne taille.
   const suggTailles = (nom, cat, u, t) => (t || ['GM', 'PM']).map(x => [nom + ' ' + x, cat, u]);
@@ -131,7 +131,7 @@
   ];
   // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
   const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
-  function suggCatalogue() { return window.BB_TEST ? SUGG_ALL : SUGG_CATALOGUE; }
+  function suggCatalogue() { return SUGG_ALL; }   // ouvert à tous les commerçants (29/11/2026)
 
   const suggNorm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const suggWords = (n) => n.split(' ').filter(Boolean);

@@ -210,12 +210,12 @@
 
 
 
-  // ================= Contrôle anti-erreur à l'ajout / la modification (test : comptes AI_TEST_EMAILS) =================
+  // ================= Contrôle anti-erreur à l'ajout / la modification (pour tous depuis le 29/11/2026) =================
   // Erreurs manifestes (bloquées) : pas de prix de vente, vente à perte, vente > 5 × l'achat, stock d'un produit > 20 millions FCFA.
   // Cas douteux (à confirmer) : vente entre 2 et 5 × l'achat, stock d'un produit entre 5 et 20 millions FCFA.
   // Les seuils sont en FCFA et convertis pour les autres monnaies (valeurs approchées).
   const PF_RATE = { XOF: 1, GNF: 14.3, GMD: 0.12, MRU: 0.066 };
-  function pfCheckOn() { return !!window.BB_TEST; }
+  function pfCheckOn() { return true; }   // ouvert à tous les commerçants (29/11/2026)
   function pfRate() { try { return PF_RATE[curCode()] || 1; } catch (e) { return 1; } }
   function pfNb(n) { return Math.round(Number(n) || 0).toLocaleString('fr-FR'); }
   function pfProblems(p, unite) {
