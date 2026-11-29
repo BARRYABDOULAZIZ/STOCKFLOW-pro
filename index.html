@@ -5221,24 +5221,25 @@
     ['Ciment 50 kg', 'Quincaillerie', 'sac'], ['Fer à béton', 'Quincaillerie', 'barre'], ['Clous', 'Quincaillerie', 'kg'], ['Peinture', 'Quincaillerie', 'pot'], ['Cadenas', 'Quincaillerie', 'pièce'],
   ];
 
-  // ===== Suggestions élargies (test : comptes AI_TEST_EMAILS) — inspirées des produits saisis par les commerçants (29/11/2026) =====
+  // ===== Suggestions élargies (test : comptes AI_TEST_EMAILS) — inspirées des produits saisis par les commerçants (29/11/2026).
+  // Règle : une MARQUE n'est ajoutée que si elle a été vérifiée sur le web ; sinon on garde le nom générique (jamais de nom inventé). =====
   // Tailles : GM = grand modèle, MM = moyen modèle, PM = petit modèle. Taper « mayo pm » ou « tomate gm » trouve la bonne taille.
   const suggTailles = (nom, cat, u, t) => (t || ['GM', 'PM']).map(x => [nom + ' ' + x, cat, u]);
   const SUGG_EXTRA = [
     // Sauces, condiments (GM / MM / PM)
-    ...suggTailles('Mayonnaise Jadida', 'Épicerie', 'pot', ['GM', 'MM', 'PM']), ['Mayonnaise Jadida tablette', 'Épicerie', 'tablette'], ['Mayonnaise Amar 2 kg', 'Épicerie', 'pot'], ['Mayonnaise 5 kg', 'Épicerie', 'seau'],
-    ...suggTailles('Moutarde Pathial', 'Épicerie', 'pot'), ...suggTailles("Moutarde Marin'Or", 'Épicerie', 'pot'), ['Moutarde 500 g', 'Épicerie', 'pot'],
-    ...suggTailles('Ketchup', 'Épicerie', 'bouteille'), ...suggTailles('Vinaigre Kadi', 'Épicerie', 'bouteille'), ...suggTailles('Vinaigre Diarra', 'Épicerie', 'bouteille'), ['Vinaigre Adja 1 L', 'Épicerie', 'bouteille'],
-    ...suggTailles('Soja Amar', 'Épicerie', 'bouteille'), ['Soja Amar sachet', 'Épicerie', 'sachet'], ...suggTailles('Piment Pathial', 'Épicerie', 'pot'), ["Piment Marin'Or", 'Épicerie', 'bouteille'],
+    ...suggTailles('Mayonnaise Jadida', 'Épicerie', 'pot', ['GM', 'MM', 'PM']), ['Mayonnaise Jadida tablette', 'Épicerie', 'tablette'], ['Mayonnaise 2 kg', 'Épicerie', 'pot'], ['Mayonnaise 5 kg', 'Épicerie', 'seau'],
+    ...suggTailles('Moutarde', 'Épicerie', 'pot'), ['Moutarde 500 g', 'Épicerie', 'pot'],
+    ...suggTailles('Ketchup', 'Épicerie', 'bouteille'), ...suggTailles('Vinaigre', 'Épicerie', 'bouteille'), ['Vinaigre 1 L', 'Épicerie', 'bouteille'],
+    ...suggTailles('Sauce soja', 'Épicerie', 'bouteille'), ['Sauce soja sachet', 'Épicerie', 'sachet'], ...suggTailles('Piment en pot', 'Épicerie', 'pot'), ['Piment en bouteille', 'Épicerie', 'bouteille'],
     ...suggTailles('Tomate Dieg bou Diar', 'Conserves', 'boîte'), ...suggTailles('Tomate Tama', 'Conserves', 'boîte'), ['Tomate Dieg bou Diar 1 kg', 'Conserves', 'boîte'], ['Tomate en sachet', 'Conserves', 'sachet'],
     ...suggTailles('Petits pois', 'Conserves', 'boîte'), ...suggTailles('Maïs doux', 'Conserves', 'boîte'), ['Cornichons PM', 'Conserves', 'bocal'], ['Thon GM', 'Conserves', 'boîte'], ['Saucisson', 'Conserves', 'pièce'],
     // Bouillons à la pièce (prix d'1 cube)
     ['Bouillon Maggi cube', 'Épicerie', 'pièce'], ['Bouillon Maggi tablette', 'Épicerie', 'tablette'], ['Maggi Arôme', 'Épicerie', 'bouteille'], ['Bouillon Jumbo cube', 'Épicerie', 'pièce'], ['Bouillon Jumbo tablette', 'Épicerie', 'tablette'], ['Bouillon Adja cube', 'Épicerie', 'pièce'],
     // Laits, petit-déjeuner
-    ...suggTailles('Lait Laicran', 'Épicerie', 'sachet'), ...suggTailles('Lait El Dorado pot', 'Épicerie', 'pot'), ...suggTailles('Lait Candia', 'Épicerie', 'sachet', ['GM', 'MM', 'PM']), ['Lait Milko', 'Épicerie', 'pot'], ['Cerelac', 'Épicerie', 'boîte'],
-    ['Lait Laito 5 kg', 'Épicerie', 'sac'], ['Lait Milcore 25 kg', 'Épicerie', 'sac'], ['Lait Paloma 25 kg', 'Épicerie', 'sac'], ['Lait Vilvi 25 kg', 'Épicerie', 'sac'],
-    ['Beurre Jadida 500 g', 'Frais', 'pot'], ['Beurre Bocage', 'Frais', 'pot'], ['Beurre Jana', 'Frais', 'pot'], ['Chocolat Chocopain 5 kg', 'Épicerie', 'seau'],
-    ['Café Kawsara', 'Épicerie', 'paquet'], ['Café Kawsara 5 kg', 'Épicerie', 'sac'], ['Nescafé carton 48', 'Épicerie', 'carton'], ...suggTailles('Thé vert blanc', 'Épicerie', 'paquet'),
+    ...suggTailles('Lait Laicran', 'Épicerie', 'sachet'), ...suggTailles('Lait concentré El Dorado', 'Épicerie', 'boîte'), ...suggTailles('Lait Candia', 'Épicerie', 'sachet', ['GM', 'MM', 'PM']), ['Cerelac', 'Épicerie', 'boîte'],
+    ['Lait en poudre 5 kg', 'Épicerie', 'sac'], ['Lait en poudre 25 kg', 'Épicerie', 'sac'],
+    ['Beurre Jadida 500 g', 'Frais', 'pot'], ['Chocolat à tartiner 5 kg', 'Épicerie', 'seau'],
+    ['Café Touba 5 kg', 'Épicerie', 'sac'], ['Nescafé carton 48', 'Épicerie', 'carton'],
     ['Levure en grains', 'Épicerie', 'paquet'], ['Sucre vanillé', 'Épicerie', 'sachet'], ['Coco râpé', 'Épicerie', 'sachet'], ['Muscade', 'Épicerie', 'sachet'],
     // Pâtes, céréales, gros sacs
     ...suggTailles('Spaghetti', 'Épicerie', 'paquet'), ['Macaroni 5 kg', 'Épicerie', 'paquet'], ['Riz Vallée entier 25 kg', 'Céréales', 'sac'], ['Riz Vallée brisé 25 kg', 'Céréales', 'sac'],
@@ -5246,15 +5247,15 @@
     ['Maïs 50 kg', 'Céréales', 'sac'], ['Lentilles 25 kg', 'Légumes secs', 'sac'], ['Oignons importés 25 kg', 'Légumes', 'sac'], ['Sel 25 kg', 'Épicerie', 'sac'], ['Son de blé 40 kg', 'Aliment bétail', 'sac'],
     ['Aliment démarrage', 'Aliment bétail', 'sac'], ['Aliment croissance', 'Aliment bétail', 'sac'],
     // Huiles
-    ['Huile Arida 5 L', 'Huiles', 'bidon'], ['Huile 20 L', 'Huiles', 'bidon'], ['Huile 1 L carton', 'Huiles', 'carton'],
+    ['Huile 5 L', 'Huiles', 'bidon'], ['Huile 20 L', 'Huiles', 'bidon'], ['Huile 1 L carton', 'Huiles', 'carton'],
     // Boissons
-    ...suggTailles('Tampico', 'Boissons', 'bouteille'), ['Tampico sachet', 'Boissons', 'sachet'], ['Jus Lana', 'Boissons', 'bouteille'], ['Canette Pressea', 'Boissons', 'canette'], ['Boisson VIP ananas', 'Boissons', 'bouteille'], ['Pack d\'eau Bassam', 'Boissons', 'pack'],
+    ...suggTailles('Tampico', 'Boissons', 'bouteille'), ['Tampico sachet', 'Boissons', 'sachet'], ['Canette Pressea', 'Boissons', 'canette'],
     // Biscuits, confiseries
-    ['Biscuit Baba', 'Épicerie', 'pièce'], ['Biscuit Bisko', 'Épicerie', 'pièce'], ['Biscuit Bisking', 'Épicerie', 'sachet'], ['Bonbons 50 F', 'Épicerie', 'paquet'], ['Bonbons 100 F', 'Épicerie', 'paquet'],
-    ['Chips Fiesta 25 F', 'Épicerie', 'sachet'], ...suggTailles('Chips patate Potato', 'Épicerie', 'sachet'), ['Crax chips', 'Épicerie', 'sachet'], ['Chewing-gum Hollywood', 'Épicerie', 'pièce'],
+    ['Biscuit Bisko', 'Épicerie', 'pièce'], ['Bonbons 50 F', 'Épicerie', 'paquet'], ['Bonbons 100 F', 'Épicerie', 'paquet'],
+    ['Chips 25 F', 'Épicerie', 'sachet'], ...suggTailles('Chips patate', 'Épicerie', 'sachet'), ['Chewing-gum Hollywood', 'Épicerie', 'pièce'],
     // Hygiène, entretien
-    ...suggTailles('Savon Madar', 'Hygiène', 'pièce'), ['Madar en poudre 1 kg', 'Entretien', 'paquet'], ['Savon Noura', 'Hygiène', 'pièce'], ['Savon Dove', 'Hygiène', 'pièce'], ['Mouchoirs', 'Hygiène', 'paquet'],
-    ...suggTailles('Couches Softcare', 'Hygiène', 'paquet', ['GM', 'MM', 'PM']), ['Serviettes Softcare', 'Hygiène', 'paquet'], ['Couches Chanceux', 'Hygiène', 'paquet'],
+    ...suggTailles('Savon Madar', 'Hygiène', 'pièce'), ['Savon Dove', 'Hygiène', 'pièce'], ['Mouchoirs', 'Hygiène', 'paquet'],
+    ...suggTailles('Couches Softcare', 'Hygiène', 'paquet', ['GM', 'MM', 'PM']), ['Serviettes Softcare', 'Hygiène', 'paquet'],
     ...suggTailles('Eau de Javel', 'Entretien', 'bouteille'), ['Seau d\'eau de Javel', 'Entretien', 'seau'], ['Balai', 'Entretien', 'pièce'], ['Serpillière', 'Entretien', 'pièce'], ['Raclette', 'Entretien', 'pièce'],
     // Papeterie, divers
     ['Cahier 50 pages', 'Papeterie', 'pièce'], ['Cahier 100 pages', 'Papeterie', 'pièce'], ['Stylo Bic', 'Papeterie', 'pièce'], ['Batterie 12 V', 'Maison', 'pièce'], ['Réchaud', 'Maison', 'pièce'], ['Thermos', 'Maison', 'pièce'], ['Ventilateur', 'Maison', 'pièce'],
