@@ -7450,6 +7450,8 @@
     const pa = pfPaUnit(r);
     return '= <b>' + (Number(r.quantite) || 0) * n + '</b> ' + escapeHtml(tr('pièces')) + (pa ? ' · ' + escapeHtml(tr('achat')) + ' ' + euros(pa) + ' / ' + escapeHtml(tr('pièce')) : '');
   }
+  // Prix de vente obligatoire pour les nouveaux produits de la photo : en test (window.BB_TEST) d'abord
+  function pfPrixObligOn() { return !!window.BB_TEST; }
   function pfStatus(html) { const s = document.getElementById('pfStatus'); if (s) s.innerHTML = html; }
   function pfRender() {
     const box = document.getElementById('pfReview');
@@ -7460,9 +7462,9 @@
     const det = pfDetailOn();
     const perte = (r) => isF && Number(r.prixVente) > 0 && Number(pfPaUnit(r)) > Number(r.prixVente);
     box.innerHTML = head + (det ? `<p class="hint-text" style="margin:0 0 8px;">🛒 ${tr('Tu vends à la pièce ? Écris combien de pièces il y a dans 1 carton/pack, et ton prix de vente pour 1 pièce. L\'appli calcule le reste.')}</p>` : '') + `<div class="pf-scroll"><table><thead><tr><th></th><th>${tr('Produit')}</th><th>${tr('Quantité')}</th><th>${tr('Unité')}</th>${det ? `<th>${tr('Pièces dans 1 carton')}</th>` : ''}${isF ? `<th>${det ? tr('Prix d\'achat du carton') : tr('Prix d\'achat')}</th>` : ''}<th>${det ? tr('Prix de vente d\'1 pièce') : tr('Prix de vente')}</th><th>${tr('Dans le catalogue')}</th></tr></thead><tbody>` +
-      pfRows.map((r, i) => `<tr data-pfi="${i}"${perte(r) ? ' class="pf-perte"' : ''}>
+      pfRows.map((r, i) => `<tr data-pfi="${i}"${perte(r) ? ' class="pf-perte"' : (r.sansPrix && !(Number(r.prixVente) > 0) ? ' class="pf-sansprix"' : '')}>
         <td><input type="checkbox" data-pf-k="on" ${r.on ? 'checked' : ''} style="width:auto; min-width:0;"></td>
-        <td class="pf-n"><input data-pf-k="nom" value="${escapeHtml(r.nom)}">${r.doute ? `<div class="pf-doute">⚠️ ${tr('Chiffres à vérifier')}</div>` : ''}${det ? `<div class="pf-det" data-pf-det="${i}">${pfDetailTxt(r)}</div>` : ''}${perte(r) ? `<div class="pf-doute">⚠️ ${tr('Prix de vente plus bas que le prix d\'achat : tu vas vendre à perte')}</div>` : ''}${!isF && r.matchId ? `<div class="pf-doute">${tr('Déjà dans le catalogue : coché = le stock devient la quantité comptée')}</div>` : ''}</td>
+        <td class="pf-n"><input data-pf-k="nom" value="${escapeHtml(r.nom)}">${r.doute ? `<div class="pf-doute">⚠️ ${tr('Chiffres à vérifier')}</div>` : ''}${det ? `<div class="pf-det" data-pf-det="${i}">${pfDetailTxt(r)}</div>` : ''}${perte(r) ? `<div class="pf-doute">⚠️ ${tr('Prix de vente plus bas que le prix d\'achat : tu vas vendre à perte')}</div>` : ''}${r.sansPrix && !r.matchId && !(Number(r.prixVente) > 0) ? `<div class="pf-doute">💰 ${tr('Prix de vente obligatoire')}</div>` : ''}${!isF && r.matchId ? `<div class="pf-doute">${tr('Déjà dans le catalogue : coché = le stock devient la quantité comptée')}</div>` : ''}</td>
         <td><input type="number" min="0" step="any" data-pf-k="quantite" value="${escapeHtml(String(r.quantite))}"></td>
         <td><input data-pf-k="unite" value="${escapeHtml(r.unite)}"></td>
         ${det ? `<td><input type="number" min="1" step="1" data-pf-k="pieces" value="${escapeHtml(String(r.pieces || 1))}"></td>` : ''}
@@ -7549,6 +7551,19 @@
     const rows = pfRows.filter(r => r.on && r.nom && Number(r.quantite) >= 0);
     if (!rows.length) { toast(tr('Coche au moins un produit.')); return; }
     if (!state.db) { toast('Connexion non disponible — réessaie dans un instant.'); return; }
+    // Prix de vente obligatoire pour un NOUVEAU produit (test : comptes de test d'abord)
+    if (pfPrixObligOn()) {
+      const sansPrix = rows.filter(r => !r.matchId && !(Number(r.prixVente) > 0));
+      if (sansPrix.length) {
+        pfRows.forEach(r => { r.sansPrix = sansPrix.includes(r); });
+        pfRender();
+        const first = document.querySelector('#pfReview tr.pf-sansprix input[data-pf-k="prixVente"]');
+        if (first) { try { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); first.focus(); } catch (e) {} }
+        pfStatus('💰 ' + escapeHtml(tr('Mets le prix de vente de :')) + ' <b>' + sansPrix.map(r => escapeHtml(r.nom)).join(', ') + '</b>');
+        toast(tr('Mets le prix de vente avant d\'enregistrer.'));
+        return;
+      }
+    }
     const btn = document.getElementById('pfSave'); if (btn) btn.disabled = true;
     const isF = pfMode === 'facture', fournisseur = isF ? (pfMeta.fournisseur || '') : '';
     let pfNote = '';
@@ -11142,6 +11157,8 @@ header.top{animation:none !important;background-size:100% 100% !important;}
 .achat-warn{margin-top:4px;color:#ef4444;font-weight:700;opacity:1}
 tr.pf-perte td{background:rgba(239,68,68,.16)}
 tr.pf-perte input[data-pf-k="prixVente"]{border-color:#ef4444;color:#ef4444;font-weight:700}
+tr.pf-sansprix td{background:rgba(245,158,11,.18)}
+tr.pf-sansprix input[data-pf-k="prixVente"]{border:2px solid #f59e0b;font-weight:700}
 
 /* Formulaire « Ajouter un produit » simplifié (en test) */
 .pf-main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }

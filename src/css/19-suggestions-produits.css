@@ -30,6 +30,8 @@
 .achat-warn{margin-top:4px;color:#ef4444;font-weight:700;opacity:1}
 tr.pf-perte td{background:rgba(239,68,68,.16)}
 tr.pf-perte input[data-pf-k="prixVente"]{border-color:#ef4444;color:#ef4444;font-weight:700}
+tr.pf-sansprix td{background:rgba(245,158,11,.18)}
+tr.pf-sansprix input[data-pf-k="prixVente"]{border:2px solid #f59e0b;font-weight:700}
 
 /* Formulaire « Ajouter un produit » simplifié (en test) */
 .pf-main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
