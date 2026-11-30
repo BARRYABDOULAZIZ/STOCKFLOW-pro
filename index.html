@@ -4007,6 +4007,11 @@
     if (!signupTelOk(tel)) { showAuthError('Numéro de téléphone invalide : écris-le en chiffres (ex : 77 123 45 67 ou +221 77 123 45 67).'); return; }
     if (!source) { showAuthError('Dis-nous comment tu as connu BoromBoutik.'); return; }
     if (password.length < 8) { showAuthError('Le mot de passe doit faire au moins 8 caractères.'); return; }
+    // Un numéro = un seul commerce : on vérifie avant de créer le compte (si la vérification échoue, on laisse passer)
+    try {
+      const { data: dejaPris, error: telErr } = await supabaseClient.rpc('tel_deja_utilise', { p_tel: tel });
+      if (!telErr && dejaPris === true) { showAuthError('📞 Ce numéro a déjà un compte BoromBoutik. Touche « Se connecter » avec ton e-mail et ton mot de passe. Mot de passe oublié ? Touche « Mot de passe oublié ». Besoin d\'aide : WhatsApp +33 6 05 95 86 73.'); return; }
+    } catch (e) { console.error(e); }
     state.signupInProgress = true;
     // « Comment as-tu connu BoromBoutik ? » est gardé avec le compte (sf_source), pour savoir ce qui amène des clients.
     // Les infos du commerce sont gardées avec le compte : si l'e-mail doit d'abord être confirmé, le commerce est créé à la première connexion.

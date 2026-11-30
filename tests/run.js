@@ -937,7 +937,33 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     expect(/Numéro de téléphone invalide/.test(r.faux[0]) && r.faux[1] === 0, 'numéro faux refusé : ' + r.faux[0]);
     eq(r.sansSource, ['Dis-nous comment tu as connu BoromBoutik.', 0], 'source obligatoire');
     eq(r.ok, [true, false, true], 'formats de numéro');
-    eq(r.calls, [['signUp', { sf_action: 'create', sf_commerce: 'Boutique Test', sf_nom: 'Awa', sf_tel: '+221 77 123 45 67', sf_source: 'tiktok' }], ['rpc', 'create_commerce_and_owner'], ['update', 'commerces', { telephone: '+221 77 123 45 67' }, 'c9']], 'numéro enregistré');
+    eq(r.calls, [['rpc', 'tel_deja_utilise'], ['signUp', { sf_action: 'create', sf_commerce: 'Boutique Test', sf_nom: 'Awa', sf_tel: '+221 77 123 45 67', sf_source: 'tiktok' }], ['rpc', 'create_commerce_and_owner'], ['update', 'commerces', { telephone: '+221 77 123 45 67' }, 'c9']], 'numéro enregistré');
+    eq(p.errors, [], 'erreurs');
+    await p.close2();
+  });
+
+  await test('Inscription : un numéro déjà utilisé ne peut pas créer un 2e commerce', async () => {
+    const p = await open(browser);
+    const r = await p.app(`(async () => {
+      const calls = [];
+      supabaseClient = {
+        auth: { signUp: async (o) => { calls.push(['signUp']); return { data: { session: { user: { id: 'u9' } } }, error: null }; }, signOut: async () => {} },
+        rpc: async (fn, a) => { calls.push(['rpc', fn, a]); return fn === 'tel_deja_utilise' ? { data: true, error: null } : { error: null }; },
+      };
+      loadProfileAndCommerce = async () => {};
+      document.getElementById('signup-commerce').value = 'Boutique 2'; document.getElementById('signup-nom').value = 'Awa';
+      document.getElementById('signup-tel').value = '77 123 45 67'; document.getElementById('signup-source').value = 'tiktok';
+      document.getElementById('signup-email').value = 'autre@exemple.com'; document.getElementById('signup-password').value = 'motdepasse1';
+      document.getElementById('btnSignup').click(); await new Promise(r => setTimeout(r, 50));
+      const bloque = [document.getElementById('loginError').textContent, calls.slice()];
+      // Si la vérification ne répond pas (fonction absente), on laisse passer l'inscription
+      supabaseClient.rpc = async (fn) => { calls.push(['rpc', fn]); return fn === 'tel_deja_utilise' ? { data: null, error: { message: 'function not found' } } : { error: null }; };
+      supabaseClient.from = () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) });
+      calls.length = 0; document.getElementById('btnSignup').click(); await new Promise(r => setTimeout(r, 80));
+      return { bloque, passe: calls.map(c => c[0] + (c[1] ? ':' + c[1] : '')) }; })()`);
+    expect(/déjà un compte/.test(r.bloque[0]), 'message : ' + r.bloque[0]);
+    eq(r.bloque[1], [['rpc', 'tel_deja_utilise', { p_tel: '77 123 45 67' }]], 'aucun compte créé');
+    eq(r.passe, ['rpc:tel_deja_utilise', 'signUp', 'rpc:create_commerce_and_owner'], 'vérification en panne = inscription normale');
     eq(p.errors, [], 'erreurs');
     await p.close2();
   });
