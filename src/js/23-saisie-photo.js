@@ -52,8 +52,8 @@
     const pa = pfPaUnit(r);
     return '= <b>' + (Number(r.quantite) || 0) * n + '</b> ' + escapeHtml(tr('pièces')) + (pa ? ' · ' + escapeHtml(tr('achat')) + ' ' + euros(pa) + ' / ' + escapeHtml(tr('pièce')) : '');
   }
-  // Prix de vente obligatoire pour les nouveaux produits de la photo : en test (window.BB_TEST) d'abord
-  function pfPrixObligOn() { return !!window.BB_TEST; }
+  // Prix de vente obligatoire pour les nouveaux produits de la photo de facture
+  function pfPrixObligOn() { return true; }   // ouvert à tous les commerçants (30/11/2026)
   function pfStatus(html) { const s = document.getElementById('pfStatus'); if (s) s.innerHTML = html; }
   function pfRender() {
     const box = document.getElementById('pfReview');
@@ -153,7 +153,7 @@
     const rows = pfRows.filter(r => r.on && r.nom && Number(r.quantite) >= 0);
     if (!rows.length) { toast(tr('Coche au moins un produit.')); return; }
     if (!state.db) { toast('Connexion non disponible — réessaie dans un instant.'); return; }
-    // Prix de vente obligatoire pour un NOUVEAU produit (test : comptes de test d'abord)
+    // Prix de vente obligatoire pour un NOUVEAU produit
     if (pfPrixObligOn()) {
       const sansPrix = rows.filter(r => !r.matchId && !(Number(r.prixVente) > 0));
       if (sansPrix.length) {
