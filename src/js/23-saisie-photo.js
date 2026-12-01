@@ -96,9 +96,10 @@
   const pfPvAuto = (r) => { const pa = pfPaUnit(r); return pa ? Math.max(25, Math.round(pa * 1.15 / 25) * 25) : null; };
   function pfDetailTxt(r) {
     const n = pfPcs(r);
-    if (n <= 1) { const p1 = pfConvOn() ? pfPaUnit(r) : null; return p1 ? '≈ ' + escapeHtml(tr('achat')) + ' ' + euros(p1) : ''; }
+    const cv = pfConvOn();
+    if (n <= 1) { const p1 = cv ? pfPaUnit(r) : null; return p1 ? '💰 <b>' + escapeHtml(tr('Prix d\'achat')) + ' : ' + euros(p1) + '</b>' + (pfConv.frais ? ' <span class="muted">(' + escapeHtml(tr('frais compris')) + ')</span>' : '') : ''; }
     const pa = pfPaUnit(r);
-    return '= <b>' + (Number(r.quantite) || 0) * n + '</b> ' + escapeHtml(tr('pièces')) + (pa ? ' · ' + escapeHtml(tr('achat')) + ' ' + euros(pa) + ' / ' + escapeHtml(tr('pièce')) : '');
+    return '= <b>' + (Number(r.quantite) || 0) * n + '</b> ' + escapeHtml(tr('pièces')) + (pa ? (cv ? '<br>💰 <b>' + escapeHtml(tr('Prix d\'achat')) + ' : ' + euros(pa) + ' / ' + escapeHtml(tr('pièce')) + '</b>' + (pfConv.frais ? ' <span class="muted">(' + escapeHtml(tr('frais compris')) + ')</span>' : '') : ' · ' + escapeHtml(tr('achat')) + ' ' + euros(pa) + ' / ' + escapeHtml(tr('pièce'))) : '');
   }
   // Prix de vente obligatoire pour les nouveaux produits de la photo de facture
   function pfPrixObligOn() { return true; }   // ouvert à tous les commerçants (30/11/2026)
@@ -111,14 +112,15 @@
     const head = isF && (pfMeta.fournisseur || pfMeta.date) ? `<p style="margin:0 0 8px;">🚚 <b>${escapeHtml(pfMeta.fournisseur || '?')}</b>${pfMeta.date ? ' · 📅 ' + escapeHtml(pfMeta.date) : ''}${pfMeta.total ? ' · ' + tr('Total') + ' ' + (pfDevOn() && pfConv.dev ? Math.round(pfMeta.total).toLocaleString('fr-FR') + ' ' + escapeHtml(PF_DEV[pfConv.dev].sym) : euros(pfMeta.total)) : ''}</p>` : '';
     const det = pfDetailOn();
     const perte = (r) => isF && Number(r.prixVente) > 0 && Number(pfPaUnit(r)) > Number(r.prixVente);
-    box.innerHTML = head + (isF ? pfConvBar() : '') + (det ? `<p class="hint-text" style="margin:0 0 8px;">🛒 ${tr('Tu vends à la pièce ? Écris combien de pièces il y a dans 1 carton/pack, et ton prix de vente pour 1 pièce. L\'appli calcule le reste.')}</p>` : '') + `<div class="pf-scroll"><table><thead><tr><th></th><th>${tr('Produit')}</th><th>${tr('Quantité')}</th><th>${tr('Unité')}</th>${det ? `<th>${tr('Pièces dans 1 carton')}</th>` : ''}${isF ? `<th>${det ? tr('Prix d\'achat du carton') : tr('Prix d\'achat')}${pfDevOn() && pfConv.dev ? ' (' + escapeHtml(PF_DEV[pfConv.dev].sym) + ')' : ''}</th>` : ''}<th>${det ? tr('Prix de vente d\'1 pièce') : tr('Prix de vente')}</th><th>${tr('Dans le catalogue')}</th></tr></thead><tbody>` +
+    box.innerHTML = head + (isF ? pfConvBar() : '') + (det ? `<p class="hint-text" style="margin:0 0 8px;">🛒 ${tr('Tu vends à la pièce ? Écris combien de pièces il y a dans 1 carton/pack, et ton prix de vente pour 1 pièce. L\'appli calcule le reste.')}</p>` : '') + `<div class="pf-scroll"><table><thead><tr><th></th><th>${tr('Produit')}</th><th>${tr('Quantité')}</th><th>${tr('Unité')}</th>${det ? `<th>${tr('Pièces dans 1 carton')}</th>` : ''}${isF ? `<th>${det ? tr('Prix d\'achat du carton') : tr('Prix d\'achat')}${pfDevOn() && pfConv.dev ? ' (' + escapeHtml(PF_DEV[pfConv.dev].sym) + ')' : ''}</th>` : ''}${isF && pfConvOn() ? `<th class="pf-cfa">${escapeHtml(tr('Prix d\'achat en'))} ${escapeHtml(curSym())}${det ? ' (' + escapeHtml(tr('1 pièce')) + ')' : ''}</th>` : ''}<th>${det ? tr('Prix de vente d\'1 pièce') : tr('Prix de vente')}</th><th>${tr('Dans le catalogue')}</th></tr></thead><tbody>` +
       pfRows.map((r, i) => `<tr data-pfi="${i}"${perte(r) ? ' class="pf-perte"' : (r.sansPrix && !(Number(r.prixVente) > 0) ? ' class="pf-sansprix"' : '')}>
         <td><input type="checkbox" data-pf-k="on" ${r.on ? 'checked' : ''} style="width:auto; min-width:0;"></td>
         <td class="pf-n"><input data-pf-k="nom" value="${escapeHtml(r.nom)}">${r.doute ? `<div class="pf-doute">⚠️ ${tr('Chiffres à vérifier')}</div>` : ''}${det ? `<div class="pf-det" data-pf-det="${i}">${pfDetailTxt(r)}</div>` : ''}${perte(r) ? `<div class="pf-doute">⚠️ ${tr('Prix de vente plus bas que le prix d\'achat : tu vas vendre à perte')}</div>` : ''}${r.sansPrix && !r.matchId && !(Number(r.prixVente) > 0) ? `<div class="pf-doute">💰 ${tr('Prix de vente obligatoire')}</div>` : ''}${!isF && r.matchId ? `<div class="pf-doute">${tr('Déjà dans le catalogue : coché = le stock devient la quantité comptée')}</div>` : ''}</td>
         <td><input type="number" min="0" step="any" data-pf-k="quantite" value="${escapeHtml(String(r.quantite))}"></td>
         <td><input data-pf-k="unite" value="${escapeHtml(r.unite)}"></td>
         ${det ? `<td><input type="number" min="1" step="1" data-pf-k="pieces" value="${escapeHtml(String(r.pieces || 1))}"></td>` : ''}
-        ${isF ? `<td><input type="number" min="0" step="1" data-pf-k="prixAchat" value="${r.prixAchat == null ? '' : escapeHtml(String(r.prixAchat))}"></td>` : ''}
+        ${isF ? `<td><input type="number" min="0" step="any" data-pf-k="prixAchat" value="${r.prixAchat == null ? '' : escapeHtml(String(r.prixAchat))}"></td>` : ''}
+        ${isF && pfConvOn() ? `<td class="pf-cfa" data-pf-cfa><b>${pfPaUnit(r) == null ? '—' : euros(pfPaUnit(r))}</b></td>` : ''}
         <td><input type="number" min="0" step="1" data-pf-k="prixVente" value="${r.prixVente == null ? '' : escapeHtml(String(r.prixVente))}" placeholder="?"></td>
         <td><select data-pf-k="matchId">${opts(r.matchId)}</select></td></tr>`).join('') +
       `</tbody></table></div>
@@ -288,6 +290,7 @@
         const tr0 = rev.querySelector(`[data-pfi="${i}"]`); if (!tr0) return;
         const pv = tr0.querySelector('[data-pf-k="prixVente"]'); if (pv && r.pvAuto) pv.value = r.prixVente == null ? '' : r.prixVente;
         const d = tr0.querySelector('[data-pf-det]'); if (d) d.innerHTML = pfDetailTxt(r);
+        const cf = tr0.querySelector('[data-pf-cfa]'); if (cf) cf.innerHTML = '<b>' + (pfPaUnit(r) == null ? '—' : euros(pfPaUnit(r))) + '</b>';
         tr0.classList.toggle('pf-perte', Number(r.prixVente) > 0 && Number(pfPaUnit(r)) > Number(r.prixVente));
       });
       const h = rev.querySelector('.pf-conv .pf-conv-st');
@@ -304,8 +307,15 @@
       const c = e.target.dataset.pfc;
       if (c === 'taux' || c === 'frais') {
         const v = Number(e.target.value) || 0;
+        const avant = pfConvOn();
         if (c === 'taux') { pfConv.taux = v; if (pfConv.dev && v > 0) pfLs('taux_' + pfConv.dev, v); }
         else { pfConv.frais = v; pfLs('frais', v); }
+        if (avant !== pfConvOn()) {   // la colonne « Prix d'achat en F CFA » apparaît ou disparaît
+          pfRows.forEach(r => { if (r.pvAuto) r.prixVente = pfPvAuto(r); });
+          pfRender();
+          const i = rev.querySelector('[data-pfc="' + c + '"]'); if (i) { try { i.focus(); const L = i.value.length; i.setSelectionRange && i.type !== 'number' && i.setSelectionRange(L, L); } catch (er) {} }
+          return;
+        }
         pfConvMaj(); return;
       }
       const tr0 = e.target.closest('[data-pfi]'), k = e.target.dataset.pfK; if (!tr0 || !k) return;
@@ -317,6 +327,7 @@
         if (k === 'prixVente') r.pvAuto = false;
         if ((k === 'pieces' || k === 'prixAchat') && r.pvAuto) { r.prixVente = pfPvAuto(r); const pv = tr0.querySelector('[data-pf-k="prixVente"]'); if (pv) pv.value = r.prixVente == null ? '' : r.prixVente; }
         const d = tr0.querySelector('[data-pf-det]'); if (d) d.innerHTML = pfDetailTxt(r);
+        const cf = tr0.querySelector('[data-pf-cfa]'); if (cf) cf.innerHTML = '<b>' + (pfPaUnit(r) == null ? '—' : euros(pfPaUnit(r))) + '</b>';
         const bad = Number(r.prixVente) > 0 && Number(pfPaUnit(r)) > Number(r.prixVente); tr0.classList.toggle('pf-perte', bad);
       }
       if (k === 'on' || k === 'matchId') pfRender();

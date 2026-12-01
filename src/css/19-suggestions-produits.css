@@ -61,3 +61,5 @@ tr.pf-sansprix input[data-pf-k="prixVente"]{border:2px solid #f59e0b;font-weight
 .pf-conv .pf-calc{flex-basis:100%;background:#fff;border:1px dashed rgba(14,165,233,.5);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
 .pf-conv .pf-calc input{width:120px!important;flex:0 0 120px}
 .pf-conv .pf-calc label{flex-wrap:wrap;white-space:normal}
+#pfReview td.pf-cfa{background:rgba(16,185,129,.12);color:#065f46;white-space:nowrap;text-align:right}
+#pfReview th.pf-cfa{background:rgba(16,185,129,.18);color:#065f46}
