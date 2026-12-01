@@ -45,8 +45,8 @@
     return 1;
   }
   const pfPcs = (r) => (pfDetailOn() && Number(r.pieces) > 1) ? Number(r.pieces) : 1;
-  // ---- Facture en devise étrangère (test : window.BB_TEST) : ¥, $, €, AED → monnaie du commerce ----
-  const pfDevOn = () => !!window.BB_TEST && pfMode === 'facture';
+  // ---- Facture en devise étrangère : ¥, $, €, AED → monnaie du commerce ----
+  const pfDevOn = () => pfMode === 'facture';   // ouvert à tous les commerçants (01/12/2026)
   const PF_DEV = { CNY: { sym: '¥', nom: 'Yuan chinois (¥ / RMB)' }, USD: { sym: '$', nom: 'Dollar ($)' }, EUR: { sym: '€', nom: 'Euro (€)', fixe: 655.957 }, AED: { sym: 'AED', nom: 'Dirham (Dubaï)' } };
   let pfConv = { dev: '', taux: 0, frais: 0 };
   const pfLs = (k, v) => { try { if (v === undefined) return localStorage.getItem('bb_pf_' + k); localStorage.setItem('bb_pf_' + k, String(v)); } catch (e) {} return null; };
