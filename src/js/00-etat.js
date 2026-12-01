@@ -7,6 +7,23 @@
   const numFac = (i) => isAncienneFacture(i) ? 'AF-' + String(Math.abs(Number(i.num) || 0)).padStart(3, '0') : 'FAC-' + String(i && i.num).padStart(4, '0');
   const AF_MENTION = 'Ancienne facture – reprise du carnet';
   const badgeDette = (i) => isAncienneFacture(i) ? ' <span class="badge">📜 Ancienne facture</span>' : (isDette(i) ? ' <span class="badge">📒 Ancienne dette</span>' : '');
+  // ---- Avance client : le client dépose de l'argent, ses factures le consomment ----
+  // Dépôt  = paiement avec factureId 'avance' (montant > 0) ; argent rendu = même chose avec un montant négatif.
+  // Facture payée avec l'avance = paiement de mode 'Avance client' : pas d'argent neuf dans la caisse.
+  const AVANCE_FID = 'avance', AVANCE_MODE = 'Avance client';
+  const payEncaisse = (p) => !!p && p.mode !== AVANCE_MODE;
+  const avanceOn = () => !!window.BB_TEST;   // en test sur les comptes de test d'abord
+  function clientAvance(clientId) {
+    if (!clientId) return 0;
+    const annulees = new Set((state.invoices || []).filter(i => i.annulee).map(i => i.id));
+    let s = 0;
+    (state.paiements || []).forEach(p => {
+      if (p.clientId !== clientId) return;
+      if (p.factureId === AVANCE_FID) s += Number(p.montant) || 0;
+      else if (p.mode === AVANCE_MODE && !annulees.has(p.factureId)) s -= Number(p.montant) || 0;
+    });
+    return Math.max(0, Math.round(s));
+  }
   const state = { db: null, downloads: null, products: [], invoices: [], movements: [], fournisseurs: [], commandes: [], clients: [], paiements: [], depenses: [], documents: [], currentUser: null };
   state.recoveryInProgress = /type=recovery/.test(window.location.hash) || /[?&]type=recovery/.test(window.location.search);
   // Lien reçu par email invalide, expiré ou déjà utilisé : on l'explique au lieu d'afficher une simple page de connexion

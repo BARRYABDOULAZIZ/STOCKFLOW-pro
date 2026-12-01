@@ -805,6 +805,68 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     await p.close2();
   });
 
+  await test('Avance client (test) : dépôt, factures payées avec, dettes, argent rendu, caisse juste', async () => {
+    const p = await open(browser);
+    const r = await p.app(`(async () => { document.getElementById('loginOverlay').style.display = 'none'; document.querySelector('[data-tab="ventes"]').click();
+      window.BB_TEST = true; window.confirm = () => true; window.logAction = () => {}; window.aiOpenWa = () => {};
+      const writes = [];
+      const addPay = (id, v) => { const i = state.paiements.findIndex(x => x.id === id); if (i >= 0) state.paiements[i] = { id, ...v }; else state.paiements.push({ id, ...v }); };
+      state.db = { queueStock: async () => 0,
+        collection: (c) => ({ doc: (id) => ({ set: async (v) => { writes.push([c, id, v]); if (c === 'factures') state.invoices.push({ id, ...v }); } }) }),
+        doc: (path) => ({ set: async (v) => { writes.push([path, v]); const [t, id] = path.split('/'); if (t === 'paiements') addPay(id, v); if (t === 'clients') state.clients.push({ id, ...v }); },
+                          update: async (v) => { const [t, id] = path.split('/'); if (t === 'factures') Object.assign(state.invoices.find(i => i.id === id), v); } }) };
+      state.currentUser = { nom: 'Test', role: 'proprietaire', commerceId: 'c-test' };
+      state.clients = [{ id: 'c1', nom: 'Moussa', telephone: '771234567' }];
+      state.invoices = [{ id: 'old', num: 1, date: '2026-11-01', clientId: 'c1', client: 'Moussa', total: 200000, montantPaye: 0, lignes: [{ nom: 'Ciment', qte: 1, prix: 200000 }] }];
+      state.paiements = []; state.products = [];
+      // 1) Dépôt de 5 000 000
+      selectedClientId = 'c1'; renderClientDetail();
+      const boxVisible = document.getElementById('cldAvanceBox').style.display !== 'none';
+      document.getElementById('cld-av-montant').value = '5000000'; document.getElementById('cld-av-mode').value = 'Espèces';
+      document.getElementById('btnAvRecue').click(); await new Promise(r => setTimeout(r, 100));
+      const apresDepot = clientAvance('c1');
+      // 2) Payer l'ancienne dette avec l'avance
+      renderClientDetail(); document.getElementById('btnAvDettes').click(); await new Promise(r => setTimeout(r, 100));
+      const apresDette = [clientAvance('c1'), state.invoices[0].montantPaye];
+      // 3) Vente de 1 200 000 au comptant : payée entièrement avec l'avance
+      invoiceLines = [{ ref: '', nom: 'Fer à béton', qte: 10, prix: 120000, unite: '', matched: false }]; renderInvoiceLines();
+      document.getElementById('f-client').value = 'Moussa'; document.getElementById('f-client').dispatchEvent(new Event('input'));
+      const info = document.getElementById('f-avance-info').textContent;
+      await finalizeInvoice();
+      const v1 = state.invoices[state.invoices.length - 1];
+      const apresV1 = [clientAvance('c1'), v1.montantPaye, v1.avance];
+      // 4) Vente plus grosse que l'avance restante, à crédit : le reste devient une dette
+      setSaleType('credit');
+      invoiceLines = [{ ref: '', nom: 'Tôles', qte: 1, prix: 4000000, unite: '', matched: false }]; renderInvoiceLines();
+      document.getElementById('f-client').value = 'Moussa';
+      await finalizeInvoice();
+      const v2 = state.invoices[state.invoices.length - 1];
+      const apresV2 = [clientAvance('c1'), v2.montantPaye, v2.total - v2.montantPaye];
+      // 5) Caisse : seul le dépôt compte comme argent rentré
+      const caisse = state.paiements.filter(payEncaisse).reduce((s, x) => s + x.montant, 0);
+      // 6) Facture annulée : l'avance revient
+      v2.annulee = true; const apresAnnul = clientAvance('c1');
+      // 7) Rendre 100 000
+      renderClientDetail(); document.getElementById('cld-av-montant').value = '100000'; document.getElementById('btnAvRendre').click(); await new Promise(r => setTimeout(r, 100));
+      const apresRendu = clientAvance('c1');
+      renderClientDetail();
+      const histo = document.getElementById('cld-paiements').textContent;
+      return { boxVisible, apresDepot, apresDette, info: info.replace(/\\D/g, '').includes('1200000') || info, apresV1, apresV2, caisse, apresAnnul, apresRendu,
+        histo: /Avance reçue/.test(histo) && /Avance rendue/.test(histo) && /Payé avec l'avance/.test(histo) }; })()`);
+    eq(r.boxVisible, true, 'encadré Avance visible (compte de test)');
+    eq(r.apresDepot, 5000000, 'dépôt : 5 000 000 d\'avance');
+    eq(r.apresDette, [4800000, 200000], 'ancienne dette de 200 000 payée avec l\'avance');
+    eq(r.info, true, 'le vendeur voit que l\'avance paiera la facture');
+    eq(r.apresV1, [3600000, 1200000, 1200000], 'vente de 1 200 000 payée avec l\'avance');
+    eq(r.apresV2, [0, 3600000, 400000], 'vente de 4 000 000 : 3 600 000 avec l\'avance, 400 000 de dette');
+    eq(r.caisse, 5000000, 'caisse : seul le dépôt de 5 000 000 est de l\'argent rentré');
+    eq(r.apresAnnul, 3600000, 'facture annulée : l\'avance revient');
+    eq(r.apresRendu, 3500000, '100 000 rendus au client');
+    eq(r.histo, true, 'historique : avance reçue, rendue, payé avec l\'avance');
+    eq(p.errors, [], 'erreurs');
+    await p.close2();
+  });
+
   await test('Ancienne facture du carnet : dette du client, sans stock ni ventes, numérotée AF-', async () => {
     const p = await open(browser);
     const r = await p.app(`(async () => { document.getElementById('loginOverlay').style.display = 'none'; document.querySelector('[data-tab="ventes"]').click();

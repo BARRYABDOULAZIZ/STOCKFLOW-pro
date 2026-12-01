@@ -155,7 +155,7 @@
       L.push('- ' + i.date + ' | ' + numFac(i) + ' | ' + (i.client || 'passage') + ' | ' + n0(i.total) + ' | ' + n0(i.montantPaye) + ' | ' + ((Number(i.montantPaye) || 0) < (Number(i.total) || 0) ? 'crédit' : 'comptant') + ' | ' + art);
     });
     // ---- Paiements
-    const pays = (state.paiements || []).filter(p => (p.date || '') >= d90);
+    const pays = (state.paiements || []).filter(p => (p.date || '') >= d90 && payEncaisse(p));
     const perMode = {}; pays.forEach(p => { const m = p.mode || '?'; perMode[m] = (perMode[m] || 0) + (Number(p.montant) || 0); });
     L.push('\n## ENCAISSEMENTS (90 j) par mode : ' + Object.entries(perMode).map(([k, v]) => k + ' ' + n0(v)).join(' ; '));
     // ---- Crédits clients

@@ -20,11 +20,11 @@
   }
   function clToday() {
     const byId = {}; (state.invoices || []).forEach(i => { byId[i.id] = i; });
-    const pays = (state.paiements || []).filter(p => { const inv = byId[p.factureId]; return !(inv && inv.annulee) && p.date === todayStr(); });
+    const pays = (state.paiements || []).filter(p => { const inv = byId[p.factureId]; return !(inv && inv.annulee) && payEncaisse(p) && p.date === todayStr(); });
     const esp = pays.filter(p => p.mode === 'Espèces'), autres = pays.filter(p => p.mode !== 'Espèces');
     const sum = (a) => a.reduce((t, p) => t + (Number(p.montant) || 0), 0);
     const dep = (state.depenses || []).filter(d => d.date === todayStr());
-    return { pays, esp, autres, espSum: sum(esp), autresSum: sum(autres), nb: new Set(pays.map(p => p.factureId)).size, dep, depSum: dep.reduce((t, d) => t + (Number(d.montant) || 0), 0), byId };
+    return { pays, esp, autres, espSum: sum(esp), autresSum: sum(autres), nb: new Set(pays.filter(p => p.factureId !== AVANCE_FID).map(p => p.factureId)).size, dep, depSum: dep.reduce((t, d) => t + (Number(d.montant) || 0), 0), byId };
   }
   function clCounts() { const c = {}; document.querySelectorAll('#clDenoms input').forEach(i => { const n = Math.max(0, Math.floor(Number(i.value) || 0)); if (n) c[i.dataset.k] = n; }); return c; }
   function renderCloture() {

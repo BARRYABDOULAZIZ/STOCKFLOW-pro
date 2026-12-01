@@ -29,7 +29,7 @@
           <td>${escapeHtml(c.nom)}</td>
           <td class="muted">${escapeHtml(c.telephone || '—')}</td>
           <td class="num-cell">${euros(totalFacture)}</td>
-          <td class="num-cell ${reste > 0 ? 'margin-neg' : 'margin-pos'}">${euros(reste)}</td>
+          <td class="num-cell ${reste > 0 ? 'margin-neg' : 'margin-pos'}">${euros(reste)}${avanceOn() && clientAvance(c.id) > 0 ? `<div class="av-mini">💰 +${euros(clientAvance(c.id))}</div>` : ''}</td>
           <td class="num-cell" style="white-space:nowrap;">
             <button class="ghost" data-view-cl="${c.id}" style="padding:6px 10px; font-size:12px;">Voir</button>
             <button class="icon-btn" data-edit-cl="${c.id}" title="Modifier" style="opacity:0.6;">✎</button>
@@ -131,6 +131,19 @@
     document.getElementById('cld-facture').textContent = euros(totalFacture);
     document.getElementById('cld-paye').textContent = euros(totalPaye);
     document.getElementById('cld-reste').textContent = euros(reste);
+    // 💰 Avance du client
+    const avBox = document.getElementById('cldAvanceBox');
+    if (avBox) {
+      avBox.style.display = avanceOn() ? '' : 'none';
+      if (avanceOn()) {
+        const av = clientAvance(c.id);
+        document.getElementById('cld-avance').textContent = euros(av);
+        avBox.classList.toggle('has', av > 0);
+        document.getElementById('btnAvDettes').style.display = av > 0 && reste > 0 ? '' : 'none';
+        document.getElementById('btnAvRendre').style.display = av > 0 ? '' : 'none';
+        const ad = document.getElementById('cld-av-date'); if (ad && !ad.value) ad.value = todayStr();
+      }
+    }
 
     // Sélecteur de facture pour le paiement — seulement celles avec un reste à payer
     const select = document.getElementById('cld-facture-select');
@@ -164,7 +177,8 @@
       pEmpty.style.display = 'none';
       pBody.innerHTML = payments.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).map(p => {
         const inv = state.invoices.find(i => i.id === p.factureId);
-        return `<tr><td class="muted">${escapeHtml(p.date || '')}</td><td>${inv ? numFac(inv) : '—'}</td><td class="num-cell">${euros(p.montant)}</td><td class="muted">${escapeHtml(p.mode || '')}</td></tr>`;
+        const quoi = inv ? numFac(inv) : p.factureId === AVANCE_FID ? (Number(p.montant) >= 0 ? '💰 Avance reçue' : '↩️ Avance rendue') : '—';
+        return `<tr><td class="muted">${escapeHtml(p.date || '')}</td><td>${quoi}</td><td class="num-cell">${euros(p.montant)}</td><td class="muted">${escapeHtml(p.mode === AVANCE_MODE ? '💰 Payé avec l\'avance' : (p.mode || ''))}</td></tr>`;
       }).join('');
     }
 
@@ -242,3 +256,73 @@
     }
   });
 
+
+
+  // ================= 💰 Avance client =================
+  function avClient() { return selectedClientId && state.clients.find(x => x.id === selectedClientId); }
+  const avWho = () => state.currentUser ? state.currentUser.nom : '';
+  const avNewId = () => 'pa-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  function avRecu(c, montant, mode, date, solde) {
+    const shop = (state.commerce && state.commerce.nom) || 'la boutique';
+    return `Bonjour ${c.nom} 👋\n\n🧾 Reçu de ${shop} : nous avons bien reçu ${euros(montant)} d'avance (${mode}), le ${frDate(date)}.\n\n💰 Ton avance disponible : ${euros(solde)}.\nTes prochains achats seront payés avec, et nous te dirons ce qui reste.\n\nMerci pour ta confiance 🙏`;
+  }
+  document.getElementById('btnAvRecue').addEventListener('click', async () => {
+    const c = avClient(); if (!c) return;
+    if (typeof aboReadOnly === 'function' && aboReadOnly()) { toast('🔒 ' + ABO_RO_MSG); return; }
+    const montant = Math.round(Number(document.getElementById('cld-av-montant').value) || 0);
+    if (montant <= 0) { toast('Indique le montant que le client t\'a donné.'); return; }
+    const mode = document.getElementById('cld-av-mode').value, date = document.getElementById('cld-av-date').value || todayStr();
+    if (date > todayStr()) { toast('La date ne peut pas être dans le futur.'); return; }
+    if (!state.db) { toast('Connexion non disponible.'); return; }
+    if (!confirm(`${c.nom} te laisse ${euros(montant)} d'avance (${mode}) ?\n\nL'argent entre dans ta caisse aujourd'hui, et ses prochaines factures seront payées avec.`)) return;
+    const btn = document.getElementById('btnAvRecue'); btn.disabled = true;
+    try {
+      await state.db.doc('paiements/' + avNewId()).set({ factureId: AVANCE_FID, clientId: c.id, montant, mode, date, operateur: avWho(), createdAt: Date.now() });
+      if (typeof logAction === 'function') logAction('AVANCE_RECUE', `Avance reçue : ${c.nom} — ${euros(montant)} (${mode})`);
+      document.getElementById('cld-av-montant').value = '';
+      const solde = clientAvance(c.id) || montant;
+      toast(`💰 Avance enregistrée : ${c.nom} a ${euros(solde)} d'avance.`);
+      if (confirm('Envoyer le reçu au client par WhatsApp ?')) aiOpenWa(c.telephone, avRecu(c, montant, mode, date, solde), c.nom);
+    } catch (err) { console.error(err); toast("Erreur lors de l'enregistrement : " + (err.message || err)); }
+    finally { btn.disabled = false; }
+  });
+  document.getElementById('btnAvRendre').addEventListener('click', async () => {
+    const c = avClient(); if (!c) return;
+    const role = state.currentUser && state.currentUser.role;
+    if (role !== 'proprietaire' && role !== 'admin') { toast('Seul le propriétaire ou l\'admin peut rendre une avance.'); return; }
+    const av = clientAvance(c.id);
+    let montant = Math.round(Number(document.getElementById('cld-av-montant').value) || 0);
+    if (montant <= 0) montant = av;
+    if (montant > av) { toast(`Tu ne peux pas rendre plus que l'avance (${euros(av)}).`); return; }
+    const mode = document.getElementById('cld-av-mode').value, date = document.getElementById('cld-av-date').value || todayStr();
+    if (!confirm(`Rendre ${euros(montant)} à ${c.nom} (${mode}) ?\n\nIl lui restera ${euros(av - montant)} d'avance.`)) return;
+    try {
+      await state.db.doc('paiements/' + avNewId()).set({ factureId: AVANCE_FID, clientId: c.id, montant: -montant, mode, date, operateur: avWho(), createdAt: Date.now() });
+      if (typeof logAction === 'function') logAction('AVANCE_RENDUE', `Avance rendue : ${c.nom} — ${euros(montant)} (${mode})`);
+      document.getElementById('cld-av-montant').value = '';
+      toast(`↩️ ${euros(montant)} rendus à ${c.nom}.`);
+    } catch (err) { console.error(err); toast("Erreur lors de l'enregistrement : " + (err.message || err)); }
+  });
+  document.getElementById('btnAvDettes').addEventListener('click', async () => {
+    const c = avClient(); if (!c) return;
+    let av = clientAvance(c.id);
+    const dues = clientStats(c.id).factures.filter(i => (Number(i.total) || 0) - (Number(i.montantPaye) || 0) > 0)
+      .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || (Number(a.num) || 0) - (Number(b.num) || 0));
+    const totalDu = dues.reduce((s, i) => s + (Number(i.total) || 0) - (Number(i.montantPaye) || 0), 0);
+    const aPayer = Math.min(av, totalDu);
+    if (aPayer <= 0) return;
+    if (!confirm(`Payer ${euros(aPayer)} des dettes de ${c.nom} avec son avance ?\n\nLes plus anciennes factures sont payées d'abord. Il restera ${euros(av - aPayer)} d'avance${totalDu > aPayer ? ' et ' + euros(totalDu - aPayer) + ' de dette' : ''}.`)) return;
+    try {
+      const date = todayStr();
+      for (const inv of dues) {
+        if (av <= 0) break;
+        const r = (Number(inv.total) || 0) - (Number(inv.montantPaye) || 0);
+        const part = Math.min(av, r);
+        await state.db.doc('paiements/' + avNewId()).set({ factureId: inv.id, clientId: c.id, montant: part, mode: AVANCE_MODE, date, operateur: avWho(), createdAt: Date.now() });
+        await state.db.doc('factures/' + inv.id).update({ montantPaye: (Number(inv.montantPaye) || 0) + part });
+        av -= part;
+      }
+      if (typeof logAction === 'function') logAction('AVANCE_DETTES', `Dettes payées avec l'avance : ${c.nom} — ${euros(aPayer)}`);
+      toast(`🧾 ${euros(aPayer)} de dettes payées avec l'avance.`);
+    } catch (err) { console.error(err); toast("Erreur lors de l'enregistrement : " + (err.message || err)); }
+  });

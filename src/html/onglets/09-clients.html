@@ -42,6 +42,22 @@
       </div>
       <p class="muted" style="margin-bottom:18px;">📞 <span id="cld-tel">—</span> · 📍 <span id="cld-adresse">—</span></p>
 
+      <!-- 💰 Avance du client (argent déposé d'avance, consommé par ses factures) -->
+      <div class="card avance-box" id="cldAvanceBox" style="display:none;">
+        <div class="avance-solde">💰 Avance disponible : <b id="cld-avance">0</b></div>
+        <p class="muted" style="margin:4px 0 10px;">L'argent que ce client t'a laissé d'avance. Ses prochaines factures sont payées avec, toutes seules. Ce n'est pas une vente : ça ne compte pas dans ton bénéfice.</p>
+        <div class="field-grid">
+          <div><label>Montant (<span class="cur-sym">FCFA</span>)</label><input id="cld-av-montant" type="number" min="0" step="1" inputmode="numeric" placeholder="ex : 5000000"></div>
+          <div><label>Mode</label><select id="cld-av-mode"><option value="Espèces">Espèces</option><option value="Mobile Money">Mobile Money</option><option value="Virement">Virement</option><option value="Chèque">Chèque</option></select></div>
+          <div><label>Date</label><input id="cld-av-date" type="date"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="primary" id="btnAvRecue" type="button">💰 Avance reçue</button>
+          <button class="ghost" id="btnAvDettes" type="button" style="display:none;">🧾 Payer ses dettes avec l'avance</button>
+          <button class="ghost" id="btnAvRendre" type="button">↩️ Rendre de l'argent</button>
+        </div>
+      </div>
+
       <div class="row-head"><h2>Enregistrer un paiement</h2></div>
       <div class="field-grid">
         <div>

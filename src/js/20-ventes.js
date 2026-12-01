@@ -59,6 +59,19 @@
     ov.querySelector('#vmX').addEventListener('click', close);
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
   }
+  // 💰 Avance du client choisi : on prévient le vendeur qu'elle paiera la facture
+  function venteAvanceInfo() {
+    const box = document.getElementById('f-avance-info'); if (!box) return;
+    const nom = (document.getElementById('f-client').value || '').trim().toLowerCase();
+    const c = avanceOn() && nom ? (state.clients || []).find(x => (x.nom || '').trim().toLowerCase() === nom) : null;
+    const av = c ? clientAvance(c.id) : 0;
+    if (!av) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    let tot = 0; try { tot = computeTotals(invoiceLines.filter(l => l.nom && Number(l.qte) > 0)).total || 0; } catch (e) {}
+    const use = Math.min(av, tot);
+    box.innerHTML = '💰 ' + escapeHtml(tr('Avance de')) + ' <b>' + escapeHtml(c.nom) + '</b> : <b>' + euros(av) + '</b>' + (tot > 0 ? '<br>➡️ ' + escapeHtml(tr('Cette facture sera payée avec l\'avance :')) + ' <b>' + euros(use) + '</b>' + (tot > use ? ' · ' + escapeHtml(tr('reste')) + ' ' + euros(tot - use) + ' (' + escapeHtml(saleType === 'credit' ? tr('à crédit') : tr('payé maintenant')) + ')' : ' · ' + escapeHtml(tr('il restera')) + ' ' + euros(av - use)) : '');
+    box.style.display = '';
+  }
+  ['input', 'change', 'blur'].forEach(ev => { const el = document.getElementById('f-client'); if (el) el.addEventListener(ev, () => venteAvanceInfo()); });
   function renderInvoiceLines() {
     const wrap = document.getElementById('invLines');
     wrap.innerHTML = '';
@@ -219,6 +232,7 @@
         infoEl.textContent = '';
       }
     }
+    try { venteAvanceInfo(); } catch (e) {}
   }
   ['f-remise', 'f-remise-unit', 'f-tva-mode', 'f-tva-taux'].forEach(id => {
     const el = document.getElementById(id);
@@ -356,6 +370,15 @@
       const payeRaw = document.getElementById('f-paye').value.trim();
       const mode = document.getElementById('f-mode-paiement').value;
       let montantPaye = payeRaw === '' ? (saleType === 'credit' ? 0 : total) : Math.max(0, Math.min(total, Number(payeRaw) || 0));
+      // Avance du client : elle paie d'abord la facture ; le reste est payé maintenant (comptant) ou devient une dette (crédit)
+      const avDispo = (avanceOn() && clientId) ? clientAvance(clientId) : 0;
+      const avUse = Math.min(avDispo, total);
+      let cashPart = montantPaye;
+      if (avUse > 0) {
+        cashPart = payeRaw === '' ? (saleType === 'credit' ? 0 : total - avUse) : Math.max(0, Math.min(total - avUse, Number(payeRaw) || 0));
+        montantPaye = avUse + cashPart;
+        invDoc.avance = avUse;
+      }
       invDoc.montantPaye = montantPaye;
       const remarque = (document.getElementById('f-remarque').value || '').trim();
       if (remarque) invDoc.remarque = remarque;
@@ -381,10 +404,14 @@
         await state.db.collection('factures').doc(invId).set(invDoc);
 
         // Note le paiement (mode, vendeur) : sert à l'historique du client ET au suivi de la caisse.
-        if (montantPaye > 0) {
+        if (avUse > 0) {
+          const avId = 'pa-' + Date.now().toString(36) + '-av' + Math.random().toString(36).slice(2, 6);
+          await state.db.doc('paiements/' + avId).set({ factureId: invId, clientId, montant: avUse, mode: AVANCE_MODE, date, operateur: state.currentUser ? state.currentUser.nom : '', createdAt: Date.now() });
+        }
+        if (cashPart > 0) {
           const payId = 'pa-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
           try {
-            await state.db.doc('paiements/' + payId).set({ factureId: invId, clientId: clientId || null, montant: montantPaye, mode, date, operateur: state.currentUser ? state.currentUser.nom : '', createdAt: Date.now() });
+            await state.db.doc('paiements/' + payId).set({ factureId: invId, clientId: clientId || null, montant: cashPart, mode, date, operateur: state.currentUser ? state.currentUser.nom : '', createdAt: Date.now() });
           } catch (payErr) {
             if (clientId) throw payErr;
             console.error(payErr);
@@ -409,7 +436,7 @@
       document.getElementById('f-echeance').value = '';
       setSaleType('comptant');
       renderInvoiceLines();
-      const resteMsg = montantPaye < total ? ` — reste à payer : ${euros(total - montantPaye)}` : '';
+      const resteMsg = (avUse > 0 ? ` — 💰 payé avec l'avance : ${euros(avUse)} (reste sur l'avance : ${euros(avDispo - avUse)})` : '') + (montantPaye < total ? ` — reste à payer : ${euros(total - montantPaye)}` : '');
       const nbHors = invDoc.lignes.filter(l => !l.matched).length;
       const stockMsg = nbHors === invDoc.lignes.length ? 'aucun article du catalogue, stock inchangé' : (nbHors ? `stock mis à jour (sauf ${nbHors} ligne(s) hors catalogue)` : 'stock mis à jour');
       toast(`Facture FAC-${String(num).padStart(4, '0')} finalisée — ${stockMsg}${resteMsg}.`);

@@ -17,7 +17,7 @@
     // moyenne des 7 jours précédents (jours avec ventes ou non)
     let s7 = 0; for (let k = 1; k <= 7; k++) { const d = bossDate(offset + k); s7 += all.filter(i => !i.annulee && !isDette(i) && i.date === d).reduce((s, i) => s + (Number(i.total) || 0), 0); }
     const moy7 = s7 / 7, delta = moy7 > 0 ? Math.round((ventes - moy7) / moy7 * 100) : null;
-    const pays = (state.paiements || []).filter(p => p.date === day);
+    const pays = (state.paiements || []).filter(p => p.date === day && payEncaisse(p));
     const encaisse = pays.reduce((s, p) => s + (Number(p.montant) || 0), 0);
     const parMode = {}; pays.forEach(p => { parMode[p.mode || 'Espèces'] = (parMode[p.mode || 'Espèces'] || 0) + (Number(p.montant) || 0); });
     const credit = inv.reduce((s, i) => s + Math.max(0, (Number(i.total) || 0) - (Number(i.montantPaye) || 0)), 0);

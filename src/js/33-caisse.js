@@ -28,6 +28,7 @@
     return (state.paiements || []).filter(p => {
       const inv = byId[p.factureId];
       if (inv && inv.annulee) return false;
+      if (!payEncaisse(p)) return false;   // payé avec l'avance : l'argent était déjà rentré au dépôt
       return p.date >= du && p.date <= au;
     });
   }
