@@ -377,7 +377,6 @@
       if (avUse > 0) {
         cashPart = payeRaw === '' ? (saleType === 'credit' ? 0 : total - avUse) : Math.max(0, Math.min(total - avUse, Number(payeRaw) || 0));
         montantPaye = avUse + cashPart;
-        invDoc.avance = avUse;
       }
       invDoc.montantPaye = montantPaye;
       const remarque = (document.getElementById('f-remarque').value || '').trim();

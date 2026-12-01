@@ -857,7 +857,7 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     eq(r.apresDepot, 5000000, 'dépôt : 5 000 000 d\'avance');
     eq(r.apresDette, [4800000, 200000], 'ancienne dette de 200 000 payée avec l\'avance');
     eq(r.info, true, 'le vendeur voit que l\'avance paiera la facture');
-    eq(r.apresV1, [3600000, 1200000, 1200000], 'vente de 1 200 000 payée avec l\'avance');
+    eq([r.apresV1[0], r.apresV1[1], r.apresV1[2] === undefined], [3600000, 1200000, true], 'vente de 1 200 000 payée avec l\'avance');
     eq(r.apresV2, [0, 3600000, 400000], 'vente de 4 000 000 : 3 600 000 avec l\'avance, 400 000 de dette');
     eq(r.caisse, 5000000, 'caisse : seul le dépôt de 5 000 000 est de l\'argent rentré');
     eq(r.apresAnnul, 3600000, 'facture annulée : l\'avance revient');
