@@ -63,3 +63,19 @@ tr.pf-sansprix input[data-pf-k="prixVente"]{border:2px solid #f59e0b;font-weight
 .pf-conv .pf-calc label{flex-wrap:wrap;white-space:normal}
 #pfReview td.pf-cfa{background:rgba(16,185,129,.12);color:#065f46;white-space:nowrap;text-align:right}
 #pfReview th.pf-cfa{background:rgba(16,185,129,.18);color:#065f46}
+/* Photo de facture : tableau compact sur petit téléphone (la case « prix de vente » reste grande) */
+@media (max-width:600px){
+  #pfReview td{padding:3px 2px}
+  #pfReview th{padding:4px 2px;font-size:10.5px;white-space:normal;line-height:1.2;vertical-align:bottom}
+  #pfReview td input:not([type=checkbox]),#pfReview td select{min-width:0!important;min-height:0!important;height:30px!important;padding:3px 5px!important;font-size:12.5px!important;border-radius:7px!important;margin:0!important}
+  #pfReview td.pf-n input{min-width:0!important;width:118px!important}
+  #pfReview td input[data-pf-k="quantite"]{width:44px!important}
+  #pfReview td input[data-pf-k="unite"]{width:56px!important}
+  #pfReview td input[data-pf-k="pieces"]{width:42px!important}
+  #pfReview td input[data-pf-k="prixAchat"]{width:60px!important}
+  #pfReview td select[data-pf-k="matchId"]{width:104px!important}
+  #pfReview td input[data-pf-k="prixVente"]{width:82px!important;height:38px!important;min-height:0!important;font-size:15px!important;font-weight:700;padding:4px 6px!important}
+  #pfReview td.pf-cfa{padding:2px 3px;font-size:11px;width:1%}
+  #pfReview th.pf-cfa{font-size:10px;padding:3px 2px;max-width:70px}
+  #pfReview .pf-det{font-size:11px;line-height:1.3}
+}
