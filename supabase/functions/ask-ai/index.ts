@@ -175,6 +175,14 @@ et, seulement si tu le connais bien, un prix de vente habituel au détail en ${d
 N'invente pas de produit que tu ne vois pas. Ignore les étiquettes illisibles.
 Produits déjà dans le catalogue (pour réutiliser le même nom quand c'est le même produit) : ${catalogue || "aucun"}
 Réponds UNIQUEMENT en JSON : {"produits":[{"nom":string,"categorie":string,"quantite":number,"unite":string,"prix_vente":number|null,"confiance":number}]}`
+        : body.devises
+        ? `Tu lis la facture ou le bon de livraison d'un fournisseur pour un commerçant d'Afrique de l'Ouest. La facture peut être en ${devise} ou dans une devise étrangère (yuan chinois ¥/RMB/元, dollar $, euro €, dirham AED…), parfois écrite en chinois ou en anglais.
+Recopie les montants EXACTEMENT comme ils sont écrits sur la facture, dans la devise de la facture : ne les convertis JAMAIS.
+Indique devise_facture = le code ISO de la devise des montants (CNY pour ¥/RMB/元, USD, EUR, AED, XOF pour F CFA…). Si rien n'est indiqué, mets "XOF".
+Relève le nom du fournisseur, la date, et chaque ligne : désignation (traduite en français si elle est en chinois, en gardant la marque et le format), quantité, unité, prix d'achat unitaire, total de la ligne.
+Si le prix unitaire manque, calcule-le avec total / quantité. Vérifie que les totaux sont cohérents ; sinon mets "doute": true sur la ligne.
+Produits déjà dans le catalogue (pour réutiliser le même nom quand c'est le même produit) : ${catalogue || "aucun"}
+Réponds UNIQUEMENT en JSON : {"fournisseur":string|null,"date":string|null,"devise_facture":string,"lignes":[{"nom":string,"quantite":number,"unite":string,"prix_achat":number|null,"total":number|null,"doute":boolean}],"total":number|null}`
         : `Tu lis la facture ou le bon de livraison d'un grossiste pour un commerçant d'Afrique de l'Ouest (montants en ${devise}).
 Relève le nom du fournisseur, la date, et chaque ligne : désignation, quantité, unité, prix d'achat unitaire, total de la ligne.
 Si le prix unitaire manque, calcule-le avec total / quantité. Vérifie que les totaux sont cohérents ; sinon mets "doute": true sur la ligne.

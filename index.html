@@ -7448,10 +7448,44 @@
     return 1;
   }
   const pfPcs = (r) => (pfDetailOn() && Number(r.pieces) > 1) ? Number(r.pieces) : 1;
-  const pfPaUnit = (r) => r.prixAchat == null ? null : Math.round(Number(r.prixAchat) / pfPcs(r));
+  // ---- Facture en devise étrangère (test : window.BB_TEST) : ¥, $, €, AED → monnaie du commerce ----
+  const pfDevOn = () => !!window.BB_TEST && pfMode === 'facture';
+  const PF_DEV = { CNY: { sym: '¥', nom: 'Yuan chinois (¥ / RMB)' }, USD: { sym: '$', nom: 'Dollar ($)' }, EUR: { sym: '€', nom: 'Euro (€)', fixe: 655.957 }, AED: { sym: 'AED', nom: 'Dirham (Dubaï)' } };
+  let pfConv = { dev: '', taux: 0, frais: 0 };
+  const pfLs = (k, v) => { try { if (v === undefined) return localStorage.getItem('bb_pf_' + k); localStorage.setItem('bb_pf_' + k, String(v)); } catch (e) {} return null; };
+  function pfDevNorm(d) {
+    const t = String(d || '').toUpperCase().replace(/\s/g, '');
+    if (!t) return '';
+    if (/CNY|RMB|YUAN|¥|元|CN¥/.test(t)) return 'CNY';
+    if (/USD|US\$|DOLLAR|^\$$/.test(t)) return 'USD';
+    if (/EUR|€/.test(t)) return 'EUR';
+    if (/AED|DIRHAM|DHS/.test(t)) return 'AED';
+    return '';   // XOF, FCFA, GNF… = monnaie du commerce : pas de conversion
+  }
+  function pfConvSet(dev) {
+    pfConv.dev = PF_DEV[dev] ? dev : '';
+    const t = Number(pfLs('taux_' + pfConv.dev)) || 0;
+    pfConv.taux = pfConv.dev ? (t > 0 ? t : (curCode() === 'XOF' && PF_DEV[pfConv.dev].fixe) || 0) : 0;
+    pfConv.frais = Number(pfLs('frais')) || 0;
+  }
+  const pfConvOn = () => pfDevOn() && !!pfConv.dev && pfConv.taux > 0;
+  const pfConvPa = (v) => v == null ? null : (pfConvOn() ? Number(v) * pfConv.taux * (1 + (Number(pfConv.frais) || 0) / 100) : Number(v));
+  const pfPaUnit = (r) => r.prixAchat == null ? null : Math.round(pfConvPa(r.prixAchat) / pfPcs(r));
+  function pfConvBar() {
+    if (!pfDevOn()) return '';
+    const d = pfConv.dev, sym = d ? PF_DEV[d].sym : curSym();
+    const opt = (v, t) => `<option value="${v}"${v === d ? ' selected' : ''}>${escapeHtml(t)}</option>`;
+    return `<div class="pf-conv"><label>💱 ${escapeHtml(tr('Devise de la facture'))}
+      <select data-pfc="dev">${opt('', curSym() + ' (' + tr('pas de conversion') + ')')}${Object.keys(PF_DEV).map(k => opt(k, PF_DEV[k].nom)).join('')}</select></label>
+      ${d ? `<label>1 ${escapeHtml(sym)} = <input type="number" min="0" step="any" data-pfc="taux" value="${pfConv.taux || ''}" placeholder="${d === 'CNY' ? 'ex. 85' : d === 'USD' ? 'ex. 600' : d === 'AED' ? 'ex. 165' : ''}"> ${escapeHtml(curSym())}</label>
+      <label>+ ${escapeHtml(tr('frais (transport, douane)'))} <input type="number" min="0" step="any" data-pfc="frais" value="${pfConv.frais || ''}" placeholder="0"> %</label>
+      <p class="hint-text" style="margin:4px 0 0;">${pfConvOn() ? '✅ ' + escapeHtml(tr('Les prix d\'achat sont convertis en')) + ' ' + escapeHtml(curSym()) + (pfConv.frais ? ' ' + escapeHtml(tr('avec les frais')) : '') + '.' : '⚠️ ' + escapeHtml(tr('Écris ton taux : combien tu paies 1')) + ' ' + escapeHtml(sym) + ' ' + escapeHtml(tr('chez ton agent ?'))}</p>` : ''}
+    </div>`;
+  }
   const pfPvAuto = (r) => { const pa = pfPaUnit(r); return pa ? Math.max(25, Math.round(pa * 1.15 / 25) * 25) : null; };
   function pfDetailTxt(r) {
-    const n = pfPcs(r); if (n <= 1) return '';
+    const n = pfPcs(r);
+    if (n <= 1) { const p1 = pfConvOn() ? pfPaUnit(r) : null; return p1 ? '≈ ' + escapeHtml(tr('achat')) + ' ' + euros(p1) : ''; }
     const pa = pfPaUnit(r);
     return '= <b>' + (Number(r.quantite) || 0) * n + '</b> ' + escapeHtml(tr('pièces')) + (pa ? ' · ' + escapeHtml(tr('achat')) + ' ' + euros(pa) + ' / ' + escapeHtml(tr('pièce')) : '');
   }
@@ -7463,10 +7497,10 @@
     if (!pfRows.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
     const isF = pfMode === 'facture';
     const opts = (sel) => '<option value="">➕ ' + escapeHtml(tr('Nouveau produit')) + '</option>' + (state.products || []).slice().sort((x, y) => (x.nom || '').localeCompare(y.nom || '')).map(p => `<option value="${escapeHtml(p.id)}"${p.id === sel ? ' selected' : ''}>${escapeHtml(p.nom)}</option>`).join('');
-    const head = isF && (pfMeta.fournisseur || pfMeta.date) ? `<p style="margin:0 0 8px;">🚚 <b>${escapeHtml(pfMeta.fournisseur || '?')}</b>${pfMeta.date ? ' · 📅 ' + escapeHtml(pfMeta.date) : ''}${pfMeta.total ? ' · ' + tr('Total') + ' ' + euros(pfMeta.total) : ''}</p>` : '';
+    const head = isF && (pfMeta.fournisseur || pfMeta.date) ? `<p style="margin:0 0 8px;">🚚 <b>${escapeHtml(pfMeta.fournisseur || '?')}</b>${pfMeta.date ? ' · 📅 ' + escapeHtml(pfMeta.date) : ''}${pfMeta.total ? ' · ' + tr('Total') + ' ' + (pfDevOn() && pfConv.dev ? Math.round(pfMeta.total).toLocaleString('fr-FR') + ' ' + escapeHtml(PF_DEV[pfConv.dev].sym) : euros(pfMeta.total)) : ''}</p>` : '';
     const det = pfDetailOn();
     const perte = (r) => isF && Number(r.prixVente) > 0 && Number(pfPaUnit(r)) > Number(r.prixVente);
-    box.innerHTML = head + (det ? `<p class="hint-text" style="margin:0 0 8px;">🛒 ${tr('Tu vends à la pièce ? Écris combien de pièces il y a dans 1 carton/pack, et ton prix de vente pour 1 pièce. L\'appli calcule le reste.')}</p>` : '') + `<div class="pf-scroll"><table><thead><tr><th></th><th>${tr('Produit')}</th><th>${tr('Quantité')}</th><th>${tr('Unité')}</th>${det ? `<th>${tr('Pièces dans 1 carton')}</th>` : ''}${isF ? `<th>${det ? tr('Prix d\'achat du carton') : tr('Prix d\'achat')}</th>` : ''}<th>${det ? tr('Prix de vente d\'1 pièce') : tr('Prix de vente')}</th><th>${tr('Dans le catalogue')}</th></tr></thead><tbody>` +
+    box.innerHTML = head + (isF ? pfConvBar() : '') + (det ? `<p class="hint-text" style="margin:0 0 8px;">🛒 ${tr('Tu vends à la pièce ? Écris combien de pièces il y a dans 1 carton/pack, et ton prix de vente pour 1 pièce. L\'appli calcule le reste.')}</p>` : '') + `<div class="pf-scroll"><table><thead><tr><th></th><th>${tr('Produit')}</th><th>${tr('Quantité')}</th><th>${tr('Unité')}</th>${det ? `<th>${tr('Pièces dans 1 carton')}</th>` : ''}${isF ? `<th>${det ? tr('Prix d\'achat du carton') : tr('Prix d\'achat')}${pfDevOn() && pfConv.dev ? ' (' + escapeHtml(PF_DEV[pfConv.dev].sym) + ')' : ''}</th>` : ''}<th>${det ? tr('Prix de vente d\'1 pièce') : tr('Prix de vente')}</th><th>${tr('Dans le catalogue')}</th></tr></thead><tbody>` +
       pfRows.map((r, i) => `<tr data-pfi="${i}"${perte(r) ? ' class="pf-perte"' : (r.sansPrix && !(Number(r.prixVente) > 0) ? ' class="pf-sansprix"' : '')}>
         <td><input type="checkbox" data-pf-k="on" ${r.on ? 'checked' : ''} style="width:auto; min-width:0;"></td>
         <td class="pf-n"><input data-pf-k="nom" value="${escapeHtml(r.nom)}">${r.doute ? `<div class="pf-doute">⚠️ ${tr('Chiffres à vérifier')}</div>` : ''}${det ? `<div class="pf-det" data-pf-det="${i}">${pfDetailTxt(r)}</div>` : ''}${perte(r) ? `<div class="pf-doute">⚠️ ${tr('Prix de vente plus bas que le prix d\'achat : tu vas vendre à perte')}</div>` : ''}${r.sansPrix && !r.matchId && !(Number(r.prixVente) > 0) ? `<div class="pf-doute">💰 ${tr('Prix de vente obligatoire')}</div>` : ''}${!isF && r.matchId ? `<div class="pf-doute">${tr('Déjà dans le catalogue : coché = le stock devient la quantité comptée')}</div>` : ''}</td>
@@ -7501,7 +7535,7 @@
       for (const f of [...files].slice(0, 3)) images.push(await pfResize(f));
       const catalogue = (state.products || []).slice(0, 400).map(p => p.nom).join(' ; ');
       step = '📤🧠 ' + tr(pfMode === 'facture' ? 'Envoi de la photo et lecture de la facture…' : 'Bel regarde ton étagère…'); showStep();
-      const { data, error } = await supabaseClient.functions.invoke('ask-ai', { body: { vision: pfMode, images, catalogue, devise: curSym(), lang: UI_LANG } });
+      const { data, error } = await supabaseClient.functions.invoke('ask-ai', { body: { vision: pfMode, images, catalogue, devise: curSym(), lang: UI_LANG, ...(pfDevOn() ? { devises: true } : {}) } });
       clearInterval(tick);
       if (error || !data || !data.resultat) {
         let msg = error && error.name === 'FunctionsFetchError' ? 'La photo n\'a pas pu être envoyée (réseau faible ou photo trop lourde). Réessaie avec une seule photo.' : 'La lecture de la photo n\'est pas encore activée.';
@@ -7512,6 +7546,7 @@
       const R = data.resultat;
       if (pfMode === 'facture') {
         pfMeta = { fournisseur: R.fournisseur || '', date: R.date || '', total: Number(R.total) || 0 };
+        pfConvSet(pfDevOn() ? pfDevNorm(R.devise_facture || R.devise) : '');
         pfRows = (R.lignes || []).map(l => {
           const q = Number(l.quantite) || 0, pa = l.prix_achat != null ? Math.round(Number(l.prix_achat)) : (l.total && q ? Math.round(l.total / q) : null);
           const matchId = pfMatch(l.nom), ex = matchId && state.products.find(p => p.id === matchId);
@@ -7569,6 +7604,12 @@
         return;
       }
     }
+    if (pfDevOn() && pfConv.dev && !(pfConv.taux > 0)) {
+      pfStatus('💱 ' + escapeHtml(tr('Écris ton taux : combien tu paies 1')) + ' ' + escapeHtml(PF_DEV[pfConv.dev].sym) + ' ' + escapeHtml(tr('chez ton agent ?')));
+      const ti = document.querySelector('#pfReview [data-pfc="taux"]'); if (ti) { try { ti.scrollIntoView({ block: 'center' }); ti.focus(); } catch (e) {} }
+      toast(tr('Écris le taux de change avant d\'enregistrer.'));
+      return;
+    }
     const btn = document.getElementById('pfSave'); if (btn) btn.disabled = true;
     const isF = pfMode === 'facture', fournisseur = isF ? (pfMeta.fournisseur || '') : '';
     let pfNote = '';
@@ -7580,7 +7621,7 @@
         const msg = `⚠️ Cette facture semble DÉJÀ enregistrée${quand ? ' (le ' + quand + (deja.operateur ? ', par ' + deja.operateur : '') + ')' : ''}.\n\nSi tu continues, la marchandise sera ajoutée DEUX FOIS au stock.\n\nContinuer quand même ?`;
         if (!confirm(msg)) { if (btn) btn.disabled = false; toast('Facture non enregistrée (doublon évité).'); return; }
       }
-      pfNote = 'Facture photo' + (fournisseur ? ' · ' + fournisseur : '') + (pfMeta.date ? ' · ' + pfMeta.date : '') + (pfMeta.total ? ' · total ' + Math.round(pfMeta.total) : '') + ' ' + [sig.meta, sig.lines].filter(Boolean).map(k => '[' + k + ']').join('');
+      pfNote = 'Facture photo' + (fournisseur ? ' · ' + fournisseur : '') + (pfMeta.date ? ' · ' + pfMeta.date : '') + (pfMeta.total ? ' · total ' + Math.round(pfMeta.total) + (pfConvOn() ? ' ' + PF_DEV[pfConv.dev].sym : '') : '') + (pfConvOn() ? ' · 1 ' + PF_DEV[pfConv.dev].sym + ' = ' + pfConv.taux + ' ' + curSym() + (pfConv.frais ? ' + ' + pfConv.frais + ' % frais' : '') : '') + ' ' + [sig.meta, sig.lines].filter(Boolean).map(k => '[' + k + ']').join('');
     }
     let crees = 0, maj = 0;
     const refs = new Set((state.products || []).map(p => p.ref));
@@ -7588,7 +7629,8 @@
       for (const r0 of rows) {
         // Vente au détail : 2 cartons de 60 = 120 pièces, prix d'achat ramené à 1 pièce
         const n = isF ? pfPcs(r0) : 1;
-        const r = n > 1 ? { ...r0, quantite: (Number(r0.quantite) || 0) * n, prixAchat: pfPaUnit(r0), unite: tr('pièce') } : r0;
+        // Prix d'achat dans la monnaie du commerce (converti si la facture est en ¥, $, €…)
+        const r = n > 1 ? { ...r0, quantite: (Number(r0.quantite) || 0) * n, prixAchat: pfPaUnit(r0), unite: tr('pièce') } : { ...r0, prixAchat: isF ? pfPaUnit(r0) : r0.prixAchat };
         const q = Number(r.quantite) || 0;
         const ex = r.matchId && state.products.find(p => p.id === r.matchId);
         if (ex) {
@@ -7628,7 +7670,26 @@
     card.querySelectorAll('[data-pf]').forEach(b => b.addEventListener('click', () => { pfMode = b.dataset.pf; file.click(); }));
     file.addEventListener('change', () => pfAnalyse(file.files || []));
     const rev = document.getElementById('pfReview');
+    // Barre de conversion : on recalcule sans tout redessiner (le curseur reste dans la case)
+    const pfConvMaj = () => {
+      pfRows.forEach((r, i) => {
+        if (r.pvAuto) r.prixVente = pfPvAuto(r);
+        const tr0 = rev.querySelector(`[data-pfi="${i}"]`); if (!tr0) return;
+        const pv = tr0.querySelector('[data-pf-k="prixVente"]'); if (pv && r.pvAuto) pv.value = r.prixVente == null ? '' : r.prixVente;
+        const d = tr0.querySelector('[data-pf-det]'); if (d) d.innerHTML = pfDetailTxt(r);
+        tr0.classList.toggle('pf-perte', Number(r.prixVente) > 0 && Number(pfPaUnit(r)) > Number(r.prixVente));
+      });
+      const h = rev.querySelector('.pf-conv .hint-text');
+      if (h) h.innerHTML = pfConvOn() ? '✅ ' + escapeHtml(tr('Les prix d\'achat sont convertis en')) + ' ' + escapeHtml(curSym()) + (pfConv.frais ? ' ' + escapeHtml(tr('avec les frais')) : '') + '.' : '⚠️ ' + escapeHtml(tr('Écris ton taux : combien tu paies 1')) + ' ' + escapeHtml(PF_DEV[pfConv.dev] ? PF_DEV[pfConv.dev].sym : '') + ' ' + escapeHtml(tr('chez ton agent ?'));
+    };
     rev.addEventListener('input', (e) => {
+      const c = e.target.dataset.pfc;
+      if (c === 'taux' || c === 'frais') {
+        const v = Number(e.target.value) || 0;
+        if (c === 'taux') { pfConv.taux = v; if (pfConv.dev && v > 0) pfLs('taux_' + pfConv.dev, v); }
+        else { pfConv.frais = v; pfLs('frais', v); }
+        pfConvMaj(); return;
+      }
       const tr0 = e.target.closest('[data-pfi]'), k = e.target.dataset.pfK; if (!tr0 || !k) return;
       const r = pfRows[Number(tr0.dataset.pfi)]; if (!r) return;
       if (k === 'on') r.on = e.target.checked;
@@ -7642,7 +7703,7 @@
       }
       if (k === 'on' || k === 'matchId') pfRender();
     });
-    rev.addEventListener('change', (e) => { if (e.target.dataset.pfK === 'on' || e.target.dataset.pfK === 'matchId') { const tr0 = e.target.closest('[data-pfi]'); const r = tr0 && pfRows[Number(tr0.dataset.pfi)]; if (r) { r[e.target.dataset.pfK] = e.target.dataset.pfK === 'on' ? e.target.checked : e.target.value; pfRender(); } } });
+    rev.addEventListener('change', (e) => { if (e.target.dataset.pfc === 'dev') { pfConvSet(e.target.value); pfRows.forEach(r => { if (r.pvAuto) r.prixVente = pfPvAuto(r); }); pfRender(); return; } if (e.target.dataset.pfK === 'on' || e.target.dataset.pfK === 'matchId') { const tr0 = e.target.closest('[data-pfi]'); const r = tr0 && pfRows[Number(tr0.dataset.pfi)]; if (r) { r[e.target.dataset.pfK] = e.target.dataset.pfK === 'on' ? e.target.checked : e.target.value; pfRender(); } } });
     rev.addEventListener('click', (e) => { if (e.target.id === 'pfSave') pfSave(); if (e.target.id === 'pfCancel') { pfRows = []; pfRender(); pfStatus(''); } });
   })();
 
@@ -11183,6 +11244,12 @@ tr.pf-sansprix input[data-pf-k="prixVente"]{border:2px solid #f59e0b;font-weight
 .pf-carton > summary{color:#15803d;}
 .pf-cgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
 @media (max-width:480px){.pf-cgrid{grid-template-columns:1fr 1fr;} .pf-cgrid label{font-size:12.5px;}}
+.pf-conv{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.35);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.pf-conv label{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;font-weight:600;margin:0;white-space:nowrap}
+.pf-conv label:first-child{flex-wrap:wrap;white-space:normal}
+.pf-conv input{width:84px!important;min-width:0!important;flex:0 0 84px;margin:0!important;padding:6px 8px}
+.pf-conv select{width:auto!important;max-width:240px;margin:0!important}
+.pf-conv .hint-text{flex-basis:100%}
 </style>
 </body>
 </html>

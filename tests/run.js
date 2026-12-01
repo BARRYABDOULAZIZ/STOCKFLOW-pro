@@ -442,6 +442,48 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     await p.close2();
   });
 
+  await test('Photo de facture en yuan (test) : taux + frais → prix d\'achat en F CFA', async () => {
+    const p = await open(browser);
+    const r = await p.app(`(async () => {
+      document.getElementById('loginOverlay').style.display = 'none';
+      document.querySelector('[data-tab="produits"]').click();
+      document.getElementById('photoFillCard').style.display = '';
+      window.BB_TEST = true; try { localStorage.removeItem('bb_pf_taux_CNY'); localStorage.removeItem('bb_pf_frais'); } catch (e) {}
+      const writes = [], sent = [];
+      state.db = { doc: (path) => ({ set: async (v) => writes.push(['set', path, v]), update: async (v) => writes.push(['update', path, v]) }), queueStock: async (id, d) => (Number((state.products.find(x => x.id === id) || {}).stock) || 0) + d };
+      state.products = [{ id: 'p-sac', ref: 'SAC', nom: 'Sac à main cuir', stock: 2, unite: 'pièce', prixVente: 15000, prixAchat: 9000 }];
+      window.logAction = () => {};
+      supabaseClient = { functions: { invoke: async (fn, o) => { sent.push(o.body); return { data: { resultat: { fournisseur: 'Yiwu Trading', devise_facture: 'RMB', total: 1200, lignes: [
+        { nom: 'Sac à main cuir', quantite: 10, unite: 'pièce', prix_achat: 100, total: 1000 },
+        { nom: 'Montre homme x20', quantite: 1, unite: 'carton', prix_achat: 200, total: 200 }] } }, error: null }; } } };
+      const blob = await (await fetch('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==')).blob();
+      pfMode = 'facture'; await pfAnalyse([new File([blob], 'f.png', { type: 'image/png' })]);
+      const bar = !!document.querySelector('#pfReview .pf-conv'), dev = (document.querySelector('[data-pfc="dev"]') || {}).value;
+      // Sans taux : enregistrement refusé
+      const avant = writes.length; document.getElementById('pfSave').click(); await new Promise(r => setTimeout(r, 100));
+      const bloque = writes.length === avant;
+      const set = (k, v) => { const el = document.querySelector('[data-pfc="' + k + '"]'); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+      set('taux', '85'); set('frais', '20');
+      pfRows.forEach(r => { if (!r.matchId) r.prixVente = 1000; });
+      document.getElementById('pfSave').click(); await new Promise(r => setTimeout(r, 300));
+      const up = writes.filter(w => w[1] === 'produits/p-sac' && w[0] === 'update').map(w => w[2].prixAchat);
+      const neu = writes.filter(w => w[0] === 'set' && w[1].startsWith('produits/')).map(w => [w[2].stock, w[2].prixAchat]);
+      // Facture en F CFA (pas de devise) : aucune conversion
+      supabaseClient.functions.invoke = async () => ({ data: { resultat: { fournisseur: 'Dakar', devise_facture: 'XOF', lignes: [{ nom: 'Sac à main cuir', quantite: 1, unite: 'pièce', prix_achat: 9500, total: 9500 }] } }, error: null });
+      await pfAnalyse([new File([blob], 'g.png', { type: 'image/png' })]);
+      const xof = [!!document.querySelector('[data-pfc="taux"]'), pfPaUnit(pfRows[0])];
+      return { bar, dev, flag: sent[0].devises === true, bloque, up, neu, memo: localStorage.getItem('bb_pf_taux_CNY'), xof };
+    })()`);
+    eq([r.bar, r.dev, r.flag], [true, 'CNY', true], 'devise reconnue (RMB → ¥) et demande envoyée à l\'IA');
+    eq(r.bloque, true, 'pas de taux = pas d\'enregistrement');
+    eq(r.up, [10200], 'sac : 100 ¥ × 85 + 20 % = 10 200 F');
+    eq(r.neu, [[20, 1020]], 'montres : carton de 20 à 200 ¥ → 1 020 F la pièce');
+    eq(r.memo, '85', 'le taux est retenu pour la prochaine fois');
+    eq(r.xof, [false, 9500], 'facture en F CFA : pas de conversion');
+    eq(p.errors, [], 'erreurs');
+    await p.close2();
+  });
+
   await test('Le point du patron : chiffres et alertes anti-vol', async () => {
     const p = await open(browser, { viewport: { width: 420, height: 1100 } });
     const night = new Date(); night.setHours(23, 10, 0, 0);

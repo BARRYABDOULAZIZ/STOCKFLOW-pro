@@ -51,3 +51,9 @@ tr.pf-sansprix input[data-pf-k="prixVente"]{border:2px solid #f59e0b;font-weight
 .pf-carton > summary{color:#15803d;}
 .pf-cgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
 @media (max-width:480px){.pf-cgrid{grid-template-columns:1fr 1fr;} .pf-cgrid label{font-size:12.5px;}}
+.pf-conv{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.35);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.pf-conv label{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;font-weight:600;margin:0;white-space:nowrap}
+.pf-conv label:first-child{flex-wrap:wrap;white-space:normal}
+.pf-conv input{width:84px!important;min-width:0!important;flex:0 0 84px;margin:0!important;padding:6px 8px}
+.pf-conv select{width:auto!important;max-width:240px;margin:0!important}
+.pf-conv .hint-text{flex-basis:100%}
