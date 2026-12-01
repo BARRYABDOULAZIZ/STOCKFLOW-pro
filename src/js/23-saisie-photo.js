@@ -65,6 +65,12 @@
     pfConv.taux = pfConv.dev ? (t > 0 ? t : (curCode() === 'XOF' && PF_DEV[pfConv.dev].fixe) || 0) : 0;
     pfConv.frais = Number(pfLs('frais')) || 0;
   }
+  // 🧮 Total des frais de l'arrivage ÷ total de toutes les factures (converti) = % à mettre sur chaque facture
+  function pfCalcPct(fraisTot, factTot) {
+    const base = Number(factTot) * (Number(pfConv.taux) || 0);
+    if (!(Number(fraisTot) > 0) || !(base > 0)) return null;
+    return Math.round(Number(fraisTot) / base * 1000) / 10;
+  }
   const pfConvOn = () => pfDevOn() && !!pfConv.dev && pfConv.taux > 0;
   const pfConvPa = (v) => v == null ? null : (pfConvOn() ? Number(v) * pfConv.taux * (1 + (Number(pfConv.frais) || 0) / 100) : Number(v));
   const pfPaUnit = (r) => r.prixAchat == null ? null : Math.round(pfConvPa(r.prixAchat) / pfPcs(r));
@@ -76,7 +82,15 @@
       <select data-pfc="dev">${opt('', curSym() + ' (' + tr('pas de conversion') + ')')}${Object.keys(PF_DEV).map(k => opt(k, PF_DEV[k].nom)).join('')}</select></label>
       ${d ? `<label>1 ${escapeHtml(sym)} = <input type="number" min="0" step="any" data-pfc="taux" value="${pfConv.taux || ''}" placeholder="${d === 'CNY' ? 'ex. 85' : d === 'USD' ? 'ex. 600' : d === 'AED' ? 'ex. 165' : ''}"> ${escapeHtml(curSym())}</label>
       <label>+ ${escapeHtml(tr('frais (transport, douane)'))} <input type="number" min="0" step="any" data-pfc="frais" value="${pfConv.frais || ''}" placeholder="0"> %</label>
-      <p class="hint-text" style="margin:4px 0 0;">${pfConvOn() ? '✅ ' + escapeHtml(tr('Les prix d\'achat sont convertis en')) + ' ' + escapeHtml(curSym()) + (pfConv.frais ? ' ' + escapeHtml(tr('avec les frais')) : '') + '.' : '⚠️ ' + escapeHtml(tr('Écris ton taux : combien tu paies 1')) + ' ' + escapeHtml(sym) + ' ' + escapeHtml(tr('chez ton agent ?'))}</p>` : ''}
+      <button type="button" class="ghost pf-calc-btn" data-pfc-act="calc">🧮 ${escapeHtml(tr('Calculer mon %'))}</button>
+      <div class="pf-calc" style="display:none;">
+        <p class="hint-text" style="margin:0 0 6px;">${escapeHtml(tr('Tu connais le total de tes frais pour tout l\'arrivage ? L\'appli trouve le % à mettre sur chaque facture.'))}</p>
+        <label>${escapeHtml(tr('Total de mes frais'))} <input type="number" min="0" step="any" data-pfc-c="frais" value="${Number(pfLs('calc_frais')) || ''}" placeholder="ex. 5000000"> ${escapeHtml(curSym())}</label>
+        <label>${escapeHtml(tr('Total de toutes mes factures'))} <input type="number" min="0" step="any" data-pfc-c="tot" value="${Number(pfLs('calc_tot_' + d)) || (pfMeta.total ? Math.round(pfMeta.total) : '')}" placeholder="ex. 200000"> ${escapeHtml(sym)}</label>
+        <div class="pf-calc-res hint-text" style="margin:4px 0;"></div>
+        <button type="button" class="primary" data-pfc-act="ok">✅ ${escapeHtml(tr('Mettre ce %'))}</button>
+      </div>
+      <p class="hint-text pf-conv-st" style="margin:4px 0 0;">${pfConvOn() ? '✅ ' + escapeHtml(tr('Les prix d\'achat sont convertis en')) + ' ' + escapeHtml(curSym()) + (pfConv.frais ? ' ' + escapeHtml(tr('avec les frais')) : '') + '.' : '⚠️ ' + escapeHtml(tr('Écris ton taux : combien tu paies 1')) + ' ' + escapeHtml(sym) + ' ' + escapeHtml(tr('chez ton agent ?'))}</p>` : ''}
     </div>`;
   }
   const pfPvAuto = (r) => { const pa = pfPaUnit(r); return pa ? Math.max(25, Math.round(pa * 1.15 / 25) * 25) : null; };
@@ -276,10 +290,17 @@
         const d = tr0.querySelector('[data-pf-det]'); if (d) d.innerHTML = pfDetailTxt(r);
         tr0.classList.toggle('pf-perte', Number(r.prixVente) > 0 && Number(pfPaUnit(r)) > Number(r.prixVente));
       });
-      const h = rev.querySelector('.pf-conv .hint-text');
+      const h = rev.querySelector('.pf-conv .pf-conv-st');
       if (h) h.innerHTML = pfConvOn() ? '✅ ' + escapeHtml(tr('Les prix d\'achat sont convertis en')) + ' ' + escapeHtml(curSym()) + (pfConv.frais ? ' ' + escapeHtml(tr('avec les frais')) : '') + '.' : '⚠️ ' + escapeHtml(tr('Écris ton taux : combien tu paies 1')) + ' ' + escapeHtml(PF_DEV[pfConv.dev] ? PF_DEV[pfConv.dev].sym : '') + ' ' + escapeHtml(tr('chez ton agent ?'));
     };
     rev.addEventListener('input', (e) => {
+      if (e.target.dataset.pfcC) {
+        const box = e.target.closest('.pf-calc'), res = box && box.querySelector('.pf-calc-res');
+        const fr = box.querySelector('[data-pfc-c="frais"]').value, tt = box.querySelector('[data-pfc-c="tot"]').value;
+        const pct = pfCalcPct(fr, tt);
+        if (res) res.innerHTML = !(pfConv.taux > 0) ? '⚠️ ' + escapeHtml(tr('Écris d\'abord ton taux (1 ¥ = combien ?)')) : pct == null ? '' : '= <b>' + Number(tt).toLocaleString('fr-FR') + ' ' + escapeHtml(PF_DEV[pfConv.dev].sym) + ' × ' + pfConv.taux + ' = ' + Math.round(Number(tt) * pfConv.taux).toLocaleString('fr-FR') + ' ' + escapeHtml(curSym()) + '</b> ' + escapeHtml(tr('de marchandises')) + ' → ' + escapeHtml(tr('frais')) + ' <b>+' + pct + ' %</b>';
+        return;
+      }
       const c = e.target.dataset.pfc;
       if (c === 'taux' || c === 'frais') {
         const v = Number(e.target.value) || 0;
@@ -301,6 +322,19 @@
       if (k === 'on' || k === 'matchId') pfRender();
     });
     rev.addEventListener('change', (e) => { if (e.target.dataset.pfc === 'dev') { pfConvSet(e.target.value); pfRows.forEach(r => { if (r.pvAuto) r.prixVente = pfPvAuto(r); }); pfRender(); return; } if (e.target.dataset.pfK === 'on' || e.target.dataset.pfK === 'matchId') { const tr0 = e.target.closest('[data-pfi]'); const r = tr0 && pfRows[Number(tr0.dataset.pfi)]; if (r) { r[e.target.dataset.pfK] = e.target.dataset.pfK === 'on' ? e.target.checked : e.target.value; pfRender(); } } });
+    rev.addEventListener('click', (e) => {
+      const act = e.target.dataset && e.target.dataset.pfcAct; if (!act) return;
+      const box = rev.querySelector('.pf-calc'); if (!box) return;
+      if (act === 'calc') { box.style.display = box.style.display === 'none' ? '' : 'none'; const i = box.querySelector('[data-pfc-c="frais"]'); if (i && box.style.display === '') { try { i.focus(); } catch (er) {} i.dispatchEvent(new Event('input', { bubbles: true })); } return; }
+      if (act === 'ok') {
+        const fr = box.querySelector('[data-pfc-c="frais"]').value, tt = box.querySelector('[data-pfc-c="tot"]').value;
+        const pct = pfCalcPct(fr, tt);
+        if (pct == null) { toast(!(pfConv.taux > 0) ? tr('Écris d\'abord ton taux (1 ¥ = combien ?)') : tr('Remplis les deux totaux.')); return; }
+        pfLs('calc_frais', fr); pfLs('calc_tot_' + pfConv.dev, tt);
+        const fi = rev.querySelector('[data-pfc="frais"]'); if (fi) { fi.value = pct; fi.dispatchEvent(new Event('input', { bubbles: true })); }
+        box.style.display = 'none'; toast('🧮 ' + tr('Frais') + ' +' + pct + ' %');
+      }
+    });
     rev.addEventListener('click', (e) => { if (e.target.id === 'pfSave') pfSave(); if (e.target.id === 'pfCancel') { pfRows = []; pfRender(); pfStatus(''); } });
   })();
 

@@ -463,7 +463,15 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
       const avant = writes.length; document.getElementById('pfSave').click(); await new Promise(r => setTimeout(r, 100));
       const bloque = writes.length === avant;
       const set = (k, v) => { const el = document.querySelector('[data-pfc="' + k + '"]'); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
-      set('taux', '85'); set('frais', '20');
+      set('taux', '85');
+      // 🧮 Calculer mon % : 5 100 F de frais pour 200 ¥ de factures (× 85 = 17 000 F) → +30 %
+      document.querySelector('[data-pfc-act="calc"]').click();
+      const cset = (k, v) => { const el = document.querySelector('[data-pfc-c="' + k + '"]'); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+      cset('frais', '5100'); cset('tot', '200');
+      const apercu = document.querySelector('.pf-calc-res').textContent;
+      document.querySelector('[data-pfc-act="ok"]').click();
+      window.__calc = [document.querySelector('[data-pfc="frais"]').value, apercu.includes('+30 %')];
+      set('frais', '20');
       pfRows.forEach(r => { if (!r.matchId) r.prixVente = 1000; });
       document.getElementById('pfSave').click(); await new Promise(r => setTimeout(r, 300));
       const up = writes.filter(w => w[1] === 'produits/p-sac' && w[0] === 'update').map(w => w[2].prixAchat);
@@ -472,7 +480,7 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
       supabaseClient.functions.invoke = async () => ({ data: { resultat: { fournisseur: 'Dakar', devise_facture: 'XOF', lignes: [{ nom: 'Sac à main cuir', quantite: 1, unite: 'pièce', prix_achat: 9500, total: 9500 }] } }, error: null });
       await pfAnalyse([new File([blob], 'g.png', { type: 'image/png' })]);
       const xof = [!!document.querySelector('[data-pfc="taux"]'), pfPaUnit(pfRows[0])];
-      return { bar, dev, flag: sent[0].devises === true, bloque, up, neu, memo: localStorage.getItem('bb_pf_taux_CNY'), xof };
+      return { bar, dev, flag: sent[0].devises === true, bloque, up, neu, memo: localStorage.getItem('bb_pf_taux_CNY'), xof, calc: window.__calc };
     })()`);
     eq([r.bar, r.dev, r.flag], [true, 'CNY', true], 'devise reconnue (RMB → ¥) et demande envoyée à l\'IA');
     eq(r.bloque, true, 'pas de taux = pas d\'enregistrement');
@@ -480,6 +488,7 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     eq(r.neu, [[20, 1020]], 'montres : carton de 20 à 200 ¥ → 1 020 F la pièce');
     eq(r.memo, '85', 'le taux est retenu pour la prochaine fois');
     eq(r.xof, [false, 9500], 'facture en F CFA : pas de conversion');
+    eq(r.calc, ['30', true], '🧮 total des frais ÷ total des factures = +30 %');
     eq(p.errors, [], 'erreurs');
     await p.close2();
   });
