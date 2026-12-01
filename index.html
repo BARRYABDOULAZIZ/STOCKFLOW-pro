@@ -1964,7 +1964,7 @@
   // Facture payée avec l'avance = paiement de mode 'Avance client' : pas d'argent neuf dans la caisse.
   const AVANCE_FID = 'avance', AVANCE_MODE = 'Avance client';
   const payEncaisse = (p) => !!p && p.mode !== AVANCE_MODE;
-  const avanceOn = () => !!window.BB_TEST;   // en test sur les comptes de test d'abord
+  const avanceOn = () => true;   // ouvert à toutes les boutiques
   function clientAvance(clientId) {
     if (!clientId) return 0;
     const annulees = new Set((state.invoices || []).filter(i => i.annulee).map(i => i.id));
