@@ -11296,7 +11296,7 @@ tr.pf-sansprix input[data-pf-k="prixVente"]{border:2px solid #f59e0b;font-weight
 .pf-conv select{width:auto!important;max-width:240px;margin:0!important}
 .pf-conv .hint-text{flex-basis:100%}
 .pf-conv .pf-calc-btn{padding:6px 10px;font-size:.9em}
-.pf-conv .pf-calc{flex-basis:100%;background:#fff;border:1px dashed rgba(14,165,233,.5);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.pf-conv .pf-calc{flex-basis:100%;background:var(--paper-2);color:var(--ink);border:1px dashed rgba(14,165,233,.5);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
 .pf-conv .pf-calc input{width:120px!important;flex:0 0 120px}
 .pf-conv .pf-calc label{flex-wrap:wrap;white-space:normal}
 #pfReview td.pf-cfa{background:rgba(16,185,129,.12);color:#065f46;white-space:nowrap;text-align:right}
@@ -11317,6 +11317,12 @@ tr.pf-sansprix input[data-pf-k="prixVente"]{border:2px solid #f59e0b;font-weight
   #pfReview th.pf-cfa{font-size:10px;padding:3px 2px;max-width:70px}
   #pfReview .pf-det{font-size:11px;line-height:1.3}
 }
+
+/* Mode sombre : textes lisibles dans la barre de conversion et la colonne F CFA */
+.pf-conv,.pf-conv label,.pf-conv .hint-text,.pf-conv .pf-calc-res{color:var(--ink)}
+.pf-conv .pf-calc-res b{color:#0ea5e9}
+:root[data-theme="dark"] #pfReview td.pf-cfa,:root[data-theme="dark"] #pfReview th.pf-cfa{color:#6ee7b7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #pfReview td.pf-cfa,:root:not([data-theme="light"]) #pfReview th.pf-cfa{color:#6ee7b7}}
 </style>
 </body>
 </html>
