@@ -112,6 +112,9 @@
     ['Corned beef', 'Conserves', 'boîte'], ['Bonbons 25 pièces', 'Épicerie', 'paquet'], ['Bonbons Bégué', 'Épicerie', 'paquet'],
     ['Fanta 1,5 L', 'Boissons', 'bouteille'], ['Beurre Jadida carton', 'Frais', 'carton'], ['Chocolat Chocopain 500 g', 'Épicerie', 'pot'],
     ['Riz parfumé au kilo', 'Détail', 'kg'], ['Maïs au kilo', 'Détail', 'kg'], ['Oignons au kilo', 'Détail', 'kg'],
+    // Ajoutés le 04/12/2026 (demandés par Aziz) : beauté et maison
+    ['Teinture noire pour cheveux (Black Hair)', 'Beauté', 'tube'], ['Crème défrisante (lisser les cheveux)', 'Beauté', 'pot'],
+    ['Lait de beauté', 'Beauté', 'bouteille'], ['Crème de beauté', 'Beauté', 'pot'], ['Désodorisant pour chambre', 'Maison', 'pièce'],
     // Électricité
     ['Ampoule LED 5 W', 'Électricité', 'pièce'], ['Ampoule LED 10 W', 'Électricité', 'pièce'], ['Ampoule LED 15 W', 'Électricité', 'pièce'], ['Ampoule LED 20 W', 'Électricité', 'pièce'], ['Ampoule LED 40 W', 'Électricité', 'pièce'], ...suggTailles('Ampoule LED 3 couleurs', 'Électricité', 'pièce'),
     ['Hublot LED', 'Électricité', 'pièce'], ['Spot LED', 'Électricité', 'pièce'], ['Douille', 'Électricité', 'pièce'], ['Fil électrique 1,5', 'Électricité', 'rouleau'], ['Fil électrique 2,5', 'Électricité', 'rouleau'], ['Câble 0,75', 'Électricité', 'rouleau'],
