@@ -173,3 +173,25 @@
   @keyframes bounceIn { 0% { transform:translateX(-50%) translateY(24px) scale(.9); } 100% { transform:translateX(-50%) translateY(0) scale(1); } }
   @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
   @media print { header.top, nav.tabs { display:none !important; } }
+  /* Badge du profil « pro » + menu (comptes de test d'abord) */
+  header.top #userBadge.ub-pro { display:inline-flex !important; align-items:center; gap:9px; padding:4px 10px 4px 4px; border-radius:999px; white-space:nowrap; max-width:240px; }
+  .ub-av { flex:0 0 auto; display:inline-grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fff; color:#c2187a; font:800 13px/1 'Sora','Plus Jakarta Sans',sans-serif; letter-spacing:.02em; box-shadow:0 2px 6px rgba(0,0,0,.18); overflow:hidden; }
+  .ub-av-img img { width:100%; height:100%; object-fit:cover; }
+  .ub-txt { display:flex; flex-direction:column; line-height:1.15; min-width:0; text-align:start; }
+  .ub-txt b { font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; }
+  .ub-txt small { font-size:10.5px; font-weight:600; opacity:.85; text-transform:uppercase; letter-spacing:.04em; }
+  .ub-chev { font-size:11px; opacity:.85; }
+  header.top > div:last-child { position:relative; }
+  .ub-menu { position:absolute; top:calc(100% + 8px); inset-inline-end:0; z-index:160; width:270px; max-width:calc(100vw - 24px); background:var(--paper-2, #fff); color:var(--ink, #1c1c28); border:1px solid var(--line); border-radius:16px; box-shadow:0 14px 34px rgba(0,0,0,.28); padding:6px; animation:ubIn .14s ease-out; }
+  @keyframes ubIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+  .ub-head { display:flex; align-items:center; gap:10px; padding:10px 10px 12px; border-bottom:1px solid var(--line); margin-bottom:4px; }
+  .ub-head .ub-av { width:42px; height:42px; font-size:15px; background:linear-gradient(135deg,#c2187a,#f0569b); color:#fff; }
+  .ub-head b { display:block; font-size:14.5px; }
+  .ub-head > div > span { display:block; font-size:12px; color:var(--muted, #6b6b7b); }
+  .ub-head > div > .ub-mail { font-size:11px; word-break:break-all; }
+  .ub-menu button { display:flex; align-items:center; gap:10px; width:100%; padding:10px; border:none; background:none; color:inherit; font:inherit; font-size:14px; font-weight:600; text-align:start; border-radius:10px; cursor:pointer; }
+  .ub-menu button:hover, .ub-menu button:focus-visible { background:rgba(194,24,122,.08); }
+  .ub-menu button small { display:block; font-size:11.5px; font-weight:500; color:var(--muted, #6b6b7b); }
+  .ub-ic { width:24px; text-align:center; font-size:17px; }
+  .ub-menu .ub-out { color:#d63031; border-top:1px solid var(--line); border-radius:0 0 10px 10px; margin-top:4px; }
+  @media (max-width:720px) { header.top #userBadge.ub-pro { max-width:200px; } .ub-txt b { max-width:120px; } }

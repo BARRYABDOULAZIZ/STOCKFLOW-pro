@@ -232,7 +232,62 @@
     await finishSignup(data.session.user);
   }));
 
-  document.getElementById('userBadge').addEventListener('click', async () => {
+  // ---- Badge du profil (en haut) : version « pro » avec menu, en test sur les comptes de test (window.BB_TEST) ----
+  function ubPro() { return !!window.BB_TEST; }
+  function ubInitiales(n) { const m = String(n || '?').trim().split(/\s+/).filter(Boolean); return ((m[0] || '?')[0] + (m.length > 1 ? m[m.length - 1][0] : '')).toUpperCase(); }
+  function ubAvatar() {
+    const c = state.commerce || {}, u = state.currentUser || {};
+    const logo = c.logoUrl && /^(data:image|https?:)/.test(c.logoUrl) ? c.logoUrl : '';
+    return logo ? `<span class="ub-av ub-av-img"><img src="${escapeHtml(logo)}" alt=""></span>` : `<span class="ub-av">${escapeHtml(ubInitiales(u.nom))}</span>`;
+  }
+  function ubRender() {
+    const badge = document.getElementById('userBadge'); const u = state.currentUser;
+    if (!badge || !u) return;
+    const role = ROLE_LABEL[u.role] || u.role || '';
+    if (!ubPro()) { badge.classList.remove('ub-pro'); badge.textContent = `👤 ${u.nom} · ${role}`; badge.title = 'Déconnexion'; return; }
+    badge.classList.add('ub-pro'); badge.title = tr('Mon profil');
+    badge.innerHTML = `${ubAvatar()}<span class="ub-txt"><b>${escapeHtml(u.nom || '')}</b><small>${escapeHtml(tr(role))}</small></span><span class="ub-chev">▾</span>`;
+  }
+  window.ubRender = ubRender;
+  function ubGoTab(tab, sel) {
+    const b = document.querySelector(`nav.tabs button[data-tab="${tab}"]`);
+    if (!b || b.style.display === 'none') return;
+    b.click();
+    setTimeout(() => { const el = sel && document.querySelector(sel); if (el) { const card = el.closest('.card') || el; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (el.matches('input')) try { el.focus({ preventScroll: true }); } catch (e) {} } }, 120);
+  }
+  function ubCloseMenu() { const m = document.getElementById('ubMenu'); if (m) m.remove(); document.removeEventListener('click', ubOutside, true); }
+  function ubOutside(e) { const m = document.getElementById('ubMenu'), b = document.getElementById('userBadge'); if (m && !m.contains(e.target) && !b.contains(e.target)) ubCloseMenu(); }
+  function ubOpenMenu() {
+    if (document.getElementById('ubMenu')) { ubCloseMenu(); return; }
+    const u = state.currentUser || {}, c = state.commerce || {};
+    const tabOk = (t) => { const b = document.querySelector(`nav.tabs button[data-tab="${t}"]`); return b && b.style.display !== 'none'; };
+    const items = [
+      tabOk('donnees') && ['boutique', '🏪', 'Ma boutique', 'Nom, logo, adresse, téléphone'],
+      tabOk('parametres') && document.getElementById('aboCard') && document.getElementById('aboCard').style.display !== 'none' && ['abo', '💳', 'Mon abonnement', ''],
+      tabOk('parametres') && ['equipe', '👥', 'Mon équipe', ''],
+      tabOk('parametres') && ['pass', '🔐', 'Changer mon mot de passe', ''],
+    ].filter(Boolean);
+    const m = document.createElement('div');
+    m.id = 'ubMenu'; m.className = 'ub-menu'; m.setAttribute('role', 'menu');
+    m.innerHTML = `<div class="ub-head">${ubAvatar()}<div><b>${escapeHtml(u.nom || '')}</b><span>${escapeHtml(tr(ROLE_LABEL[u.role] || ''))}${c.nom ? ' · ' + escapeHtml(c.nom) : ''}</span>${u.email ? `<span class="ub-mail">${escapeHtml(u.email)}</span>` : ''}</div></div>` +
+      items.map(([k, ic, t, sub]) => `<button type="button" role="menuitem" data-ub="${k}"><span class="ub-ic">${ic}</span><span>${escapeHtml(tr(t))}${sub ? `<small>${escapeHtml(tr(sub))}</small>` : ''}</span></button>`).join('') +
+      `<button type="button" role="menuitem" data-ub="logout" class="ub-out"><span class="ub-ic">🚪</span><span>${escapeHtml(tr('Se déconnecter'))}</span></button>`;
+    document.getElementById('userBadge').insertAdjacentElement('afterend', m);
+    m.addEventListener('click', (e) => {
+      const k = e.target.closest('[data-ub]') && e.target.closest('[data-ub]').dataset.ub; if (!k) return;
+      ubCloseMenu();
+      if (k === 'boutique') ubGoTab('donnees', '#panel-donnees .card');
+      else if (k === 'abo') ubGoTab('parametres', '#aboCard');
+      else if (k === 'equipe') ubGoTab('parametres', '#pmTeamBody');
+      else if (k === 'pass') ubGoTab('parametres', '#pm-pass1');
+      else if (k === 'logout') ubLogout();
+    });
+    setTimeout(() => document.addEventListener('click', ubOutside, true), 0);
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ubCloseMenu(); });
+
+  document.getElementById('userBadge').addEventListener('click', () => { if (ubPro()) ubOpenMenu(); else ubLogout(); });
+  async function ubLogout() {
     if (!confirm('Se déconnecter ?')) return;
     // Téléphone partagé, prêté ou vendu : on peut aussi effacer la copie des données gardée sur l'appareil
     const effacer = confirm('Effacer aussi les données de la boutique gardées sur ce téléphone ?\n\nOK = effacer (conseillé si le téléphone est partagé)\nAnnuler = les garder (ouverture plus rapide la prochaine fois)');
@@ -252,7 +307,7 @@
     try { await supabaseClient.auth.signOut(); } catch (e) { console.error(e); }
     clearAuthSecrets();
     handleSignedOut();
-  });
+  }
 
   // Fin d'inscription : le profil existe maintenant, on peut le charger (l'écouteur d'auth l'ignorait pendant l'inscription)
   // Confirmation de l'e-mail : message clair après l'inscription
@@ -314,6 +369,7 @@
     const badge = document.getElementById('userBadge');
     badge.style.display = 'inline-block';
     badge.textContent = `👤 ${state.currentUser.nom} · ${ROLE_LABEL[state.currentUser.role]}`;
+    try { ubRender(); } catch (e) { console.error(e); }
     updateCommerceForm();
     applyRoleVisibility();
     try { localStorage.setItem('sf_last_user', user.id); } catch (e) {}

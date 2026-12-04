@@ -53,6 +53,7 @@
       }
       aiAskOk = true;
       window.BB_TEST = true;
+      try { if (window.ubRender) window.ubRender(); } catch (e) {}
       try { pfSimpleApply(); pfCartonApply(); } catch (e) { console.error(e); }
       try { expRefresh(); } catch (e) { console.error(e); }
       try { renderLangPickers(); } catch (e) {}
