@@ -195,3 +195,6 @@
   .ub-ic { width:24px; text-align:center; font-size:17px; }
   .ub-menu .ub-out { color:#d63031; border-top:1px solid var(--line); border-radius:0 0 10px 10px; margin-top:4px; }
   @media (max-width:720px) { header.top #userBadge.ub-pro { max-width:200px; } .ub-txt b { max-width:120px; } }
+  nav.tabs button.ub-tab-hide { display:none !important; }
+  .ub-sep { font:800 13px/1.2 'Sora','Plus Jakarta Sans',sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--muted, #6b6b7b); margin:22px 4px 10px; scroll-margin-top:90px; }
+  .ub-sep:first-child { margin-top:4px; font-size:20px; text-transform:none; letter-spacing:-.01em; color:var(--ink, #1c1c28); }

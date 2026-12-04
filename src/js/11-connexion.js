@@ -246,14 +246,33 @@
     const role = ROLE_LABEL[u.role] || u.role || '';
     if (!ubPro()) { badge.classList.remove('ub-pro'); badge.textContent = `👤 ${u.nom} · ${role}`; badge.title = 'Déconnexion'; return; }
     badge.classList.add('ub-pro'); badge.title = tr('Mon profil');
+    try { ubProfilLayout(); } catch (e) { console.error(e); }
     badge.innerHTML = `${ubAvatar()}<span class="ub-txt"><b>${escapeHtml(u.nom || '')}</b><small>${escapeHtml(tr(role))}</small></span><span class="ub-chev">▾</span>`;
   }
   window.ubRender = ubRender;
+  // ---- Page « Mon profil » (comptes de test) : Paramètres + Données réunis, onglets retirés du menu ----
+  function ubProfilLayout() {
+    if (!ubPro() || document.body.dataset.ubProfil) return;
+    const par = document.getElementById('panel-parametres'), don = document.getElementById('panel-donnees');
+    if (!par || !don) return;
+    document.body.dataset.ubProfil = '1';
+    const cardOf = (sel, root) => { const el = (root || document).querySelector(sel); return el && (el.classList.contains('card') ? el : el.closest('.card')); };
+    const boutique = cardOf('#cm-nom', don), invite = document.getElementById('inviteCard'), abo = document.getElementById('aboCard');
+    const equipe = cardOf('#pmTeamBody', par), compte = cardOf('#pm-email', par), legal = cardOf('[data-legal="cgu"]', par), suppr = cardOf('#btnDeleteAccount', par);
+    const sauvegardes = [...don.querySelectorAll(':scope > .card')].filter(c => c !== boutique && c !== invite);
+    const h = boutique && boutique.querySelector('h2'); if (h) h.textContent = '🏪 ' + tr('Ma boutique');
+    const eh = equipe && equipe.querySelector('.hint-text'); if (eh) eh.textContent = tr("Change le rôle ou retire l'accès de quelqu'un. Le code pour inviter un nouveau membre est juste en dessous.");
+    const sep = (txt, id) => { const d = document.createElement('div'); d.className = 'ub-sep'; if (id) d.id = id; d.textContent = txt; return d; };
+    const order = [sep('👤 ' + tr('Mon profil')), boutique, abo, equipe, invite, compte, sep('💾 ' + tr('Sauvegardes'), 'ubSepSauv'), ...sauvegardes, sep('ℹ️ ' + tr('Autres')), legal, suppr];
+    order.filter(Boolean).forEach(el => par.appendChild(el));
+    ['parametres', 'donnees'].forEach(t => document.querySelectorAll(`nav.tabs button[data-tab="${t}"]`).forEach(b => b.classList.add('ub-tab-hide')));
+  }
   function ubGoTab(tab, sel) {
     const b = document.querySelector(`nav.tabs button[data-tab="${tab}"]`);
     if (!b || b.style.display === 'none') return;
     b.click();
-    setTimeout(() => { const el = sel && document.querySelector(sel); if (el) { const card = el.closest('.card') || el; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (el.matches('input')) try { el.focus({ preventScroll: true }); } catch (e) {} } }, 120);
+    if (tab === 'parametres' && document.body.dataset.ubProfil) { try { loadAuditLogs(); } catch (e) {} }
+    setTimeout(() => { const el = sel && document.querySelector(sel); if (el) { const card = el.closest('.card') || el; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (sel === '#pm-pass1') try { el.focus({ preventScroll: true }); } catch (e) {} } }, 120);
   }
   function ubCloseMenu() { const m = document.getElementById('ubMenu'); if (m) m.remove(); document.removeEventListener('click', ubOutside, true); }
   function ubOutside(e) { const m = document.getElementById('ubMenu'), b = document.getElementById('userBadge'); if (m && !m.contains(e.target) && !b.contains(e.target)) ubCloseMenu(); }
@@ -261,11 +280,14 @@
     if (document.getElementById('ubMenu')) { ubCloseMenu(); return; }
     const u = state.currentUser || {}, c = state.commerce || {};
     const tabOk = (t) => { const b = document.querySelector(`nav.tabs button[data-tab="${t}"]`); return b && b.style.display !== 'none'; };
+    const lay = !!document.body.dataset.ubProfil;
     const items = [
+      lay && tabOk('parametres') && ['profil', '👤', 'Mon profil', 'Boutique, équipe, compte, sauvegardes'],
       tabOk('donnees') && ['boutique', '🏪', 'Ma boutique', 'Nom, logo, adresse, téléphone'],
       tabOk('parametres') && document.getElementById('aboCard') && document.getElementById('aboCard').style.display !== 'none' && ['abo', '💳', 'Mon abonnement', ''],
       tabOk('parametres') && ['equipe', '👥', 'Mon équipe', ''],
       tabOk('parametres') && ['pass', '🔐', 'Changer mon mot de passe', ''],
+      lay && tabOk('donnees') && ['sauv', '💾', 'Sauvegardes', 'Export, import, journal'],
     ].filter(Boolean);
     const m = document.createElement('div');
     m.id = 'ubMenu'; m.className = 'ub-menu'; m.setAttribute('role', 'menu');
@@ -276,7 +298,10 @@
     m.addEventListener('click', (e) => {
       const k = e.target.closest('[data-ub]') && e.target.closest('[data-ub]').dataset.ub; if (!k) return;
       ubCloseMenu();
-      if (k === 'boutique') ubGoTab('donnees', '#panel-donnees .card');
+      const L = !!document.body.dataset.ubProfil;
+      if (k === 'profil') ubGoTab('parametres', '#panel-parametres .ub-sep');
+      else if (k === 'sauv') ubGoTab('parametres', '#ubSepSauv');
+      else if (k === 'boutique') L ? ubGoTab('parametres', '#cm-nom') : ubGoTab('donnees', '#panel-donnees .card');
       else if (k === 'abo') ubGoTab('parametres', '#aboCard');
       else if (k === 'equipe') ubGoTab('parametres', '#pmTeamBody');
       else if (k === 'pass') ubGoTab('parametres', '#pm-pass1');
