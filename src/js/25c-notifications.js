@@ -1,4 +1,4 @@
-  // ================= Notifications sur le téléphone (Web Push) — comptes de test d'abord =================
+  // ================= Notifications sur le téléphone (Web Push) — ouvert à tous les commerçants =================
   // Le commerçant accepte une fois ; son téléphone reçoit ensuite les messages même appli fermée.
   // Envoi : page Admin (réservé à l'admin de la plateforme) → fonction Supabase « notifier ».
   const NF_VAPID = 'BE6IAylJY7OA87WTED2uIfH3HuQbmt1DLHyc3lTgUagPLtcB6uKKZDjer6esFUz30Ij0PebeXE96Ni7TVcMubYk';
@@ -43,7 +43,7 @@
     b.dataset.etat = st;
   }
   function nfInit() {
-    if (!window.BB_TEST || document.getElementById('nfCarte')) return;
+    if (!state.currentUser || document.getElementById('nfCarte')) return;   // ouvert à tous (05/12/2026)
     const par = document.getElementById('panel-parametres'); if (!par) return;
     const c = document.createElement('div'); c.className = 'card'; c.id = 'nfCarte';
     c.innerHTML = `<div class="row-head"><h2>🔔 ${escapeHtml(tr('Notifications'))}</h2></div><p class="hint-text" style="margin-top:0;">${escapeHtml(tr('Reçois les messages importants de BoromBoutik sur ton téléphone ou ton ordinateur, même quand l\'appli est fermée.'))}</p><p class="nf-etat" style="font-weight:600;"></p><button type="button" class="nf-btn primary"></button>`;
@@ -102,7 +102,7 @@
   try { if (!sessionStorage.getItem('bb_nf_vu')) { sessionStorage.setItem('bb_nf_vu', '1'); localStorage.setItem(NF_VISITES, String((+localStorage.getItem(NF_VISITES) || 0) + 1)); } } catch (e) {}
   async function nfDemander() {
     try {
-      if (!window.BB_TEST || document.getElementById('nfAsk') || !state.currentUser || !nfOk()) return;
+      if (document.getElementById('nfAsk') || !state.currentUser || !nfOk()) return;
       if (Notification.permission !== 'default') return;
       const t = +localStorage.getItem(NF_PLUSTARD) || 0;
       if (Date.now() - t < 7 * 86400000) return;

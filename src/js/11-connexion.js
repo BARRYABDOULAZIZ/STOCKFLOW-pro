@@ -244,7 +244,7 @@
     const badge = document.getElementById('userBadge'); const u = state.currentUser;
     if (!badge || !u) return;
     const role = ROLE_LABEL[u.role] || u.role || '';
-    if (!ubPro()) { badge.classList.remove('ub-pro'); badge.textContent = `👤 ${u.nom} · ${role}`; badge.title = 'Déconnexion'; return; }
+    if (!ubPro()) { badge.classList.remove('ub-pro'); badge.textContent = `👤 ${u.nom} · ${role}`; badge.title = 'Déconnexion'; try { if (window.nfInit) window.nfInit(); } catch (e) { console.error(e); } return; }
     badge.classList.add('ub-pro'); badge.title = tr('Mon profil');
     try { ubProfilLayout(); } catch (e) { console.error(e); }
     try { if (window.nfInit) window.nfInit(); } catch (e) { console.error(e); }
