@@ -122,6 +122,8 @@
     ['Chaise plastique', 'Maison', 'pièce'], ['Chaise métallique', 'Maison', 'pièce'], ['Bâche 4 × 5 m', 'Maison', 'pièce'], ['Coupe-ongle', 'Hygiène', 'pièce'],
     ['Porte-clé', 'Maison', 'pièce'], ['Scotch', 'Papeterie', 'pièce'], ['Torche', 'Électricité', 'pièce'], ['Photocopie', 'Papeterie', 'pièce'],
     ['Chaussettes', 'Habillement', 'pièce'], ['Maillot de foot', 'Habillement', 'pièce'], ['Maillot débardeur', 'Habillement', 'pièce'],
+    ['Riz Mama', 'Céréales', 'sac'], ['Riz Mama au kilo', 'Détail', 'kg'], ['Jet (lait Bridel)', 'Épicerie', 'bouteille'],
+    ['Thé (warga)', 'Épicerie', 'paquet'], ['Anti-moustique (garabou yo)', 'Maison', 'pièce'],
     ['Pochette de téléphone', 'Téléphonie', 'pièce'], ['Anti-choc téléphone', 'Téléphonie', 'pièce'], ['Casque audio', 'Téléphonie', 'pièce'], ['Montre connectée', 'Téléphonie', 'pièce'], ['Enceinte Bluetooth', 'Téléphonie', 'pièce'],
     // Électricité
     ['Ampoule LED 5 W', 'Électricité', 'pièce'], ['Ampoule LED 10 W', 'Électricité', 'pièce'], ['Ampoule LED 15 W', 'Électricité', 'pièce'], ['Ampoule LED 20 W', 'Électricité', 'pièce'], ['Ampoule LED 40 W', 'Électricité', 'pièce'], ...suggTailles('Ampoule LED 3 couleurs', 'Électricité', 'pièce'),
