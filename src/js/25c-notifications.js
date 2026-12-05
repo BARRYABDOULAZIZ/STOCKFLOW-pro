@@ -94,3 +94,31 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'bb-ouvrir') nfOuvrir(e.data.page); });
   })();
 
+  // Petite demande au bon moment (comptes de test d'abord) : après le 1er produit ou à la 2e ouverture,
+  // jamais plus d'une fois tous les 7 jours, et seulement si le téléphone n'a encore rien répondu.
+  const NF_PLUSTARD = 'bb_nf_plustard', NF_VISITES = 'bb_nf_visites';
+  try { if (!sessionStorage.getItem('bb_nf_vu')) { sessionStorage.setItem('bb_nf_vu', '1'); localStorage.setItem(NF_VISITES, String((+localStorage.getItem(NF_VISITES) || 0) + 1)); } } catch (e) {}
+  async function nfDemander() {
+    try {
+      if (!window.BB_TEST || document.getElementById('nfAsk') || !state.currentUser || !nfOk()) return;
+      if (Notification.permission !== 'default') return;
+      const t = +localStorage.getItem(NF_PLUSTARD) || 0;
+      if (Date.now() - t < 7 * 86400000) return;
+      const visites = +localStorage.getItem(NF_VISITES) || 0;
+      if (!((state.products || []).length >= 1 || visites >= 2)) return;
+      if ((await nfEtat()) === 'actif') return;
+      const d = document.createElement('div'); d.id = 'nfAsk'; d.setAttribute('role', 'dialog');
+      d.innerHTML = `<div class="nf-ask-ic">🔔</div><div class="nf-ask-txt"><b>${escapeHtml(tr('Veux-tu être prévenu sur ton téléphone ?'))}</b><span>${escapeHtml(tr('Rupture de stock, nouveautés BoromBoutik…'))}</span></div>
+        <div class="nf-ask-btns"><button type="button" class="primary" data-nf="oui">${escapeHtml(tr('Oui, activer'))}</button><button type="button" class="ghost" data-nf="non">${escapeHtml(tr('Plus tard'))}</button></div>`;
+      document.body.appendChild(d);
+      d.addEventListener('click', async (e) => {
+        const k = e.target.closest('[data-nf]'); if (!k) return;
+        d.remove();
+        if (k.dataset.nf === 'oui') { await nfActiver(); nfRenderCarte(); }
+        else { try { localStorage.setItem(NF_PLUSTARD, String(Date.now())); } catch (er) {} }
+      });
+    } catch (e) { console.error(e); }
+  }
+  setTimeout(nfDemander, 8000);
+  setInterval(nfDemander, 60000);
+
