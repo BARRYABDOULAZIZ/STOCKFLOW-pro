@@ -133,6 +133,12 @@
     if (!nom) { toast('Le nom est obligatoire.'); return; }
     if (!state.db) { toast('Connexion non disponible — réessaie dans un instant.'); return; }
 
+    // Nouveau produit : la quantité est obligatoire (en test sur le compte de test, 05/12/2026)
+    if (pfQteOn() && !editingId && !state.products.find(p => p.ref === ref)) {
+      const sv = String(document.getElementById('p-stock').value || '').trim();
+      if (sv === '' || !(Number(sv.replace(',', '.')) > 0)) { pfShowBlock(['🔢 ' + tr('Il manque la quantité') + ' : ' + tr('tu en as combien ?')], 'p-stock'); return; }
+    }
+
     // Contrôle anti-erreur (test) : erreur manifeste = bloqué ; cas douteux = confirmation
     if (pfCheckOn()) {
       let fin = { stock: stockInput, prixAchat, prixVente };
@@ -215,7 +221,8 @@
   // Cas douteux (à confirmer) : vente entre 2 et 5 × l'achat, stock d'un produit entre 5 et 20 millions FCFA.
   // Les seuils sont en FCFA et convertis pour les autres monnaies (valeurs approchées).
   const PF_RATE = { XOF: 1, GNF: 14.3, GMD: 0.12, MRU: 0.066 };
-  function pfCheckOn() { return true; }   // ouvert à tous les commerçants (29/11/2026)
+  function pfCheckOn() { return true; }
+  function pfQteOn() { return !!window.BB_TEST; }   // quantité obligatoire pour un nouveau produit : en test   // ouvert à tous les commerçants (29/11/2026)
   function pfRate() { try { return PF_RATE[curCode()] || 1; } catch (e) { return 1; } }
   function pfNb(n) { return Math.round(Number(n) || 0).toLocaleString('fr-FR'); }
   function pfProblems(p, unite) {
