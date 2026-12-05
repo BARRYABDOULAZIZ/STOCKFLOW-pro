@@ -8693,7 +8693,7 @@
         <label>Message</label><textarea id="nfMsg" rows="3" maxlength="300" placeholder="Ex. : Ta boutique est vide 😅 Ajoute ton 1er produit en 10 secondes !"></textarea>
         <label style="margin-top:8px; display:block;">Quand il touche la notification, ouvrir</label><select id="nfPage"><option value="produits">📦 Ajouter un produit</option><option value="ventes">🛒 Ventes (caisse)</option><option value="dashboard">🏠 Accueil</option><option value="profil">👤 Mon profil</option></select>
         <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><button type="button" class="primary" id="nfEnvoyer">📤 Envoyer</button><span id="nfRes" class="muted"></span></div>`;
-      adm.insertBefore(a, adm.children[1] || null);
+      adm.insertBefore(a, adm.firstChild);   // tout en haut de la page Admin
       a.querySelector('#nfEnvoyer').addEventListener('click', async (e) => {
         const titre = document.getElementById('nfTitre').value.trim() || 'BoromBoutik', message = document.getElementById('nfMsg').value.trim(), cible = document.getElementById('nfCible').value, page = document.getElementById('nfPage').value;
         const res = document.getElementById('nfRes');
