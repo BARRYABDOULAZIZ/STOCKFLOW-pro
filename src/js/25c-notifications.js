@@ -45,8 +45,8 @@
     const par = document.getElementById('panel-parametres'); if (!par) return;
     const c = document.createElement('div'); c.className = 'card'; c.id = 'nfCarte';
     c.innerHTML = `<div class="row-head"><h2>🔔 ${escapeHtml(tr('Notifications'))}</h2></div><p class="hint-text" style="margin-top:0;">${escapeHtml(tr('Reçois les messages importants de BoromBoutik sur ton téléphone, même quand l\'appli est fermée.'))}</p><p class="nf-etat" style="font-weight:600;"></p><button type="button" class="nf-btn primary"></button>`;
-    const avant = document.getElementById('ubSepSauv');
-    avant ? par.insertBefore(c, avant) : par.appendChild(c);
+    const tete = par.querySelector(':scope > .ub-sep');   // titre « Mon profil »
+    if (tete) tete.insertAdjacentElement('afterend', c); else par.insertBefore(c, par.firstChild);
     c.querySelector('.nf-btn').addEventListener('click', async (e) => { e.target.disabled = true; try { e.target.dataset.etat === 'actif' ? await nfDesactiver() : await nfActiver(); } finally { e.target.disabled = false; nfRenderCarte(); } });
     nfRenderCarte();
     // Page Admin : carte d'envoi (visible seulement si la page Admin l'est)
@@ -58,16 +58,17 @@
         <div class="field-grid"><div><label>Titre</label><input id="nfTitre" maxlength="80" value="BoromBoutik"></div>
         <div><label>Envoyer à</label><select id="nfCible"><option value="moi">Moi seulement (test)</option><option value="vides">Boutiques sans produit</option><option value="tous">Tous les commerçants</option></select></div></div>
         <label>Message</label><textarea id="nfMsg" rows="3" maxlength="300" placeholder="Ex. : Ta boutique est vide 😅 Ajoute ton 1er produit en 10 secondes !"></textarea>
+        <label style="margin-top:8px; display:block;">Quand il touche la notification, ouvrir</label><select id="nfPage"><option value="produits">📦 Ajouter un produit</option><option value="ventes">🛒 Ventes (caisse)</option><option value="dashboard">🏠 Accueil</option><option value="profil">👤 Mon profil</option></select>
         <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><button type="button" class="primary" id="nfEnvoyer">📤 Envoyer</button><span id="nfRes" class="muted"></span></div>`;
       adm.insertBefore(a, adm.children[1] || null);
       a.querySelector('#nfEnvoyer').addEventListener('click', async (e) => {
-        const titre = document.getElementById('nfTitre').value.trim() || 'BoromBoutik', message = document.getElementById('nfMsg').value.trim(), cible = document.getElementById('nfCible').value;
+        const titre = document.getElementById('nfTitre').value.trim() || 'BoromBoutik', message = document.getElementById('nfMsg').value.trim(), cible = document.getElementById('nfCible').value, page = document.getElementById('nfPage').value;
         const res = document.getElementById('nfRes');
         if (!message) { res.textContent = '⚠️ Écris un message.'; return; }
         if (cible !== 'moi' && !confirm(`Envoyer à « ${cible === 'tous' ? 'tous les commerçants' : 'les boutiques sans produit'} » ?\n\n${titre}\n${message}`)) return;
         e.target.disabled = true; res.textContent = '⏳ Envoi…';
         try {
-          const { data, error } = await supabaseClient.functions.invoke('notifier', { body: { titre, message, cible } });
+          const { data, error } = await supabaseClient.functions.invoke('notifier', { body: { titre, message, cible, url: './?ouvrir=' + page } });
           if (error) throw error; if (data && data.error) throw new Error(data.error);
           res.textContent = `✅ Envoyé : ${data.ok} téléphone(s)` + (data.echec ? ` · ${data.echec} échec(s)` : '') + (data.retires ? ` · ${data.retires} ancien(s) retiré(s)` : '') + (data.total === 0 ? ' — personne n\'a encore activé les notifications pour cette cible.' : '');
         } catch (err) { console.error(err); res.textContent = '⚠️ ' + (err.message || err); }
@@ -76,3 +77,20 @@
     }
   }
   window.nfInit = nfInit;
+
+  // Ouvrir la bonne page quand on touche une notification (?ouvrir=produits|ventes|dashboard|profil)
+  function nfOuvrir(page) {
+    if (!page) return;
+    if (page === 'profil') { const b = document.querySelector('nav.tabs button[data-tab="parametres"]'); if (b) b.click(); return; }
+    const b = document.querySelector(`nav.tabs button[data-tab="${page}"]`);
+    if (!b || b.style.display === 'none') return;
+    b.click();
+    if (page === 'produits') setTimeout(() => { const f = document.getElementById('p-nom'); if (f) (f.closest('.card') || f).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+  }
+  (function () {
+    let page = null;
+    try { const u = new URL(location.href); page = u.searchParams.get('ouvrir'); if (page) { u.searchParams.delete('ouvrir'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); } } catch (e) {}
+    if (page) { let n = 0; const t = setInterval(() => { n++; if ((state.currentUser && document.querySelector('nav.tabs button[data-tab="produits"]')) || n > 60) { clearInterval(t); if (state.currentUser) nfOuvrir(page); } }, 500); }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'bb-ouvrir') nfOuvrir(e.data.page); });
+  })();
+

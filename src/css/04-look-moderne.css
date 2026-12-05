@@ -198,3 +198,4 @@
   nav.tabs button.ub-tab-hide { display:none !important; }
   .ub-sep { font:800 13px/1.2 'Sora','Plus Jakarta Sans',sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--muted, #6b6b7b); margin:22px 4px 10px; scroll-margin-top:90px; }
   .ub-sep:first-child { margin-top:4px; font-size:20px; text-transform:none; letter-spacing:-.01em; color:var(--ink, #1c1c28); }
+  #nfAdmin textarea, #nfAdmin select, #nfAdmin input { width:100%; color:var(--ink, #1c1c28); background:var(--paper, #fff); }
