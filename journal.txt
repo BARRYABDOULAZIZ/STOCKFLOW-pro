@@ -1,0 +1,482 @@
+12-05 19:09:59.461   523   552 I ActivityManager: Start proc 2918:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-05 19:09:59.627  1902  2920 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
+12-05 19:09:59.627  1902  2920 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
+12-05 19:09:59.738  1902  2920 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-05 19:09:59.787  2918  2918 I .android.chrome: Using CollectorTypeCC GC.
+12-05 19:09:59.788  2918  2918 W .android.chrome: Unexpected CPU variant for x86: x86_64.
+12-05 19:09:59.788  2918  2918 W .android.chrome: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-05 19:09:59.895  2918  2918 E .android.chrome: Not starting debugger since process cannot load the jdwp agent.
+12-05 19:10:00.118  1902  2235 E chromium: [ERROR:icu_util.cc(240)] Invalid file descriptor to ICU data received.
+12-05 19:10:00.202   523   552 I ActivityManager: Start proc 2998:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-05 19:10:00.222  2918  2918 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:00.222  2918  2918 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:00.222  2918  2918 W .android.chrome: Entry not found
+12-05 19:10:00.222  2918  2918 D nativeloader: Configuring clns-6 for other apk /data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/lib/x86_64:/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-05 19:10:00.236  2918  2918 D nativeloader: Configuring clns-7 for other apk /data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/lib/x86_64:/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-05 19:10:00.373  2918  2918 V GraphicsEnvironment: ANGLE GameManagerService for com.android.chrome: false
+12-05 19:10:00.373  2918  2918 V GraphicsEnvironment: com.android.chrome is not listed in per-application setting
+12-05 19:10:00.381  2918  2918 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:00.382  2918  2918 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome isIsolated=false
+12-05 19:10:00.458   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-05 19:10:00.458   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-05 19:10:00.458   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider} won't be persisted.
+12-05 19:10:00.458   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-05 19:10:00.487  2998  2998 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:00.494   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-05 19:10:00.494   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-05 19:10:00.494   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider} won't be persisted.
+12-05 19:10:00.494   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-05 19:10:00.503  2998  2998 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:00.504  2998  2998 D nativeloader: Configuring clns-6 for other apk /data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/lib/x86_64:/data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-05 19:10:00.506  2998  2998 D nativeloader: Configuring clns-7 for other apk /data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/lib/x86_64:/data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-05 19:10:00.569  2918  2918 I cr_CommandLine: COMMAND-LINE FLAGS: [chrome, --disable-fre, --no-default-browser-check, --no-first-run] (from /data/local/tmp/chrome-command-line)
+12-05 19:10:00.575  2918  3089 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk
+12-05 19:10:00.577  2918  3089 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+12-05 19:10:00.620  1902  2235 F libc    : Fatal signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x78ac1b331573 in tid 2235 (BG Thread #0), pid 1902 (earchbox:search)
+12-05 19:10:00.652  2918  3089 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:00.652  2918  3089 I cr_CachingUmaRecorder: Flushed 13 samples from 13 histograms.
+12-05 19:10:00.726  2998  2998 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:00.749  2998  2998 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
+12-05 19:10:01.460  2918  2918 I chromium: [INFO:policy_logger.cc(142)] :components/enterprise/browser/controller/chrome_browser_cloud_management_controller.cc(272) Deferring CBCM Controller Initialization until it is unblocked.
+12-05 19:10:01.476   523   552 I ActivityManager: Start proc 3206:com.android.chrome:privileged_process0/u0a150 for service {com.android.chrome/org.chromium.content.app.PrivilegedProcessService0}
+12-05 19:10:01.604  3183  3211 W ziparchive: Unable to open '/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/base.dm': No such file or directory
+12-05 19:10:01.604  3183  3211 W ziparchive: Unable to open '/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/base.dm': No such file or directory
+12-05 19:10:01.757  3183  3211 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/base.apk --oat-fd=8 --oat-location=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:1.0.1,app-version-code:2,art-version:340818082
+12-05 19:10:01.757  3183  3211 I artd    : Opened FDs: 7:/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/base.apk 8:/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/oat/x86_64/base.odex.ntPBRm.tmp 9:/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/oat/x86_64/base.vdex.4yzZRG.tmp 10:/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/oat/x86_64/base.odex.swap.zs5bzz.tmp 
+12-05 19:10:01.889  2918  2918 I cr_SmsProviderGms: construction successfull KT2@a50d4e6, HT2@52cea27
+12-05 19:10:02.018  3238  3238 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/base.apk --oat-fd=8 --oat-location=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:1.0.1,app-version-code:2,art-version:340818082
+12-05 19:10:02.033  3238  3238 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:1.0.1,app-version-code:2,art-version:340818082
+12-05 19:10:02.048  3206  3206 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:02.048  3206  3206 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:02.048  3206  3206 D nativeloader: Configuring clns-6 for other apk /data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/lib/x86_64:/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-05 19:10:02.049  3206  3206 D nativeloader: Configuring clns-7 for other apk /data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/lib/x86_64:/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-05 19:10:02.170  3206  3206 V GraphicsEnvironment: ANGLE GameManagerService for com.android.chrome: false
+12-05 19:10:02.170  3206  3206 V GraphicsEnvironment: com.android.chrome is not listed in per-application setting
+12-05 19:10:02.193  3206  3206 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:02.223  3206  3206 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:privileged_process0 isIsolated=false
+12-05 19:10:02.398  2918  2918 W cr_KnoxSettingsProvider: Permission to read device policy denied.
+12-05 19:10:02.426   523   575 I ArtService: Dexopt result: [packageName = com.boromboutik.app] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=661, dex2oatCpuTimeMillis=90, sizeBytes=519148, sizeBeforeBytes=0}
+12-05 19:10:02.553   523   575 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.boromboutik.app token=1 restoreSet=0
+12-05 19:10:02.575  3206  3206 I cr_ChildProcessService: Creating new ChildProcessService pid=3206
+12-05 19:10:02.590   523  2323 D ConnectivityService: requestNetwork for uid/pid:10150/2918 activeRequest: null callbackRequest: 74 [NetworkRequest [ REQUEST id=75, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-05 19:10:02.591  2998  3284 I cr_VariationsUtils: Scheduling seed download job
+12-05 19:10:02.593   523   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=75, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:02.593   523   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=75, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:02.593   523   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=75, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:02.593   523   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=75, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:02.647   335   335 D Zygote  : mbuffer starts with 15, nice name is com.android.chrome_zygote, mEnd = 415, mNext = 199, mLinesLeft = 6, mFd = 6
+12-05 19:10:02.726  2918  3199 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-05 19:10:02.734  3206  3288 E cr_ChromiumAndroidLinker: ReserveAddressWithHint: Address range starting at 0x78ac0a0cb000 was not free to use
+12-05 19:10:02.734  3206  3288 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk
+12-05 19:10:02.734  3206  3288 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-05 19:10:02.802  3206  3288 E cr_ChromiumAndroidLinker: RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+12-05 19:10:02.802  3206  3288 E cr_ChromiumAndroidLinker: CompareRelroAndReplaceItBy: RELRO is not identical
+12-05 19:10:02.802  3114  3114 F DEBUG   :       #00 pc 00000000028a2573  /data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+12-05 19:10:02.802  3114  3114 F DEBUG   :       #01 pc 00000000028a0377  /data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (Java_J_N_M81WqFvs+87) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+12-05 19:10:02.802  3114  3114 F DEBUG   :       #10 pc 000000000026df8a  /data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/WebViewGoogle.apk (com.android.webview.chromium.WebViewChromiumFactoryProvider.getCookieManager+26)
+12-05 19:10:02.803  3206  3288 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:02.803  3206  3288 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-05 19:10:02.832  2918  3199 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-05 19:10:02.854  2918  2918 I cr_CompositorSurfaceMgr: Transitioning to surface with format: -1
+12-05 19:10:02.890  3302  3302 I d.chrome_zygote: Using CollectorTypeCC GC.
+12-05 19:10:02.907  3302  3302 I AppZygoteInit: Beginning application preload for com.android.chrome
+12-05 19:10:02.907  3302  3302 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:02.907  3302  3302 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:02.907  3302  3302 W d.chrome_zygote: Entry not found
+12-05 19:10:02.908  3302  3302 D nativeloader: Configuring clns-6 for other apk /data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/lib/x86_64:/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-05 19:10:02.930  1472  3236 I IntentFilterIntentOp: Verifying IntentFilter. verificationId:2 scheme:"https" hosts:"boromboutik.com" package:"com.boromboutik.app". [CONTEXT service_id=244 ]
+12-05 19:10:02.933  3206  3288 D vulkan  : searching for layers in '/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/lib/x86_64'
+12-05 19:10:02.933  3206  3288 D vulkan  : searching for layers in '/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk!/lib/x86_64'
+12-05 19:10:02.935  3206  3288 D vulkan  : searching for layers in '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64'
+12-05 19:10:02.975  3302  3302 D nativeloader: Configuring clns-7 for other apk /data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/lib/x86_64:/data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-05 19:10:02.976  3302  3302 I cr_ZygotePreload: Loaded Zygote. version=113.0.5672.136 minSdkVersion=29 isBundle=true
+12-05 19:10:02.979  3302  3302 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~_j8E52VQK3hP0DVvb3GEWQ==/com.android.chrome-mmXPZkys--EbJVzYb-nLTA==/Chrome.apk
+12-05 19:10:02.979  3302  3302 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+12-05 19:10:03.012  2998  3166 I cr_VariationsUtils: Downloading new seed
+12-05 19:10:03.423   523   804 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.boromboutik.app, mAppProcessToken='null'}
+12-05 19:10:03.465   835   869 V WindowManagerShell: Transition requested: android.os.BinderProxy@e6da44 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.boromboutik.app/.LauncherActivity } baseActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} topActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} origActivity=null realActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} numActivities=1 lastActiveTime=38135 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d63d72d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8e08462 com.boromboutik.app.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-05 19:10:03.488   523  2962 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.boromboutik.app/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-05 19:10:03.591  2998  3166 I cr_VariationsSeedFetch: Fetched first run seed in 578 ms
+12-05 19:10:03.595   523   552 I ActivityManager: Start proc 3383:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai0 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:0}
+12-05 19:10:03.663   523   552 I ActivityManager: Start proc 3391:com.boromboutik.app/u0a192 for next-top-activity {com.boromboutik.app/com.boromboutik.app.LauncherActivity}
+12-05 19:10:03.806  3391  3391 I boromboutik.app: Using CollectorTypeCC GC.
+12-05 19:10:03.806  3391  3391 W boromboutik.app: Unexpected CPU variant for x86: x86_64.
+12-05 19:10:03.806  3391  3391 W boromboutik.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-05 19:10:03.821  3391  3391 E boromboutik.app: Not starting debugger since process cannot load the jdwp agent.
+12-05 19:10:04.028  1087  1148 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity}
+12-05 19:10:04.186  3383  3383 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:04.187  3383  3383 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 isIsolated=true
+12-05 19:10:04.208  3383  3383 I cr_ChildProcessService: Creating new ChildProcessService pid=3383
+12-05 19:10:04.229  3391  3391 D nativeloader: Configuring clns-6 for other apk /data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~HFHW88j47mOvTu4uK_XWuA==/com.boromboutik.app-f-i_73j8TGHfNG5KiFfg0g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.boromboutik.app
+12-05 19:10:04.485  3391  3391 V GraphicsEnvironment: ANGLE GameManagerService for com.boromboutik.app: false
+12-05 19:10:04.485  3391  3391 V GraphicsEnvironment: com.boromboutik.app is not listed in per-application setting
+12-05 19:10:04.542  3383  3454 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:04.542  3383  3454 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:04.761  3391  3391 D TWALauncherActivity: Using url from Manifest: https://boromboutik.com/?app=android
+12-05 19:10:04.762  3391  3391 D TWAProviderPicker: Found TWA provider, finishing search: com.android.chrome
+12-05 19:10:05.135   523  2117 D ConnectivityService: requestNetwork for uid/pid:10150/2918 activeRequest: null callbackRequest: 79 [NetworkRequest [ REQUEST id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-05 19:10:05.136   523   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:05.136   523   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:05.136   523   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:05.136   523   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:05.223  1046  1046 D CarrierSvcBindHelper: onPackageModified: com.android.chrome
+12-05 19:10:05.281  1046  1377 D ImsResolver: maybeAddedImsService, packageName: com.android.chrome
+12-05 19:10:05.355   523  2324 D CoreBackPreview: Window{9d80705 u0 com.boromboutik.app/com.boromboutik.app.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1205b7b, mPriority=0, mIsAnimationCallback=false}
+12-05 19:10:05.740  1046  1046 D CarrierSvcBindHelper: onPackageAdded: com.boromboutik.app
+12-05 19:10:05.744  1046  1377 D ImsResolver: maybeAddedImsService, packageName: com.boromboutik.app
+12-05 19:10:05.835   523   822 I ImeTracker: com.boromboutik.app:1b5d6801: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-05 19:10:05.835   523   822 I ImeTracker: com.boromboutik.app:1b5d6801: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-05 19:10:05.847  1570  1570 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.boromboutik.app fieldId=0 fieldName=null extras=null}, false)
+12-05 19:10:05.878   838   838 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.boromboutik.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-05 19:10:06.290   835   869 V WindowManagerShell: Transition requested: android.os.BinderProxy@411b1ea TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.boromboutik.app/.LauncherActivity } baseActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} numActivities=2 lastActiveTime=40961 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4ba3cdb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e38d378 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-05 19:10:06.290   523  2324 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://boromboutik.com/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-05 19:10:06.355   523   994 D ConnectivityService: requestNetwork for uid/pid:10150/2918 activeRequest: null callbackRequest: 82 [NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-05 19:10:06.361   523   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:06.362   523   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:06.362   523   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:06.362   523   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=83, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-05 19:10:06.417   523   822 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://boromboutik.com/... flg=0x810000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} with LAUNCH_MULTIPLE from uid 10150 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-05 19:10:06.717  2918  2918 I cr_SplitCompatClassLoader: Splits: null
+12-05 19:10:06.767   523   541 I ActivityTaskManager: Displayed com.boromboutik.app/.LauncherActivity for user 0: +2s525ms
+12-05 19:10:06.767   523   541 V WindowManager: Sent Transition #8 createdAt=12-05 19:10:03.267 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.boromboutik.app/.LauncherActivity } baseActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} topActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} origActivity=null realActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} numActivities=1 lastActiveTime=38135 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{49bfb83 Task{bc57b35 #8 type=standard A=10192:com.boromboutik.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{75e3100 com.boromboutik.app.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-05 19:10:06.767   523   541 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{49bfb83 Task{bc57b35 #8 type=standard A=10192:com.boromboutik.app}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=8)/@0x6352e73 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{47b83d6 token=android.os.Binder@cde1bf1})/@0x2eeeb30 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-05 19:10:06.770  2918  2918 W cr_ContextualSearch: No manager!
+12-05 19:10:06.856   523  2858 D CoreBackPreview: Window{e433d61 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cb85cc5, mPriority=-1, mIsAnimationCallback=false}
+12-05 19:10:06.856   523  2858 D CoreBackPreview: Window{e433d61 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c21b61a, mPriority=0, mIsAnimationCallback=false}
+12-05 19:10:06.874  2918  2918 I cr_StartSurfaceConfig: Recorded Startup.Android.FirstDrawCompletedTime.NoInstant = 160 ms
+12-05 19:10:07.293  2918  3170 E cr_VariationsSessionInt: Timeout while querying Phenotype experiments
+12-05 19:10:07.472   523   541 I ActivityTaskManager: Displayed com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity for user 0: +1s93ms
+12-05 19:10:07.472   523   541 V WindowManager: Sent Transition #9 createdAt=12-05 19:10:06.282 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.boromboutik.app/.LauncherActivity } baseActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{com.boromboutik.app/com.boromboutik.app.LauncherActivity} numActivities=2 lastActiveTime=40961 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{49bfb83 Task{bc57b35 #8 type=standard A=10192:com.boromboutik.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{5216e99 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-05 19:10:07.472   523   541 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{4fa3963 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xf7365e3 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{bc5ec10 u0 com.boromboutik.app/.LauncherActivity)/@0xe913a12 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-05 19:10:07.479   835   869 V WindowManagerShell: onTransitionReady android.os.BinderProxy@411b1ea: {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{4fa3963 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x570ca51 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{bc5ec10 u0 com.boromboutik.app/.LauncherActivity)/@0xa5102b6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-05 19:10:07.484   835   869 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{4fa3963 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x570ca51 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{bc5ec10 u0 com.boromboutik.app/.LauncherActivity)/@0xa5102b6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-05 19:10:07.522   835   869 V WindowManagerShell: start default transition animation, info = {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{4fa3963 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x570ca51 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{bc5ec10 u0 com.boromboutik.app/.LauncherActivity)/@0xa5102b6 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-05 19:10:07.583  2918  2918 I cr_CompositorSurfaceMgr: Transitioning to surface with format: -3
+12-05 19:10:07.589  2918  2918 I cr_CompositorSurfaceMgr: surfaceCreated format: 0
+12-05 19:10:07.590  2918  2918 W cr_ContextualSearch: Not allowed to be active! Checking reasons:
+12-05 19:10:07.594  2918  2918 W cr_ContextualSearch: !isIncognito: true getFirstRunFlowComplete: false !isContextualSearchDisabled: true isDefaultSearchEngineGoogle: true !needToCheckForSearchEnginePromo: true !isRunningInCompatibilityMode: true !isShowingErrorPage: true isDeviceOnline: true
+12-05 19:10:07.706  2918  2918 I cr_VideoPersist: Exited picture in picture with reason: 0
+12-05 19:10:07.755   995  3660 D NetworkMonitor/101: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=390ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:10:07 GMT], X-Android-Received-Millis=[1796497807753], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497807743]}
+12-05 19:10:07.766  2918  2918 D MainContentCaptureSession: handleScheduleFlush(act:com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity [state=1 (WAITING_FOR_SERVER), disabled=false], reason=FORCE_FLUSH): not a timeout reason because mDirectServiceInterface is not ready yet
+12-05 19:10:07.772  2918  2918 I cr_CompositorSurfaceMgr: surfaceCreated format: 0
+12-05 19:10:08.038   523  1959 D CoreBackPreview: Window{9d80705 u0 com.boromboutik.app/com.boromboutik.app.LauncherActivity}: Setting back callback null
+12-05 19:10:08.044  2918  2918 W .android.chrome: Long monitor contention with owner ThreadPoolForeg (3170) at boolean android.app.ActivityThread.releaseProvider(android.content.IContentProvider, boolean)(ActivityThread.java:7551) waiters=0 in void android.app.ActivityThread.completeRemoveProvider(android.app.ActivityThread$ProviderRefCount) for 148ms
+12-05 19:10:08.049   523   552 I ActivityManager: Start proc 3693:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0ai1 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:1}
+12-05 19:10:08.053   995  3659 D NetworkMonitor/101: PROBE_HTTPS https://www.google.com/generate_204 time=662ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:10:08 GMT], X-Android-Received-Millis=[1796497808052], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497808034]}
+12-05 19:10:08.055   523  2323 W InputManager-JNI: Input channel object '9d80705 com.boromboutik.app/com.boromboutik.app.LauncherActivity (client)' was disposed without first being removed with the input manager!
+12-05 19:10:08.372  2918  3172 E PhenotypeFlagCommitter: 	at jj3.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:57)
+12-05 19:10:08.372  2918  3172 E PhenotypeFlagCommitter: 	at wd2.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:77)
+12-05 19:10:08.372  2918  3172 E PhenotypeFlagCommitter: 	at hd2.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:20)
+12-05 19:10:08.372  2918  3172 E PhenotypeFlagCommitter: 	at D80.<init>(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:11)
+12-05 19:10:08.372  2918  3172 E PhenotypeFlagCommitter: 	at l52.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:36)
+12-05 19:10:08.372  2918  3172 E PhenotypeFlagCommitter: 	at Ji.call(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:10)
+12-05 19:10:08.372  2918  3172 E PhenotypeFlagCommitter: 	at Ki.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:26)
+12-05 19:10:08.372  2918  3172 I cr_PhenotypeFact: Received no configuration for com.google.android.partnersetup
+12-05 19:10:08.425  2918  2918 I cr_CompositorSurfaceMgr: SurfaceState : detach from parent : 0
+12-05 19:10:08.425  2918  2918 E cr_CompositorSurfaceMgr: surfaceDestroyed format : 0
+12-05 19:10:08.568  2918  3172 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-05 19:10:08.609   523  1959 I ImeTracker: com.android.chrome:bc91d935: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-05 19:10:08.609   523  1959 I ImeTracker: com.android.chrome:bc91d935: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-05 19:10:08.935  1570  1570 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.chrome fieldId=0 fieldName=null extras=null}, false)
+12-05 19:10:08.943  2918  2918 W TWAConnectionPool: No TWA candidates for https://boromboutik.com/?app=android have been registered.
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: Failed to connect to TWA to execute command
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: java.util.concurrent.ExecutionException: java.lang.IllegalArgumentException: No service exists for scope
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at M0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:21)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at M0.get(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:115)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at Ky3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:9)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at android.os.MessageQueue.next(MessageQueue.java:335)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at android.os.Looper.loopOnce(Looper.java:162)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at android.os.Looper.loop(Looper.java:294)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at java.lang.reflect.Method.invoke(Native Method)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: Caused by: java.lang.IllegalArgumentException: No service exists for scope
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at Iy3.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:67)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at ud1.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:320)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at Ny3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:28)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at N50.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at K50.onResult(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:58)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at IA.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-05 19:10:08.943  2918  2918 W cr_TWAClient: 	... 5 more
+12-05 19:10:08.943  2918  2918 D MainContentCaptureSession: Destroying session (ctx=org.chromium.chrome.browser.document.ChromeLauncherActivity@235dddb, id=-860701453) with 0 event(s) for pkg:com.android.chrome [state=0 (UNKNOWN), disabled=false]
+12-05 19:10:08.962  3693  3693 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:08.963  3693  3693 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1 isIsolated=true
+12-05 19:10:09.005  2918  3157 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.android.chrome/shared_prefs/com.android.chrome_preferences.xml: [<1: 1, <2: 2, <4: 5, <8: 1, <16: 0, <32: 1, <64: 0, <128: 1, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-05 19:10:09.329  3693  3693 I cr_ChildProcessService: Creating new ChildProcessService pid=3693
+12-05 19:10:09.419  1628  1628 I AiAiEcho: AppFetcherImpl onPackageChanged com.android.chrome.
+12-05 19:10:09.420  1628  3308 I AiAiEcho: AppIndexer Package:[com.android.chrome] UserProfile:[0] Enabled:[true].
+12-05 19:10:09.420  1628  3308 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.android.chrome], userId:[0], reason:[package is updated.].
+12-05 19:10:09.444  3693  3743 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:09.445  3693  3743 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:09.548  3403  3426 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-05 19:10:09.654  1046  1046 D CarrierSvcBindHelper: onPackageModified: com.boromboutik.app
+12-05 19:10:09.728  2918  3196 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-05 19:10:10.013  1046  1377 D ImsResolver: maybeAddedImsService, packageName: com.boromboutik.app
+12-05 19:10:10.055  2918  2971 I .android.chrome: Background concurrent copying GC freed 90586(5092KB) AllocSpace objects, 40(1888KB) LOS objects, 49% free, 4837KB/9675KB, paused 152us,16us total 258.223ms
+12-05 19:10:10.084   523   901 I ActivityManager: Process com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 3383) has died: vis BTOP
+12-05 19:10:10.084   523   901 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+12-05 19:10:10.273  1472  3583 W gle.android.gms: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 149.220ms (6768.53 bytecodes/s) (27720B approximate peak alloc)
+12-05 19:10:10.313  1628  1628 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.boromboutik.app], userId:[0], reason:[package is added.].
+12-05 19:10:10.558  1472  3583 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-05 19:10:10.590  3439  3652 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:10.591  3439  3652 W ziparchive: Unable to open '/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.dm': No such file or directory
+12-05 19:10:10.596  3439  3652 D nativeloader: Configuring clns-8 for other apk /data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/lib/x86_64:/data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-05 19:10:10.610  3439  3652 D nativeloader: Configuring clns-9 for other apk /data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/lib/x86_64:/data/app/~~yOkAGOfnZDDBBW8lHcDljQ==/com.google.android.webview-UG3RjLoXrWxboigdGaQXMA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MHzMbueKVxUfyR109sjdZw==/com.google.android.trichromelibrary_567263637-NeSfdOXhDi3H0XCtubESvQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-05 19:10:10.639  3439  3652 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-05 19:10:11.089  3391  3870 D ProfileInstaller: Installing profile for com.boromboutik.app
+12-05 19:10:11.108  3439  3878 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
+12-05 19:10:11.108  3439  3878 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
+12-05 19:10:11.109  3439  3652 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:11.109  3439  3652 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-05 19:10:11.315   523   994 W ProcessStats: Tracking association SourceState{a4a01d3 com.android.chrome/10150 BTop #1958} whose proc state 2 is better than process ProcessState{d05a2a1 com.google.process.gapps/10131 pkg=com.google.android.gsf} proc state 4 (16720 skipped)
+12-05 19:10:12.226  1628  1628 I AiAiEcho: AppFetcherImpl onPackageChanged com.boromboutik.app.
+12-05 19:10:12.230  1628  3308 I AiAiEcho: AppIndexer Package:[com.boromboutik.app] UserProfile:[0] Enabled:[true].
+12-05 19:10:12.230  1628  3308 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.boromboutik.app], userId:[0], reason:[package is updated.].
+12-05 19:10:12.484  1472  3236 I IntentFilterIntentOp: Verifying IntentFilter. verificationId:5 scheme:"https" hosts:"boromboutik.com" package:"com.boromboutik.app". [CONTEXT service_id=244 ]
+12-05 19:10:12.498  3439  3648 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-05 19:10:13.029  1046  1046 D CarrierSvcBindHelper: onPackageModified: com.boromboutik.app
+12-05 19:10:13.031  1046  1377 D ImsResolver: maybeAddedImsService, packageName: com.boromboutik.app
+12-05 19:10:13.121  2918  3170 I cr_omaha: OmahaBase::generateAndPostRequest(): Sending request to Omaha:
+12-05 19:10:13.121  2918  3170 I cr_omaha: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><request protocol="3.0" updater="Android" updaterversion="113.0.5672.136" updaterchannel="chrome" ismachine="1" requestid="{e2c8f238-d85e-4b0b-a1e0-ad04bfa1bede}" sessionid="{777dfb94-dd8b-4d15-9649-94466ecf14ba}" installsource="system_image" dedup="cr"><os platform="android" version="14" arch="arm" /><app brand="" client="ms-unknown" appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" version="113.0.5672.136" nextversion="" lang="en-US" installage="-1" ap="chrome;google;sdk_gphone64_x86_64"><event eventtype="2" eventresult="1" /></app></request>
+12-05 19:10:13.124  3439  3648 I cr_CronetLibraryLoader: Cronet version: 102.0.4973.2, arch: x86_64
+12-05 19:10:13.281  2918  3170 I cr_omaha: OmahaBase::generateAndPostRequest(): Received response from Omaha:
+12-05 19:10:13.281  2918  3170 I cr_omaha: <?xml version="1.0" encoding="UTF-8"?><response protocol="3.0" server="prod"><daystart elapsed_days="7278" elapsed_seconds="40213"/><app appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" status="ok"><event status="ok"/></app></response>
+12-05 19:10:13.283  2918  2918 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5398
+12-05 19:10:13.283  2918  3170 I cr_omaha: Request to Server Successful. Timestamp for next request:1796501413283
+12-05 19:10:13.323  2918  3170 I cr_omaha: OmahaBase::generateAndPostRequest(): Sending request to Omaha:
+12-05 19:10:13.323  2918  3170 I cr_omaha: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><request protocol="3.0" updater="Android" updaterversion="113.0.5672.136" updaterchannel="chrome" ismachine="1" requestid="{8ece6c5d-f80b-4414-ac8a-24e56e3fa53c}" sessionid="{777dfb94-dd8b-4d15-9649-94466ecf14ba}" installsource="system_image" dedup="cr"><os platform="android" version="14" arch="arm" /><app brand="" client="ms-unknown" appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" version="113.0.5672.136" nextversion="" lang="en-US" installage="0" ap="chrome;google;sdk_gphone64_x86_64"><updatecheck /><ping active="1" ad="7278" rd="7278" /></app></request>
+12-05 19:10:13.345  2918  2918 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:265059
+12-05 19:10:13.362  2918  3170 I cr_omaha: OmahaBase::generateAndPostRequest(): Received response from Omaha:
+12-05 19:10:13.362  2918  3170 I cr_omaha: <?xml version="1.0" encoding="UTF-8"?><response protocol="3.0" server="prod"><daystart elapsed_days="7278" elapsed_seconds="40213"/><app appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" cohort="1:hyx:" cohortname="Stable Chrome" status="ok"><updatecheck status="ok"><urls><url codebase="market://details?id=com.android.chrome/"/></urls><manifest version="154.0.8037.126"><actions><action event="update" run=""/><action event="postinstall"/></actions><packages><package fp="2.154.0.8037.126" name="" required="true"/></packages></manifest></updatecheck><ping status="ok"/></app></response>
+12-05 19:10:13.363  2918  3170 I cr_omaha: Request to Server Successful. Timestamp for next request:1796501413363
+12-05 19:10:13.363  2918  3170 I cr_omaha: Attempting to schedule next job for: Sun Dec 06 00:10:13 UTC 2026
+12-05 19:10:13.367  2918  2918 I cr_omaha: Scheduled using JobService
+12-05 19:10:13.388  2918  2918 E cr_BkgrdTaskJS: Tried finishing non-current BackgroundTask.
+12-05 19:10:13.453  2918  2918 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5225
+12-05 19:10:13.491   523   552 I ActivityManager: Start proc 4112:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0ai2 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:2}
+12-05 19:10:13.491  2918  2918 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5112
+12-05 19:10:13.572  4112  4112 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:13.573  4112  4112 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2 isIsolated=true
+12-05 19:10:13.580  4112  4112 I cr_ChildProcessService: Creating new ChildProcessService pid=4112
+12-05 19:10:13.617  2918  2918 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5154
+12-05 19:10:13.625  2918  2918 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:45147
+12-05 19:10:13.750   523   552 I ActivityManager: Start proc 4149:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0ai3 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:3}
+12-05 19:10:13.772  4112  4153 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:13.787  4112  4153 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:13.948  4112  4153 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-05 19:10:13.957   523   552 I ActivityManager: Start proc 4174:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0ai4 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:4}
+12-05 19:10:13.964   523  1754 I ActivityManager: Killing 4112:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a150i-8998 (adj 0): isolated not needed
+12-05 19:10:14.047  4149  4149 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:14.049  2918  2918 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=4112)
+12-05 19:10:14.158  4149  4149 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3 isIsolated=true
+12-05 19:10:14.346  4174  4174 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:14.362   523   552 I ActivityManager: Start proc 4250:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0ai5 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:5}
+12-05 19:10:14.364  4149  4149 I cr_ChildProcessService: Creating new ChildProcessService pid=4149
+12-05 19:10:14.366  4174  4174 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4 isIsolated=true
+12-05 19:10:14.423  4149  4255 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:14.553  4149  4255 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:14.677  4174  4174 I cr_ChildProcessService: Creating new ChildProcessService pid=4174
+12-05 19:10:14.757   523   552 I ActivityManager: Start proc 4279:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6/u0ai6 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:6}
+12-05 19:10:15.018   523   552 I ActivityManager: Start proc 4311:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0ai7 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:7}
+12-05 19:10:15.087  4149  4255 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-05 19:10:15.108   523  2820 I ActivityManager: Process com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3 (pid 4149) has died: vis BTOP
+12-05 19:10:15.108   523  2820 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:3 in 1000ms for connection
+12-05 19:10:15.111  2918  2918 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=4149)
+12-05 19:10:15.228  4174  4295 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:15.229  4174  4295 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:15.411  4279  4279 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:15.467  4279  4279 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6 isIsolated=true
+12-05 19:10:15.550  4279  4279 I cr_ChildProcessService: Creating new ChildProcessService pid=4279
+12-05 19:10:15.552  4250  4250 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:15.558  4250  4250 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5 isIsolated=true
+12-05 19:10:15.681  4250  4250 I cr_ChildProcessService: Creating new ChildProcessService pid=4250
+12-05 19:10:15.712  4279  4361 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:15.713  4279  4361 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:15.813  4250  4370 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:15.813  4250  4370 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:15.869  4311  4311 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:15.872  4311  4311 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7 isIsolated=true
+12-05 19:10:15.904  4311  4311 I cr_ChildProcessService: Creating new ChildProcessService pid=4311
+12-05 19:10:15.946  4174  4295 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-05 19:10:15.980   523  2770 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:4
+12-05 19:10:15.982  2918  2918 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=4174)
+12-05 19:10:15.982   523  2770 I ActivityManager: Killing 4174:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0a150i-8996 (adj 905): isolated not needed
+12-05 19:10:16.059  4311  4407 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:16.060  4311  4407 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:16.080  4279  4361 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-05 19:10:16.083  4250  4370 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-05 19:10:16.091  2918  2918 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=4279)
+12-05 19:10:16.098   523   784 I ActivityManager: Process com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6 (pid 4279) has died: vis BTOP
+12-05 19:10:16.099   523   784 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:6 in 1000ms for connection
+12-05 19:10:16.103  2918  2918 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=4250)
+12-05 19:10:16.109   523  1756 I ActivityManager: Process com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5 (pid 4250) has died: vis BTOP
+12-05 19:10:16.109   523  1756 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:5 in 10989ms for connection
+12-05 19:10:16.156  4311  4407 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-05 19:10:16.168  2918  2918 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=4311)
+12-05 19:10:16.211   523  1754 I ActivityManager: Process com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7 (pid 4311) has died: vis BTOP
+12-05 19:10:16.212   523  1754 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:7 in 20886ms for connection
+12-05 19:10:16.423  1628  1628 I AiAiEcho: AppFetcherImpl onPackageChanged com.boromboutik.app.
+12-05 19:10:16.429  1628  3380 I AiAiEcho: AppIndexer Package:[com.boromboutik.app] UserProfile:[0] Enabled:[true].
+12-05 19:10:16.429  1628  3380 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.boromboutik.app], userId:[0], reason:[package is updated.].
+12-05 19:10:16.922  2918  3169 W .android.chrome: Long monitor contention with owner fonts-androidx (3088) at android.content.IContentProvider android.app.ActivityThread.acquireProvider(android.content.Context, java.lang.String, int, boolean)(ActivityThread.java:7330) waiters=0 in android.content.IContentProvider android.app.ActivityThread.acquireProvider(android.content.Context, java.lang.String, int, boolean) for 12.229s
+12-05 19:10:18.431  1472  3236 W gle.android.gms: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.auth.api.credentials.manager.providers.chromesync.ChromeSyncIntentOperation for action com.google.android.gms.chimera.container.CONTAINER_UPDATED (3580) at android.content.IContentProvider android.app.ActivityThread.acquireProvider(android.content.Context, java.lang.String, int, boolean)(ActivityThread.java:7330) waiters=0 in android.content.IContentProvider android.app.ActivityThread.acquireProvider(android.content.Context, java.lang.String, int, boolean) for 118ms
+12-05 19:10:18.517  1472  3580 I SyncIntentOperation: Setting component enabled: com.google.android.gms.chromesync.sync.GcmBroadcastReceiver [CONTEXT service_id=80 ]
+12-05 19:10:19.183  1472  4549 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:19.725  4585  4701 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:20.064  1426  1499 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-05 19:10:22.471   523   552 I ActivityManager: Start proc 4796:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:8/u0ai8 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:8}
+12-05 19:10:22.945   523   552 I ActivityManager: Start proc 4812:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9/u0ai9 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:9}
+12-05 19:10:23.005  4796  4796 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:23.025  4796  4796 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:8 isIsolated=true
+12-05 19:10:23.039  4812  4812 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:23.040  4812  4812 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9 isIsolated=true
+12-05 19:10:23.081  4796  4796 I cr_ChildProcessService: Creating new ChildProcessService pid=4796
+12-05 19:10:23.118  4796  4825 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:23.118  4796  4825 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:23.130  4812  4812 I cr_ChildProcessService: Creating new ChildProcessService pid=4812
+12-05 19:10:23.206   523   896 I ActivityManager: Killing 4796:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:8/u0a150i-8992 (adj 0): isolated not needed
+12-05 19:10:23.400  4812  4827 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:23.400  4812  4827 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:25.056  2918  2975 W .android.chrome: Long monitor contention with owner main (2918) at android.view.InputDevice android.hardware.input.InputManagerGlobal.getInputDevice(int)(InputManagerGlobal.java:195) waiters=0 in void android.hardware.input.InputManagerGlobal.onInputDevicesChanged(int[]) for 505ms
+12-05 19:10:25.350  2918  2918 D VRI[TranslucentCustomTabActivity]: changeCanvasOpacity: opaque=true
+12-05 19:10:25.600  2918  3169 I cr_ADCP : No customization source found
+12-05 19:10:25.826  2918  3201 I cr_BindingManager: Visible binding enabled: maxSize=-1
+12-05 19:10:25.871   523  1759 W PackageConfigPersister: App-specific configuration not found for packageName: com.android.chrome and userId: 0
+12-05 19:10:25.903   995  4856 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=85ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:10:26 GMT], X-Android-Received-Millis=[1796497825902], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497825886]}
+12-05 19:10:25.960  2918  3197 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-05 19:10:25.962  2918  3197 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-05 19:10:25.962  2918  3197 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-05 19:10:26.064   995  4855 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=202ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:10:26 GMT], X-Android-Received-Millis=[1796497826063], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497826033]}
+12-05 19:10:26.384  2918  2971 I .android.chrome: Background young concurrent copying GC freed 68816(3073KB) AllocSpace objects, 23(1036KB) LOS objects, 40% free, 5782KB/9675KB, paused 1.583ms,18us total 427.816ms
+12-05 19:10:26.539   523   552 I ActivityManager: Start proc 4898:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:10/u0ai10 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:10}
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: Exception in upload method
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-05 19:10:26.599  3439  3666 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-05 19:10:26.967  2918  3169 E cr_PartnerBMReader: ATTENTION: not using partner bookmarks as none were provided
+12-05 19:10:26.986  4898  4898 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-05 19:10:26.989  4898  4898 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:10 isIsolated=true
+12-05 19:10:27.030  4898  4898 I cr_ChildProcessService: Creating new ChildProcessService pid=4898
+12-05 19:10:27.217  4898  4913 I cr_LibraryLoader: Successfully loaded native library
+12-05 19:10:27.232  4898  4913 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-05 19:10:27.626  4812  4920 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-05 19:10:27.655  4812  4920 W chromium: [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-05 19:10:28.085  4812  4922 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-05 19:10:28.086  4812  4922 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-05 19:10:28.784  1426  1490 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:28.921  4812  4921 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-05 19:10:28.921  4812  4921 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-05 19:10:29.348  1426  4894 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:29.824  1426  5001 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:30.381  1426  1490 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:30.455  4812  4920 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-05 19:10:31.191  1426  5002 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:31.331  1628  1720 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-05 19:10:31.576  1426  5000 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:31.590  1426  1490 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:31.801  1426  4894 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:31.874  1426  1490 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:32.780  3391  3415 W boromboutik.app: Cleared Reference was only reachable from finalizer (only reported once)
+12-05 19:10:33.731  1472  5178 I BlockstoreStorage: Clearing Blockstore Data for package com.boromboutik.app [CONTEXT service_id=258 ]
+12-05 19:10:34.721  1426  4894 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-05 19:10:36.292  1046  1046 D CarrierSvcBindHelper: onPackageModified: com.android.chrome
+12-05 19:10:36.295  1046  1377 D ImsResolver: maybeAddedImsService, packageName: com.android.chrome
+12-05 19:10:36.631   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-05 19:10:36.631   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-05 19:10:36.631   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider} won't be persisted.
+12-05 19:10:36.631   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-05 19:10:36.696  1628  2681 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-05 19:10:36.749   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-05 19:10:36.749   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-05 19:10:36.749   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider} won't be persisted.
+12-05 19:10:36.749   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-05 19:10:36.768   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-05 19:10:36.768   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-05 19:10:36.768   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider} won't be persisted.
+12-05 19:10:36.768   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-05 19:10:36.775   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-05 19:10:36.775   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-05 19:10:36.775   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider} won't be persisted.
+12-05 19:10:36.775   523   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-05 19:10:36.777  1628  1628 I AiAiEcho: AppFetcherImpl onPackageChanged com.android.chrome.
+12-05 19:10:36.777  1628  3381 I AiAiEcho: AppIndexer Package:[com.android.chrome] UserProfile:[0] Enabled:[true].
+12-05 19:10:36.777  1628  3381 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.android.chrome], userId:[0], reason:[package is updated.].
+12-05 19:10:37.892   523  1756 W ScanResultUtil: Empty or null ScanResult list
+12-05 19:10:37.893   523  1756 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-05 19:10:37.918   523   593 W ScanResultUtil: Empty or null ScanResult list
+12-05 19:10:37.922   523   593 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-05 19:10:37.924   523   593 W ScanResultUtil: Empty or null ScanResult list
+12-05 19:10:37.925   523   593 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-05 19:10:37.925   523  1756 W ScanResultUtil: Empty or null ScanResult list
+12-05 19:10:37.925   523  1756 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-05 19:10:38.120  4568  4683 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
