@@ -2,6 +2,8 @@
   // Le commerçant accepte une fois ; son téléphone reçoit ensuite les messages même appli fermée.
   // Envoi : page Admin (réservé à l'admin de la plateforme) → fonction Supabase « notifier ».
   const NF_VAPID = 'BE6IAylJY7OA87WTED2uIfH3HuQbmt1DLHyc3lTgUagPLtcB6uKKZDjer6esFUz30Ij0PebeXE96Ni7TVcMubYk';
+  const nfMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
+  const nfIci = () => nfMobile() ? 'ce téléphone' : 'cet ordinateur';
   const nfOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   function nfKey(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); }
   async function nfEtat() {
@@ -10,7 +12,7 @@
     try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); return sub && Notification.permission === 'granted' ? 'actif' : 'inactif'; } catch (e) { return 'inactif'; }
   }
   async function nfActiver() {
-    if (!nfOk()) { toast(tr('Ce téléphone ne permet pas les notifications. Sur iPhone : ajoute d\'abord BoromBoutik à l\'écran d\'accueil.')); return false; }
+    if (!nfOk()) { toast(tr((nfMobile() ? 'Ce téléphone' : 'Cet ordinateur') + ' ne permet pas les notifications. Sur iPhone : ajoute d\'abord BoromBoutik à l\'écran d\'accueil.')); return false; }
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') { toast(tr('Notifications refusées. Tu peux les autoriser dans les réglages du navigateur.')); return false; }
     const reg = await navigator.serviceWorker.ready;
@@ -19,7 +21,7 @@
     const j = sub.toJSON(), u = state.currentUser || {};
     const { error } = await supabaseClient.from('push_abonnements').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_id: u.id, commerce_id: u.commerceId || CURRENT_COMMERCE_ID || null, ua: navigator.userAgent.slice(0, 200) }, { onConflict: 'endpoint' });
     if (error) { console.error(error); toast('⚠️ ' + error.message); return false; }
-    toast('🔔 ' + tr('Notifications activées sur ce téléphone'));
+    toast('🔔 ' + tr('Notifications activées sur ' + nfIci()));
     return true;
   }
   async function nfDesactiver() {
@@ -32,7 +34,7 @@
   async function nfRenderCarte() {
     const box = document.getElementById('nfCarte'); if (!box) return;
     const st = await nfEtat();
-    const txt = { actif: '✅ ' + tr('Activées sur ce téléphone'), inactif: tr('Pas encore activées sur ce téléphone'), refuse: '🚫 ' + tr('Bloquées : autorise-les dans les réglages du navigateur (icône 🔒 à côté de l\'adresse)'), impossible: tr('Ce téléphone ne permet pas les notifications. Sur iPhone : ajoute BoromBoutik à l\'écran d\'accueil (Partager → Sur l\'écran d\'accueil), puis ouvre-le depuis l\'icône.') }[st];
+    const txt = { actif: '✅ ' + tr('Activées sur ' + nfIci()), inactif: tr('Pas encore activées sur ' + nfIci()), refuse: '🚫 ' + tr('Bloquées : autorise-les dans les réglages du navigateur (icône 🔒 à côté de l\'adresse)'), impossible: tr((nfMobile() ? 'Ce téléphone' : 'Cet ordinateur') + ' ne permet pas les notifications. Sur iPhone : ajoute BoromBoutik à l\'écran d\'accueil (Partager → Sur l\'écran d\'accueil), puis ouvre-le depuis l\'icône.') }[st];
     box.querySelector('.nf-etat').textContent = txt;
     const b = box.querySelector('.nf-btn');
     b.style.display = (st === 'actif' || st === 'inactif') ? '' : 'none';
@@ -44,7 +46,7 @@
     if (!window.BB_TEST || document.getElementById('nfCarte')) return;
     const par = document.getElementById('panel-parametres'); if (!par) return;
     const c = document.createElement('div'); c.className = 'card'; c.id = 'nfCarte';
-    c.innerHTML = `<div class="row-head"><h2>🔔 ${escapeHtml(tr('Notifications'))}</h2></div><p class="hint-text" style="margin-top:0;">${escapeHtml(tr('Reçois les messages importants de BoromBoutik sur ton téléphone, même quand l\'appli est fermée.'))}</p><p class="nf-etat" style="font-weight:600;"></p><button type="button" class="nf-btn primary"></button>`;
+    c.innerHTML = `<div class="row-head"><h2>🔔 ${escapeHtml(tr('Notifications'))}</h2></div><p class="hint-text" style="margin-top:0;">${escapeHtml(tr('Reçois les messages importants de BoromBoutik sur ton téléphone ou ton ordinateur, même quand l\'appli est fermée.'))}</p><p class="nf-etat" style="font-weight:600;"></p><button type="button" class="nf-btn primary"></button>`;
     const tete = par.querySelector(':scope > .ub-sep');   // titre « Mon profil »
     if (tete) tete.insertAdjacentElement('afterend', c); else par.insertBefore(c, par.firstChild);
     c.querySelector('.nf-btn').addEventListener('click', async (e) => { e.target.disabled = true; try { e.target.dataset.etat === 'actif' ? await nfDesactiver() : await nfActiver(); } finally { e.target.disabled = false; nfRenderCarte(); } });
@@ -54,7 +56,7 @@
     if (adm && !document.getElementById('nfAdmin')) {
       const a = document.createElement('div'); a.className = 'card'; a.id = 'nfAdmin';
       a.innerHTML = `<div class="row-head"><h2>🔔 Envoyer une notification</h2></div>
-        <p class="hint-text" style="margin-top:0;">Arrive sur l'écran du téléphone des commerçants qui ont activé les notifications. Commence toujours par « Moi seulement » pour tester.</p>
+        <p class="hint-text" style="margin-top:0;">Arrive sur l'écran (téléphone ou ordinateur) des commerçants qui ont activé les notifications. Commence toujours par « Moi seulement » pour tester.</p>
         <div class="field-grid"><div><label>Titre</label><input id="nfTitre" maxlength="80" value="BoromBoutik"></div>
         <div><label>Envoyer à</label><select id="nfCible"><option value="moi">Moi seulement (test)</option><option value="vides">Boutiques sans produit</option><option value="tous">Tous les commerçants</option></select></div></div>
         <label>Message</label><textarea id="nfMsg" rows="3" maxlength="300" placeholder="Ex. : Ta boutique est vide 😅 Ajoute ton 1er produit en 10 secondes !"></textarea>
@@ -70,7 +72,7 @@
         try {
           const { data, error } = await supabaseClient.functions.invoke('notifier', { body: { titre, message, cible, url: './?ouvrir=' + page } });
           if (error) throw error; if (data && data.error) throw new Error(data.error);
-          res.textContent = `✅ Envoyé : ${data.ok} téléphone(s)` + (data.echec ? ` · ${data.echec} échec(s)` : '') + (data.retires ? ` · ${data.retires} ancien(s) retiré(s)` : '') + (data.total === 0 ? ' — personne n\'a encore activé les notifications pour cette cible.' : '');
+          res.textContent = `✅ Envoyé : ${data.ok} appareil(s)` + (data.echec ? ` · ${data.echec} échec(s)` : '') + (data.retires ? ` · ${data.retires} ancien(s) retiré(s)` : '') + (data.total === 0 ? ' — personne n\'a encore activé les notifications pour cette cible.' : '');
         } catch (err) { console.error(err); res.textContent = '⚠️ ' + (err.message || err); }
         finally { e.target.disabled = false; }
       });
@@ -108,7 +110,7 @@
       if (!((state.products || []).length >= 1 || visites >= 2)) return;
       if ((await nfEtat()) === 'actif') return;
       const d = document.createElement('div'); d.id = 'nfAsk'; d.setAttribute('role', 'dialog');
-      d.innerHTML = `<div class="nf-ask-ic">🔔</div><div class="nf-ask-txt"><b>${escapeHtml(tr('Veux-tu être prévenu sur ton téléphone ?'))}</b><span>${escapeHtml(tr('Rupture de stock, nouveautés BoromBoutik…'))}</span></div>
+      d.innerHTML = `<div class="nf-ask-ic">🔔</div><div class="nf-ask-txt"><b>${escapeHtml(tr(nfMobile() ? 'Veux-tu être prévenu sur ton téléphone ?' : 'Veux-tu être prévenu sur cet ordinateur ?'))}</b><span>${escapeHtml(tr('Rupture de stock, nouveautés BoromBoutik…'))}</span></div>
         <div class="nf-ask-btns"><button type="button" class="primary" data-nf="oui">${escapeHtml(tr('Oui, activer'))}</button><button type="button" class="ghost" data-nf="non">${escapeHtml(tr('Plus tard'))}</button></div>`;
       document.body.appendChild(d);
       d.addEventListener('click', async (e) => {
