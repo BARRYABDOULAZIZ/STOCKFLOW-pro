@@ -247,6 +247,7 @@
     if (!ubPro()) { badge.classList.remove('ub-pro'); badge.textContent = `👤 ${u.nom} · ${role}`; badge.title = 'Déconnexion'; return; }
     badge.classList.add('ub-pro'); badge.title = tr('Mon profil');
     try { ubProfilLayout(); } catch (e) { console.error(e); }
+    try { if (window.nfInit) window.nfInit(); } catch (e) { console.error(e); }
     badge.innerHTML = `${ubAvatar()}<span class="ub-txt"><b>${escapeHtml(u.nom || '')}</b><small>${escapeHtml(tr(role))}</small></span><span class="ub-chev">▾</span>`;
   }
   window.ubRender = ubRender;
