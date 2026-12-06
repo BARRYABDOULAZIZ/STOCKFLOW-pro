@@ -109,7 +109,7 @@
     ['Jus Lana', 'Boissons', 'bouteille'], ['Boisson VIP ananas', 'Boissons', 'bouteille'], ['Pack d\'eau Bassam', 'Boissons', 'pack'],
     ['Biscuit Baba', 'Épicerie', 'pièce'], ['Biscuit Bisking', 'Épicerie', 'sachet'], ['Chips Fiesta 25 F', 'Épicerie', 'sachet'], ['Savon Noura', 'Hygiène', 'pièce'], ['Couches Chanceux', 'Hygiène', 'paquet'],
     // Ajoutés le 02/12/2026 : demandés par Aziz + produits saisis par la boutique « Alimentation » (Ba)
-    ['Corned beef', 'Conserves', 'boîte'], ['Bonbons 25 pièces', 'Épicerie', 'paquet'], ['Bonbons Bégué', 'Épicerie', 'paquet'],
+    ['Corned beef', 'Conserves', 'boîte'], ['Bonbons 25 pièces', 'Épicerie', 'paquet'], ['Bonbons Bégué', 'Épicerie', 'paquet'], ['Bonbons Freegells', 'Épicerie', 'paquet'],
     ['Fanta 1,5 L', 'Boissons', 'bouteille'], ['Beurre Jadida carton', 'Frais', 'carton'], ['Chocolat Chocopain 500 g', 'Épicerie', 'pot'],
     ['Riz parfumé au kilo', 'Détail', 'kg'], ['Maïs au kilo', 'Détail', 'kg'], ['Oignons au kilo', 'Détail', 'kg'],
     // Ajoutés le 04/12/2026 (demandés par Aziz) : beauté et maison
