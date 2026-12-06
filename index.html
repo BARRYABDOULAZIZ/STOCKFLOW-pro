@@ -9109,7 +9109,7 @@
 
   // ================= Vraie confirmation après l'ajout d'un produit (en test sur le compte de test, 06/12/2026) =================
   // Grand écran vert « ✅ Produit ajouté » avec le résumé, puis deux choix : ajouter un autre produit, ou vendre maintenant.
-  function pfConfOn() { return !!window.BB_TEST; }
+  function pfConfOn() { return true; }   // ouvert à tous les commerçants (06/12/2026)
   // Écran avec les 2 boutons (Ajouter un autre / Vendre maintenant) : gardé pour plus tard (06/12/2026), on montre pour l'instant un écran de validation de 2 secondes
   const PF_CONF_BOUTONS = false;
   function pfConfirmAjout(p) {
