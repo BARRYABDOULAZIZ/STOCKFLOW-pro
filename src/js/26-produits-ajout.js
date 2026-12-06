@@ -204,6 +204,7 @@
         if (state.products.length >= 3000) toast("Catalogue proche de 3000 références — pense à archiver les articles inactifs.");
         const id = 'p-' + ref.toLowerCase().replace(/[^a-z0-9_.-]/g, '-').slice(0, 60) + '-' + Date.now().toString(36);
         await state.db.doc('produits/' + id).set({ ref, nom, codeBarre, fournisseur, categorie, emplacement, stock: stockInput, unite, prixAchat, prixVente, seuil, ...(expVal ? { dateExpiration: expVal } : {}), createdAt: Date.now() });
+        if (pfConfOn()) { resetProductForm(); pfConfirmAjout({ nom, stock: stockInput, unite, prixVente }); return; }
         toast('Produit ajouté au catalogue.');
       }
       resetProductForm();
@@ -338,3 +339,38 @@
     ['pfcN', 'pfcP', 'pfcA'].forEach(id => document.getElementById(id).addEventListener('input', calc));
   }
   function pfCartonReset() { ['pfcN', 'pfcP', 'pfcA'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); const r = document.getElementById('pfcRes'); if (r) r.innerHTML = ''; const d = document.getElementById('pfCarton'); if (d) d.open = false; }
+
+
+  // ================= Vraie confirmation après l'ajout d'un produit (en test sur le compte de test, 06/12/2026) =================
+  // Grand écran vert « ✅ Produit ajouté » avec le résumé, puis deux choix : ajouter un autre produit, ou vendre maintenant.
+  function pfConfOn() { return !!window.BB_TEST; }
+  function pfConfirmAjout(p) {
+    try {
+      const old = document.getElementById('pfConfAjout'); if (old) old.remove();
+      const box = document.createElement('div');
+      box.id = 'pfConfAjout'; box.className = 'pf-conf'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+      const n = Number(p.stock) || 0, u = p.unite || 'unité';
+      const qte = n.toLocaleString('fr-FR') + ' ' + (n > 1 && /^(pièce|unité|boîte|carton|sac|sachet|bouteille|paquet|portion|bidon|pot|boule|tablette|rouleau)$/i.test(u) ? u + 's' : u);
+      box.innerHTML = '<div class="pf-conf-carte">'
+        + '<div class="pf-conf-rond">✅</div>'
+        + '<div class="pf-conf-titre">' + escapeHtml(tr('Produit ajouté')) + '</div>'
+        + '<div class="pf-conf-resume"><b>' + escapeHtml(p.nom) + '</b>'
+        + '<div><span>📦 ' + escapeHtml(tr('En stock')) + '</span><span>' + escapeHtml(qte) + '</span></div>'
+        + '<div><span>💰 ' + escapeHtml(tr('Prix de vente')) + '</span><span>' + escapeHtml(euros(p.prixVente)) + '</span></div></div>'
+        + '<button type="button" class="pf-conf-btn pf-conf-autre">➕ ' + escapeHtml(tr('Ajouter un autre produit')) + '</button>'
+        + '<button type="button" class="pf-conf-btn pf-conf-vendre">🛒 ' + escapeHtml(tr('Vendre maintenant')) + '</button>'
+        + '</div>';
+      const fermer = () => box.remove();
+      box.querySelector('.pf-conf-autre').addEventListener('click', () => {
+        fermer();
+        const f = document.getElementById('p-nom'); if (f) { try { f.scrollIntoView({ block: 'center' }); f.focus(); } catch (e) {} }
+      });
+      box.querySelector('.pf-conf-vendre').addEventListener('click', () => {
+        fermer();
+        const b = document.querySelector('nav.tabs button[data-tab="ventes"]'); if (b) b.click();
+      });
+      box.addEventListener('click', (e) => { if (e.target === box) fermer(); });
+      document.body.appendChild(box);
+      try { box.querySelector('.pf-conf-autre').focus(); } catch (e) {}
+    } catch (e) { console.error(e); toast('Produit ajouté au catalogue.'); }
+  }
