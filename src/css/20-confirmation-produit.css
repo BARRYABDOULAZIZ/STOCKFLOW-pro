@@ -11,3 +11,5 @@
 .pf-conf-autre{background:var(--brick);color:#fff;border:0;}
 .pf-conf-vendre{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
 @keyframes pfConfIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.pf-conf-court{cursor:pointer;}
+.pf-conf-court .pf-conf-resume{margin-bottom:0;}

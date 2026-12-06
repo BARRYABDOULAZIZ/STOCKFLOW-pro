@@ -344,6 +344,8 @@
   // ================= Vraie confirmation après l'ajout d'un produit (en test sur le compte de test, 06/12/2026) =================
   // Grand écran vert « ✅ Produit ajouté » avec le résumé, puis deux choix : ajouter un autre produit, ou vendre maintenant.
   function pfConfOn() { return !!window.BB_TEST; }
+  // Écran avec les 2 boutons (Ajouter un autre / Vendre maintenant) : gardé pour plus tard (06/12/2026), on montre pour l'instant un écran de validation de 2 secondes
+  const PF_CONF_BOUTONS = false;
   function pfConfirmAjout(p) {
     try {
       const old = document.getElementById('pfConfAjout'); if (old) old.remove();
@@ -357,20 +359,30 @@
         + '<div class="pf-conf-resume"><b>' + escapeHtml(p.nom) + '</b>'
         + '<div><span>📦 ' + escapeHtml(tr('En stock')) + '</span><span>' + escapeHtml(qte) + '</span></div>'
         + '<div><span>💰 ' + escapeHtml(tr('Prix de vente')) + '</span><span>' + escapeHtml(euros(p.prixVente)) + '</span></div></div>'
-        + '<button type="button" class="pf-conf-btn pf-conf-autre">➕ ' + escapeHtml(tr('Ajouter un autre produit')) + '</button>'
-        + '<button type="button" class="pf-conf-btn pf-conf-vendre">🛒 ' + escapeHtml(tr('Vendre maintenant')) + '</button>'
+        + (PF_CONF_BOUTONS
+          ? '<button type="button" class="pf-conf-btn pf-conf-autre">➕ ' + escapeHtml(tr('Ajouter un autre produit')) + '</button>'
+            + '<button type="button" class="pf-conf-btn pf-conf-vendre">🛒 ' + escapeHtml(tr('Vendre maintenant')) + '</button>'
+          : '')
         + '</div>';
-      const fermer = () => box.remove();
-      box.querySelector('.pf-conf-autre').addEventListener('click', () => {
-        fermer();
-        const f = document.getElementById('p-nom'); if (f) { try { f.scrollIntoView({ block: 'center' }); f.focus(); } catch (e) {} }
-      });
-      box.querySelector('.pf-conf-vendre').addEventListener('click', () => {
-        fermer();
-        const b = document.querySelector('nav.tabs button[data-tab="ventes"]'); if (b) b.click();
-      });
-      box.addEventListener('click', (e) => { if (e.target === box) fermer(); });
+      const fermer = () => { clearTimeout(pfConfirmAjout._h); box.remove(); };
+      if (PF_CONF_BOUTONS) {
+        box.querySelector('.pf-conf-autre').addEventListener('click', () => {
+          fermer();
+          const f = document.getElementById('p-nom'); if (f) { try { f.scrollIntoView({ block: 'center' }); f.focus(); } catch (e) {} }
+        });
+        box.querySelector('.pf-conf-vendre').addEventListener('click', () => {
+          fermer();
+          const b = document.querySelector('nav.tabs button[data-tab="ventes"]'); if (b) b.click();
+        });
+        box.addEventListener('click', (e) => { if (e.target === box) fermer(); });
+      } else {
+        // Version simple : l'écran de validation disparaît tout seul après 2 secondes (un toucher le ferme plus tôt)
+        box.classList.add('pf-conf-court');
+        box.addEventListener('click', fermer);
+        clearTimeout(pfConfirmAjout._h);
+        pfConfirmAjout._h = setTimeout(fermer, 2000);
+      }
       document.body.appendChild(box);
-      try { box.querySelector('.pf-conf-autre').focus(); } catch (e) {}
+      if (PF_CONF_BOUTONS) { try { box.querySelector('.pf-conf-autre').focus(); } catch (e) {} }
     } catch (e) { console.error(e); toast('Produit ajouté au catalogue.'); }
   }
