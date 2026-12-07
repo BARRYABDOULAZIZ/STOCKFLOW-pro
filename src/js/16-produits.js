@@ -7,6 +7,7 @@
 
   function renderStock() {
     try { smartOrderRender(); } catch (e) { console.error(e); }
+    { const lb = document.getElementById('p-lot-box'); if (lb) lb.style.display = lotOn() ? '' : 'none'; }
     const body = document.getElementById('stockBody');
     const empty = document.getElementById('stockEmpty');
     body.innerHTML = '';
@@ -49,7 +50,7 @@
           const zero = Number(p.stock) <= 0, low = !zero && Number(p.stock) <= Number(p.seuil);
           const unit = escapeHtml(p.unite || 'unité');
           return `<div class="sc ${zero ? 'zero' : low ? 'low' : ''}">
-            <div class="sc-main"><div class="sc-name">${escapeHtml(p.nom)}${expBadge(p)}</div><div class="sc-sub">${escapeHtml(p.ref || '')}${p.categorie ? ' · ' + escapeHtml(p.categorie) : ''}${p.emplacement ? ' · 📍' + escapeHtml(p.emplacement) : ''}${expOn() && expDate(p) ? ' · 📅 ' + expFmt(p) : ''}</div></div>
+            <div class="sc-main"><div class="sc-name">${escapeHtml(p.nom)}${expBadge(p)}</div><div class="sc-sub">${escapeHtml(p.ref || '')}${p.categorie ? ' · ' + escapeHtml(p.categorie) : ''}${p.emplacement ? ' · 📍' + escapeHtml(p.emplacement) : ''}${expOn() && expDate(p) ? ' · 📅 ' + expFmt(p) : ''}${lotTxt(p) ? ' · 🏷️ ' + escapeHtml(lotTxt(p)) : ''}</div></div>
             <div class="sc-stock"><b>${zero ? 'Rupture' : escapeHtml(String(p.stock))}</b><small>${zero ? 'à commander' : unit + (low ? ' · bas' : '')}</small></div>
             <div class="sc-prices"><span class="v">Vente ${stockAmt(p.prixVente)}</span><span class="a cost-col">Achat ${stockAmt(p.prixAchat)}</span></div>
             <div class="sc-act"><button class="icon-btn" data-edit="${p.id}" title="Modifier">✎</button><button class="icon-btn" data-del="${p.id}" title="Supprimer">✕</button></div>

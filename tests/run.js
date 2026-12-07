@@ -1251,6 +1251,24 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     await p.close2();
   });
 
+  await test('Prix par lot : 3 cubes pour 100 F (en test)', async () => {
+    const p = await open(browser);
+    const r = await p.app(`(() => {
+      state.products = [{ id: 'm', ref: 'MAG', nom: 'Bouillon Maggi', prixAchat: 45, prixVente: 50, stock: 500, unite: 'cube', lotQte: 3, lotPrix: 100 }];
+      document.getElementById('f-remise').value = '';
+      const L = (q) => [{ ref: 'MAG', nom: 'Bouillon Maggi', qte: q, prix: 50, unite: 'cube', matched: true }];
+      window.BB_TEST = true;
+      const on = [1, 3, 4, 7].map(q => computeTotals(L(q)).total);
+      const autrePrix = computeTotals([{ ref: 'MAG', nom: 'Bouillon Maggi', qte: 3, prix: 45, matched: true }]).total;
+      window.BB_TEST = false;
+      const off = computeTotals(L(3)).total;
+      return { on, autrePrix, off }; })()`);
+    eq(r.on, [50, 100, 150, 250], 'totaux 1, 3, 4, 7 cubes');
+    eq(r.autrePrix, 135, 'pas de lot si le vendeur a changé le prix');
+    eq(r.off, 150, 'fermé hors test');
+    eq(p.errors, [], 'erreurs');
+  });
+
   await test('Accueil : un produit sans prix de vente ne rend pas le bénéfice négatif', async () => {
     const p = await open(browser);
     const r = await p.app(`(() => {

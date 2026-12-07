@@ -9,7 +9,7 @@
     ['p-nom', p => p.nom, ''], ['p-barcode', p => p.codeBarre, ''], ['p-fournisseur', p => p.fournisseur, ''],
     ['p-categorie', p => p.categorie, ''], ['p-emplacement', p => p.emplacement, ''], ['p-unite', p => p.unite, ''],
     ['p-prixachat', p => p.prixAchat, '0'], ['p-prixvente', p => p.prixVente, '0'], ['p-seuil', p => p.seuil, '5'],
-    ['p-expiration', p => expDate(p), ''],
+    ['p-expiration', p => expDate(p), ''], ['p-lotqte', p => p.lotQte || '', ''], ['p-lotprix', p => p.lotPrix || '', ''],
   ];
   document.getElementById('p-ref').addEventListener('input', e => {
     if (editingId) return; // en mode édition, on ne bascule pas en mode réappro
@@ -58,6 +58,7 @@
     document.getElementById('p-prixvente').value = p.prixVente ?? 0;
     document.getElementById('p-seuil').value = p.seuil ?? 0;
     document.getElementById('p-expiration').value = expDate(p);
+    document.getElementById('p-lotqte').value = p.lotQte || ''; document.getElementById('p-lotprix').value = p.lotPrix || '';
 
     document.getElementById('lbl-stock').textContent = 'Quantité en stock (valeur exacte)';
     document.getElementById('restockHint').style.display = 'block';
@@ -77,7 +78,7 @@
     try { pfShowBlock([]); } catch (e) {}
     editingId = null;
     autofilledRef = null;
-    ['p-ref','p-nom','p-barcode','p-fournisseur','p-categorie','p-emplacement','p-unite','p-expiration'].forEach(id => document.getElementById(id).value = '');
+    ['p-ref','p-nom','p-barcode','p-fournisseur','p-categorie','p-emplacement','p-unite','p-expiration','p-lotqte','p-lotprix'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('p-stock').value = '0';
     document.getElementById('p-prixachat').value = '0';
     document.getElementById('p-prixvente').value = '0';
@@ -133,6 +134,19 @@
     if (!nom) { toast('Le nom est obligatoire.'); return; }
     if (!state.db) { toast('Connexion non disponible — réessaie dans un instant.'); return; }
 
+    // 🏷️ Prix par lot (en test) : vide = pas de lot ; sinon au moins 2 pièces et moins cher qu'à la pièce
+    let lotVals = null;
+    if (lotOn()) {
+      const lqs = document.getElementById('p-lotqte').value.trim(), lps = document.getElementById('p-lotprix').value.trim();
+      if (lqs === '' && lps === '') lotVals = { lotQte: null, lotPrix: null };
+      else {
+        const lq = Math.floor(Number(lqs) || 0), lp = Math.round(Number(lps) || 0);
+        if (lq < 2 || !(lp > 0)) { pfShowBlock(['🏷️ ' + tr('Prix par lot incomplet') + ' : ' + tr('ex. 3 pour 100')], lq < 2 ? 'p-lotqte' : 'p-lotprix'); return; }
+        if (prixVente > 0 && lp >= lq * prixVente) { pfShowBlock(['🏷️ ' + tr('Le prix du lot doit être moins cher') + ' : ' + lq + ' × ' + euros(prixVente) + ' = ' + euros(lq * prixVente)], 'p-lotprix'); return; }
+        lotVals = { lotQte: lq, lotPrix: lp };
+      }
+    }
+
     // Nouveau produit : la quantité est obligatoire (en test sur le compte de test, 05/12/2026)
     if (pfQteOn() && !editingId && !state.products.find(p => p.ref === ref)) {
       const sv = String(document.getElementById('p-stock').value || '').trim();
@@ -161,7 +175,7 @@
         // Mode édition : remplace tous les champs, y compris le stock en valeur exacte.
         // Le stock n'est jamais écrasé : on applique seulement la différence avec ce qui était affiché,
         // pour ne pas effacer une vente faite pendant que le formulaire était ouvert.
-        await state.db.doc('produits/' + editingId).update({ ref, nom, codeBarre, fournisseur, categorie, emplacement, unite, prixAchat, prixVente, seuil, ...(expOn() ? { dateExpiration: expVal || null } : {}) });
+        await state.db.doc('produits/' + editingId).update({ ref, nom, codeBarre, fournisseur, categorie, emplacement, unite, prixAchat, prixVente, seuil, ...(expOn() ? { dateExpiration: expVal || null } : {}), ...(lotVals || {}) });
         const dStock = stockInput - editingStock;
         if (dStock !== 0) {
           const ed = state.products.find(x => x.id === editingId) || {};
@@ -192,6 +206,7 @@
           if (!old || !(Number(existing.stock) > 0) || expVal < old) updates.dateExpiration = expVal;
           else toast(`Date d'expiration gardée au ${expFmt(existing)} : l'ancien stock expire avant le nouveau.`);
         }
+        if (lotVals && lotVals.lotQte && (lotVals.lotQte !== Number(existing.lotQte) || lotVals.lotPrix !== Number(existing.lotPrix))) Object.assign(updates, lotVals);
         if (Object.keys(updates).length) await state.db.doc('produits/' + existing.id).update(updates);
         // Réappro : ajout atomique côté base (une vente en même temps n'est jamais effacée)
         let newStock = Number(existing.stock) || 0;
@@ -203,7 +218,7 @@
       } else {
         if (state.products.length >= 3000) toast("Catalogue proche de 3000 références — pense à archiver les articles inactifs.");
         const id = 'p-' + ref.toLowerCase().replace(/[^a-z0-9_.-]/g, '-').slice(0, 60) + '-' + Date.now().toString(36);
-        await state.db.doc('produits/' + id).set({ ref, nom, codeBarre, fournisseur, categorie, emplacement, stock: stockInput, unite, prixAchat, prixVente, seuil, ...(expVal ? { dateExpiration: expVal } : {}), createdAt: Date.now() });
+        await state.db.doc('produits/' + id).set({ ref, nom, codeBarre, fournisseur, categorie, emplacement, stock: stockInput, unite, prixAchat, prixVente, seuil, ...(expVal ? { dateExpiration: expVal } : {}), ...(lotVals && lotVals.lotQte ? lotVals : {}), createdAt: Date.now() });
         if (pfConfOn()) { resetProductForm(); pfConfirmAjout({ nom, stock: stockInput, unite, prixVente }); return; }
         toast('Produit ajouté au catalogue.');
       }
@@ -281,7 +296,7 @@
     const more = document.createElement('details'); more.id = 'pfMore'; more.className = 'pf-more';
     more.innerHTML = '<summary>➕ ' + tr('Plus de détails') + ' <span class="muted">(' + tr('code-barres, catégorie, unité, fournisseur…') + ')</span></summary>';
     const rest = document.createElement('div'); rest.className = 'field-grid';
-    ['p-barcode', 'p-unite', 'p-categorie', 'p-fournisseur', 'p-emplacement', 'p-seuil', 'p-ref'].forEach(id => { const b = box(id); if (b) rest.appendChild(b); });
+    ['p-barcode', 'p-unite', 'p-categorie', 'p-fournisseur', 'p-emplacement', 'p-seuil', 'p-lotqte', 'p-ref'].forEach(id => { const b = box(id); if (b) rest.appendChild(b); });
     more.appendChild(rest); main.after(more);
     grids.forEach(g => { if (!g.children.length) g.remove(); });
     // Questions simples + exemples

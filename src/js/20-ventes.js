@@ -9,6 +9,21 @@
     return state.products.filter(p => (p.ref || '').toLowerCase().includes(q) || (p.nom || '').toLowerCase().includes(q) || (p.codeBarre || '').toLowerCase().includes(q)).slice(0, 8);
   }
 
+  // 🏷️ Prix par lot (en test) : ex. 1 cube à 50 F, 3 cubes pour 100 F. L'économie est retirée du total comme une remise.
+  function lotOn() { return !!window.BB_TEST; }
+  function lotEco(l) {
+    if (!lotOn() || !l || !l.matched) return 0;
+    const p = state.products.find(x => x.ref === l.ref); if (!p) return 0;
+    const lq = Math.floor(Number(p.lotQte) || 0), lp = Number(p.lotPrix) || 0, pu = Number(l.prix) || 0, q = Number(l.qte) || 0;
+    if (lq < 2 || !(lp > 0) || pu !== Number(p.prixVente) || q < lq) return 0;
+    const e = Math.floor(q / lq) * (lq * pu - lp);
+    return e > 0 ? Math.round(e) : 0;
+  }
+  function lotTxt(p) { return (lotOn() && p && Number(p.lotQte) >= 2 && Number(p.lotPrix) > 0) ? Math.floor(Number(p.lotQte)) + ' ' + tr('pour') + ' ' + euros(Number(p.lotPrix)) : ''; }
+  function lotBoxHtml(line) {
+    const t = Math.round((Number(line.prix) || 0) * (Number(line.qte) || 0)), e = lotEco(line);
+    return t.toLocaleString('fr-FR') + (e ? `<small class="lot-tag" style="display:block;color:var(--moss,#2e7d32);font-size:11px;font-weight:700;">🏷️ −${e.toLocaleString('fr-FR')}</small>` : '');
+  }
   function lineStockHtml(line) {
     const prod = line.matched ? state.products.find(p => p.ref === line.ref) : null;
     if (prod) return Number(line.qte) > Number(prod.stock) ? `<span class="il-warn" title="Stock insuffisant">⚠ ${prod.stock}</span>` : `<span class="il-ok" title="En stock">${prod.stock}</span>`;
@@ -92,7 +107,7 @@
         <div class="qty-box${fracOn(line) ? ' frac' : ''}"><button type="button" class="q-btn" data-q="-1" data-idx="${idx}" tabindex="-1">−</button><input type="number" min="0" step="any" class="line-qty" data-idx="${idx}" value="${filled ? line.qte : ''}" inputmode="decimal"><button type="button" class="q-btn" data-q="1" data-idx="${idx}" tabindex="-1">+</button>${fracOn(line) ? `<span class="fq-row"><button type="button" class="fq" data-fq="0.25" data-idx="${idx}" tabindex="-1">¼</button><button type="button" class="fq" data-fq="0.5" data-idx="${idx}" tabindex="-1">½</button><button type="button" class="fq" data-fq="0.75" data-idx="${idx}" tabindex="-1">¾</button></span><button type="button" class="fq-amt" data-famt="${idx}" tabindex="-1">💰 ${escapeHtml(tr('Montant'))}</button>` : ''}</div>
         <input type="text" class="line-unite" data-idx="${idx}" value="${escapeHtml(line.unite)}" title="Unité">
         <input type="number" min="0" step="1" class="line-prix" data-idx="${idx}" value="${filled ? line.prix : ''}" inputmode="numeric">
-        <div class="ltotal-box">${filled ? Math.round(total).toLocaleString('fr-FR') : ''}</div>
+        <div class="ltotal-box">${filled ? lotBoxHtml(line) : ''}</div>
         <button class="icon-btn il-rm" data-rm="${idx}" title="Vider cette ligne" type="button" tabindex="-1">✕</button>
       `;
       wrap.appendChild(row);
@@ -150,7 +165,7 @@
 
   function updateLineTotal(idx) {
     const row = document.querySelectorAll('.inv-line')[idx];
-    if (row) { const line = invoiceLines[idx]; row.querySelector('.ltotal-box').textContent = (line.nom && line.nom.trim()) ? Math.round((Number(line.prix) || 0) * (Number(line.qte) || 0)).toLocaleString('fr-FR') : ''; }
+    if (row) { const line = invoiceLines[idx]; row.querySelector('.ltotal-box').innerHTML = (line.nom && line.nom.trim()) ? lotBoxHtml(line) : ''; }
     refreshLineStock(idx);
     updateGrandTotal(); updateFinalizeHint();
   }
@@ -181,7 +196,8 @@
     const rv = Math.max(0, Number(document.getElementById('f-remise').value) || 0);
     const pct = document.getElementById('f-remise-unit').value === 'pct';
     let remise = noFiscal ? 0 : (pct ? sub * Math.min(rv, 100) / 100 : rv);
-    remise = Math.round(Math.min(remise, sub));
+    const lot = noFiscal ? 0 : (lines || []).reduce((s, l) => s + lotEco(l), 0);
+    remise = Math.round(Math.min(remise + lot, sub));
     const net = sub - remise;
     let mode = noFiscal ? 'none' : document.getElementById('f-tva-mode').value;
     const taux = Math.max(0, Number(document.getElementById('f-tva-taux').value) || 0);
@@ -189,7 +205,7 @@
     let tva = 0, total = net;
     if (mode === 'add') { tva = Math.round(net * taux / 100); total = net + tva; }
     else if (mode === 'incl') { tva = Math.round(net - net / (1 + taux / 100)); }
-    return { sub, remise, net, mode, taux, tva, total };
+    return { sub, remise, lot: Math.min(lot, remise), net, mode, taux, tva, total };
   }
   const fiscalExtra = (t) => (t.remise > 0 || t.mode !== 'none') ? { sousTotal: t.sub, remise: t.remise, tvaMode: t.mode, tvaTaux: t.taux, tvaMontant: t.tva } : {};
   const fiscalFromDoc = (d) => (d.remise || (d.tvaMode && d.tvaMode !== 'none')) ? { sousTotal: d.sousTotal || null, remise: d.remise || 0, tvaMode: d.tvaMode || 'none', tvaTaux: d.tvaTaux || 0, tvaMontant: d.tvaMontant || 0 } : {};
@@ -203,7 +219,8 @@
     const bd = [];
     if (T.remise > 0 || T.mode !== 'none') {
       bd.push(`Sous-total : <b>${euros(T.sub)}</b>`);
-      if (T.remise > 0) bd.push(`Remise : <b style="color:var(--danger);">− ${euros(T.remise)}</b>`);
+      if (T.lot > 0) bd.push(`🏷️ ${escapeHtml(tr('Prix par lot'))} : <b style="color:var(--moss,#2e7d32);">− ${euros(T.lot)}</b>`);
+      if (T.remise - (T.lot || 0) > 0) bd.push(`Remise : <b style="color:var(--danger);">− ${euros(T.remise - (T.lot || 0))}</b>`);
       if (T.mode === 'add') { bd.push(`Montant HT : <b>${euros(T.net)}</b>`); bd.push(`TVA (${T.taux} %) : <b>+ ${euros(T.tva)}</b>`); }
       if (T.mode === 'incl') bd.push(`dont TVA (${T.taux} %) : <b>${euros(T.tva)}</b>`);
     }
@@ -360,7 +377,8 @@
         num, date, client, clientId,
         lignes: validLines.map(l => {
           const prod = l.matched ? state.products.find(p => p.ref === l.ref) : null;
-          return { ref: l.ref || '', nom: l.nom, qte: Number(l.qte), prix: Number(l.prix) || 0, unite: l.unite || '', matched: !!prod, productId: prod ? prod.id : null };
+          const le = lotEco(l);
+          return { ref: l.ref || '', nom: l.nom, qte: Number(l.qte), prix: Number(l.prix) || 0, unite: l.unite || '', matched: !!prod, productId: prod ? prod.id : null, ...(le ? { lotEco: le } : {}) };
         }),
         total, ...fiscalExtra(T), montantPaye: 0, createdAt: Date.now(), annulee: false,
         operateur: state.currentUser ? `${state.currentUser.nom} (${ROLE_LABEL[state.currentUser.role]})` : '',
