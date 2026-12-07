@@ -95,7 +95,7 @@
     ['Biscuit Bisko', 'Épicerie', 'pièce'], ['Bonbons 50 F', 'Épicerie', 'paquet'], ['Bonbons 100 F', 'Épicerie', 'paquet'],
     ['Chips 25 F', 'Épicerie', 'sachet'], ...suggTailles('Chips patate', 'Épicerie', 'sachet'), ['Chewing-gum Hollywood', 'Épicerie', 'pièce'],
     // Hygiène, entretien
-    ...suggTailles('Savon Madar', 'Hygiène', 'pièce'), ['Savon Dove', 'Hygiène', 'pièce'], ['Mouchoirs', 'Hygiène', 'paquet'],
+    ...suggTailles('Savon Madar', 'Hygiène', 'pièce', ['GM', 'MM', 'PM']), ['Savon Dove', 'Hygiène', 'pièce'], ['Mouchoirs', 'Hygiène', 'paquet'],
     ...suggTailles('Couches Softcare', 'Hygiène', 'paquet', ['GM', 'MM', 'PM']), ['Serviettes Softcare', 'Hygiène', 'paquet'],
     ...suggTailles('Eau de Javel', 'Entretien', 'bouteille'), ['Seau d\'eau de Javel', 'Entretien', 'seau'], ['Balai', 'Entretien', 'pièce'], ['Serpillière', 'Entretien', 'pièce'], ['Raclette', 'Entretien', 'pièce'],
     // Papeterie, divers
@@ -116,7 +116,7 @@
     ...suggTailles('Teinture noire pour cheveux Black Hair', 'Beauté', 'tube'), ...suggTailles('Crème défrisante cheveux', 'Beauté', 'pot'),
     ...suggTailles('Lait de beauté', 'Beauté', 'bouteille'), ...suggTailles('Crème de beauté', 'Beauté', 'pot'), ...suggTailles('Désodorisant pour chambre', 'Maison', 'pièce'),
     // Ajoutés le 05/12/2026 : noms bien écrits des produits saisis par les commerçants + Nova (confirmé par Aziz)
-    ...suggTailles('Nova', 'Hygiène', 'bouteille', ['GM', 'MM', 'PM']), ...suggTailles('Shampoing Nova', 'Hygiène', 'bouteille', ['GM', 'MM', 'PM']), ...suggTailles('Madar liquide', 'Hygiène', 'bouteille'),
+    ...suggTailles('Nova', 'Hygiène', 'bouteille', ['GM', 'MM', 'PM']), ...suggTailles('Shampoing Nova', 'Hygiène', 'bouteille', ['GM', 'MM', 'PM']), ...suggTailles('Madar liquide', 'Hygiène', 'bouteille', ['GM', 'MM', 'PM']),
     ['Canette Malt Vimto', 'Boissons', 'carton'], ['Farine NMA 50 kg', 'Céréales', 'sac'], ['Huile Khadija carton', 'Huiles', 'carton'], ['Lait Bridel carton', 'Épicerie', 'carton'],
     ['Macaroni au kilo', 'Détail', 'kg'], ['Vermicelle au kilo', 'Détail', 'kg'], ['Seau moutarde 5 kg', 'Épicerie', 'seau'],
     ['Chaise plastique', 'Maison', 'pièce'], ['Chaise métallique', 'Maison', 'pièce'], ['Bâche 4 × 5 m', 'Maison', 'pièce'], ['Coupe-ongle', 'Hygiène', 'pièce'],
