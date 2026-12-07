@@ -170,6 +170,9 @@
     ['Poste à souder', 'Quincaillerie', 'pièce'], ['Baguettes de soudure', 'Quincaillerie', 'paquet'], ['Fil de fer', 'Quincaillerie', 'rouleau'], ['Pointes', 'Quincaillerie', 'kg'], ['Vis', 'Quincaillerie', 'paquet'], ['Écrous', 'Quincaillerie', 'paquet'],
     ['Papier de verre', 'Quincaillerie', 'feuille'], ['Couteau à mastic', 'Peinture', 'pièce'], ['Ciment', 'Quincaillerie', 'sac'], ['Chargeur de batterie', 'Électricité', 'pièce'], ['Pompe à vélo', 'Quincaillerie', 'pièce'], ['Chambre à air', 'Quincaillerie', 'pièce'], ['Manteau de pluie', 'Habillement', 'pièce'],
     ['Micro-ondes', 'Maison', 'pièce'], ['Mixeur', 'Maison', 'pièce'], ['Réchaud électrique', 'Maison', 'pièce'], ['Thermos électrique', 'Maison', 'pièce'], ['Fontaine à eau', 'Maison', 'pièce'], ['Chaise magnétique', 'Maison', 'pièce'],
+    // Ajoutés le 08/12/2026 (noms donnés par Aziz)
+    ['Nova déo pour chambre', 'Entretien', 'bombe'], ['Gel douche antibactérien', 'Hygiène', 'bouteille'], ['Insecticide Dragon', 'Entretien', 'bombe'], ['Insecticide Colyphto', 'Entretien', 'bombe'], ['Ampoule LED', 'Électricité', 'pièce'],
+    ...suggTailles('Eau de Javel Noura', 'Entretien', 'bouteille', ['GM', 'MM', 'PM']), ...suggTailles('Vinaigre Adja', 'Épicerie', 'bouteille', ['GM', 'MM', 'PM']),
   ];
   // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
   const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
