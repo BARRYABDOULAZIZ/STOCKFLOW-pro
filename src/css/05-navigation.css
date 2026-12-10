@@ -46,3 +46,6 @@
     #printInvSheet th, #printInvSheet td { color:#000 !important; }
     #printArea::before, #printArea::after { display:none !important; }
   }
+
+/* Bouton « Mode simple / Mode complet » en bas du menu */
+nav.tabs button.mode-switch { opacity: 0.85; font-size: 13px; margin-top: 10px; border: 1px dashed color-mix(in srgb, var(--glow2, #7c4dff) 55%, transparent); border-radius: 14px; }

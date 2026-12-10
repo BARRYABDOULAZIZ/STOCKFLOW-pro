@@ -62,6 +62,7 @@
       const blb = document.getElementById('bossListen'); if (blb) blb.style.display = '';
       try { smartActionsRender(); smartOrderRender(); saleGuardRender(); } catch (e) { console.error(e); }
       try { aboRender(); } catch (e) { console.error(e); }
+      try { applyRoleVisibility(); } catch (e) { console.error(e); }
       try { belMorningRender(); } catch (e) { console.error(e); }
       try { fstyleRender(); } catch (e) { console.error(e); }
       // Vente à la voix : rallumée pour les comptes de test (AI_TEST_EMAILS) uniquement

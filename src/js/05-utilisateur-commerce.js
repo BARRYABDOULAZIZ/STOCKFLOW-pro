@@ -7,9 +7,48 @@
     employe: ['dashboard', 'scanner', 'produits'],
   };
 
+  // ---- Mode simple : le patron débutant ne voit que l'essentiel (Accueil, Vendre, Produits, Caisse, Clients, Paramètres).
+  // Le reste reste accessible avec le bouton « Mode complet » en bas du menu. Choix gardé par boutique.
+  // MODE_SIMPLE_TOUS = false : seulement sur les comptes de test (par défaut : mode simple), le temps de vérifier.
+  const MODE_SIMPLE_TOUS = false, MODE_SIMPLE_VENTES = 20;
+  const SIMPLE_TABS = ['dashboard', 'ventes', 'produits', 'caisse', 'clients', 'parametres'];
+  const modeKey = () => 'sf_mode:' + (CURRENT_COMMERCE_ID || '');
+  function modeSimplePossible() {
+    const role = state.currentUser ? state.currentUser.role : '';
+    if (role !== 'proprietaire' && role !== 'admin') return false;
+    if (MODE_SIMPLE_TOUS) return true;
+    try { return langTestOk(); } catch (e) { return false; }
+  }
+  function modeSimpleOn() {
+    if (!modeSimplePossible()) return false;
+    let pref = null; try { pref = localStorage.getItem(modeKey()); } catch (e) {}
+    if (pref === 'complet') return false;
+    if (pref === 'simple') return true;
+    return MODE_SIMPLE_TOUS ? (state.invoices || []).length < MODE_SIMPLE_VENTES : true;
+  }
+  function modeSimpleSet(v) {
+    try { localStorage.setItem(modeKey(), v ? 'simple' : 'complet'); } catch (e) {}
+    applyRoleVisibility();
+    try { toast(v ? '✨ Mode simple : seulement l\'essentiel' : '🧩 Mode complet : tous les outils sont visibles'); } catch (e) {}
+  }
+  function modeSimpleButton(show, on) {
+    const nav = document.querySelector('nav.tabs'); if (!nav) return;
+    let b = document.getElementById('modeSwitch');
+    if (!show) { if (b) b.style.display = 'none'; return; }
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.id = 'modeSwitch'; b.className = 'mode-switch';
+      b.addEventListener('click', (e) => { e.stopPropagation(); modeSimpleSet(!modeSimpleOn()); });
+      nav.appendChild(b);
+    }
+    b.style.display = '';
+    b.textContent = on ? '🧩 Mode complet (tous les outils)' : '✨ Revenir au mode simple';
+  }
+
   function applyRoleVisibility() {
     const role = state.currentUser ? state.currentUser.role : 'employe';
-    const allowed = ROLE_TABS[role] || ROLE_TABS.employe;
+    const simple = modeSimpleOn();
+    const allowed = (ROLE_TABS[role] || ROLE_TABS.employe).filter(t => !simple || SIMPLE_TABS.includes(t));
+    modeSimpleButton(modeSimplePossible(), simple);
     document.querySelectorAll('nav.tabs button[data-tab]').forEach(btn => {
       if (btn.dataset.platform) return;   // onglet Admin : géré par l'abonnement (aboRender)
       const ok = allowed.includes(btn.dataset.tab);
