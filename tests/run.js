@@ -1221,22 +1221,25 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     await p.close2();
   });
 
-  await test('Mode simple : comptes de test seulement, essentiel visible, bascule vers le mode complet', async () => {
+  await test('Mode simple pour tous : nouveaux en mode simple, habitués en mode complet, bascule', async () => {
     const p = await open(browser);
     await p.app(aboSetup(null));
     const r = await p.app(`(async () => {
       const vis = () => [...document.querySelectorAll('nav.tabs button[data-tab]')].filter(b => !b.dataset.platform && b.style.display !== 'none').map(b => b.dataset.tab).join(',');
       const sw = () => { const b = document.getElementById('modeSwitch'); return b && b.style.display !== 'none' ? b.textContent : ''; };
-      localStorage.removeItem('sf_mode:c-test');
-      aiAskOk = false; applyRoleVisibility(); const normal = [vis(), sw()];
-      aiAskOk = true; applyRoleVisibility(); const simple = [vis(), sw()];
+      aiAskOk = false; localStorage.removeItem('sf_mode:c-test');
+      state.invoices = []; applyRoleVisibility(); const avant = vis();
+      modeSimpleDecide(); const nouveau = [vis(), sw(), localStorage.getItem('sf_mode:c-test')];
       document.getElementById('modeSwitch').click(); const complet = [vis(), sw(), localStorage.getItem('sf_mode:c-test')];
       document.getElementById('modeSwitch').click(); const retour = vis();
+      localStorage.removeItem('sf_mode:c-test'); state.invoices = Array.from({ length: 25 }, (_, i) => ({ id: 'f' + i })); modeSimpleDecide(); const habitue = [vis(), localStorage.getItem('sf_mode:c-test')];
+      state.invoices = []; modeSimpleDecide(); const garde = vis();
       state.currentUser.role = 'caissier'; applyRoleVisibility(); const caissier = [vis(), sw()];
-      return { normal, simple, complet, retour, caissier }; })()`);
+      return { avant, nouveau, complet, retour, habitue, garde, caissier }; })()`);
     const tous = 'dashboard,produits,scanner,inventaire,ventes,factures,documents,fournisseurs,clients,rapports,parametres,caisse,comptabilite,donnees';
     const simple = 'dashboard,produits,ventes,clients,parametres,caisse';
-    eq(r, { normal: [tous, ''], simple: [simple, '🧩 Mode complet (tous les outils)'], complet: [tous, '✨ Revenir au mode simple', 'complet'], retour: simple, caissier: ['dashboard,ventes,factures,documents,clients', ''] }, 'onglets visibles');
+    eq(r, { avant: tous, nouveau: [simple, '🧩 Mode complet (tous les outils)', 'simple'], complet: [tous, '✨ Revenir au mode simple', 'complet'], retour: simple,
+      habitue: [tous, 'complet'], garde: tous, caissier: ['dashboard,ventes,factures,documents,clients', ''] }, 'onglets visibles');
     eq(p.errors, [], 'erreurs');
     await p.close2();
   });

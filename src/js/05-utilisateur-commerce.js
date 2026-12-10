@@ -9,8 +9,10 @@
 
   // ---- Mode simple : le patron débutant ne voit que l'essentiel (Accueil, Vendre, Produits, Caisse, Clients, Paramètres).
   // Le reste reste accessible avec le bouton « Mode complet » en bas du menu. Choix gardé par boutique.
-  // MODE_SIMPLE_TOUS = false : seulement sur les comptes de test (par défaut : mode simple), le temps de vérifier.
-  const MODE_SIMPLE_TOUS = false, MODE_SIMPLE_VENTES = 20;
+  // MODE_SIMPLE_TOUS = true (10/12/2026) : ouvert à tous. Choix fait UNE fois, dès que les ventes sont chargées :
+  // moins de 20 ventes -> mode simple, sinon mode complet (les habitués gardent ce qu'ils connaissent).
+  // false = comptes de test seulement (mode simple par défaut).
+  const MODE_SIMPLE_TOUS = true, MODE_SIMPLE_VENTES = 20;
   const SIMPLE_TABS = ['dashboard', 'ventes', 'produits', 'caisse', 'clients', 'parametres'];
   const modeKey = () => 'sf_mode:' + (CURRENT_COMMERCE_ID || '');
   function modeSimplePossible() {
@@ -24,7 +26,15 @@
     let pref = null; try { pref = localStorage.getItem(modeKey()); } catch (e) {}
     if (pref === 'complet') return false;
     if (pref === 'simple') return true;
-    return MODE_SIMPLE_TOUS ? (state.invoices || []).length < MODE_SIMPLE_VENTES : true;
+    return !MODE_SIMPLE_TOUS;   // pour tous : rien de décidé tant que les ventes ne sont pas chargées -> mode complet
+  }
+  // Appelé quand les ventes arrivent : fixe le mode une fois pour toutes (le commerçant peut changer ensuite)
+  function modeSimpleDecide() {
+    if (!MODE_SIMPLE_TOUS || !modeSimplePossible()) return;
+    let pref = null; try { pref = localStorage.getItem(modeKey()); } catch (e) {}
+    if (pref) return;
+    try { localStorage.setItem(modeKey(), (state.invoices || []).length < MODE_SIMPLE_VENTES ? 'simple' : 'complet'); } catch (e) {}
+    applyRoleVisibility();
   }
   function modeSimpleSet(v) {
     try { localStorage.setItem(modeKey(), v ? 'simple' : 'complet'); } catch (e) {}
