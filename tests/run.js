@@ -1221,6 +1221,20 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     await p.close2();
   });
 
+  await test('Abonnement : période de découverte (pas de prix avant 20 ventes, comptes de test)', async () => {
+    const p = await open(browser);
+    const cfg = [{ cle: 'tarifs', valeur: { XOF: { m1: 5000, m3: 14000, m12: 50000 } } }, { cle: 'paiement', valeur: { wave: '77 000 00 00', whatsapp: '77 000 00 00' } }];
+    const out = {};
+    for (const [k, test, nb] of [['test_nouveau', true, 3], ['test_20ventes', true, 20], ['client_normal', false, 3]]) {
+      await p.app(aboSetup(null, { cfg }));
+      out[k] = await p.app(`(async () => { aiAskOk = ${test}; state.invoices = Array.from({ length: ${nb} }, (_, i) => ({ id: 'f' + i })); await aboLoad(); const b = document.getElementById('aboBody');
+        return [b.textContent.includes('période de découverte'), b.querySelectorAll('.abo-p').length, b.textContent.includes('77 000 00 00')]; })()`);
+    }
+    eq(out, { test_nouveau: [true, 0, false], test_20ventes: [false, 3, true], client_normal: [false, 3, true] }, '[découverte, nb de prix, moyen de paiement]');
+    eq(p.errors, [], 'erreurs');
+    await p.close2();
+  });
+
   await test('Abonnement : rappel avant la fin, délai de grâce, puis lecture seule', async () => {
     const p = await open(browser);
     const out = {};
