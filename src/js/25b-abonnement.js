@@ -90,8 +90,8 @@
 
   // Période de découverte : une boutique sans abonnement qui a fait moins de ABO_DECOUVERTE ventes
   // ne voit ni les tarifs ni « comment payer » (le prix affiché trop tôt fait fuir les nouveaux).
-  // ABO_DECOUVERTE_TOUS = false : seulement sur les comptes de test, le temps de vérifier.
-  const ABO_DECOUVERTE = 20, ABO_DECOUVERTE_TOUS = false;
+  // ABO_DECOUVERTE_TOUS = true : ouvert à tous les commerçants le 10/12/2026 (false = comptes de test seulement).
+  const ABO_DECOUVERTE = 20, ABO_DECOUVERTE_TOUS = true;
   function aboDecouverte(S) {
     if (S.mode !== 'none') return false;
     if (!ABO_DECOUVERTE_TOUS && !langTestOk()) return false;
