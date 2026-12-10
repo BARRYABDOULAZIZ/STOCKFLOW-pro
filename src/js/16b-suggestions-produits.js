@@ -54,7 +54,7 @@
     ['Déodorant', 'Hygiène', 'pièce'], ['Lames de rasoir', 'Hygiène', 'paquet'], ['Mèches', 'Beauté', 'paquet'], ['Encens (thiouraye)', 'Beauté', 'sachet'],
     // Maison, divers
     ['Bougies', 'Maison', 'paquet'], ['Allumettes', 'Maison', 'boîte'], ['Briquet', 'Maison', 'pièce'], ['Charbon', 'Maison', 'sac'], ['Gaz 6 kg', 'Maison', 'bouteille'], ['Gaz 12 kg', 'Maison', 'bouteille'],
-    ['Piles', 'Maison', 'paquet'], ['Ampoule', 'Maison', 'pièce'], ['Sachets plastique', 'Maison', 'paquet'], ['Insecticide', 'Entretien', 'bombe'], ['Tortillon anti-moustique', 'Maison', 'boîte'],
+    ['Piles', 'Maison', 'paquet'], ['Ampoule', 'Électricité', 'pièce'], ['Sachets plastique', 'Maison', 'paquet'], ['Insecticide', 'Entretien', 'bombe'], ['Tortillon anti-moustique', 'Maison', 'boîte'],
     // Téléphonie
     ['Carte SIM Orange', 'Téléphonie', 'pièce'], ['Carte SIM Free', 'Téléphonie', 'pièce'], ['Carte SIM Expresso', 'Téléphonie', 'pièce'], ['Carte SIM Yas', 'Téléphonie', 'pièce'],
     ['Carte de recharge', 'Téléphonie', 'pièce'], ['Chargeur de téléphone', 'Téléphonie', 'pièce'], ['Écouteurs', 'Téléphonie', 'pièce'], ['Câble USB', 'Téléphonie', 'pièce'],
