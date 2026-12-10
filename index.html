@@ -6427,7 +6427,7 @@ nav.tabs button.mode-switch { opacity: 0.85; font-size: 13px; margin-top: 10px; 
   }
 
   // 🏷️ Prix par lot (en test) : ex. 1 cube à 50 F, 3 cubes pour 100 F. L'économie est retirée du total comme une remise.
-  function lotOn() { return !!window.BB_TEST; }
+  function lotOn() { return true; }   // prix par lot (ex. 3 pour 100) ouvert à tous les commerçants le 10/12/2026
   function lotEco(l) {
     if (!lotOn() || !l || !l.matched) return 0;
     const p = state.products.find(x => x.ref === l.ref); if (!p) return 0;

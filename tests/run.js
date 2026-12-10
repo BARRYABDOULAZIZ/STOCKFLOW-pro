@@ -1285,7 +1285,7 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
     await p.close2();
   });
 
-  await test('Prix par lot : 3 cubes pour 100 F (en test)', async () => {
+  await test('Prix par lot : 3 cubes pour 100 F (pour tous)', async () => {
     const p = await open(browser);
     const r = await p.app(`(() => {
       state.products = [{ id: 'm', ref: 'MAG', nom: 'Bouillon Maggi', prixAchat: 45, prixVente: 50, stock: 500, unite: 'cube', lotQte: 3, lotPrix: 100 }];
@@ -1299,7 +1299,7 @@ function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new 
       return { on, autrePrix, off }; })()`);
     eq(r.on, [50, 100, 150, 250], 'totaux 1, 3, 4, 7 cubes');
     eq(r.autrePrix, 135, 'pas de lot si le vendeur a changé le prix');
-    eq(r.off, 150, 'fermé hors test');
+    eq(r.off, 100, 'ouvert aussi hors compte de test');
     eq(p.errors, [], 'erreurs');
   });
 
