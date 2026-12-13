@@ -189,6 +189,16 @@
     ...suggTailles('Marteau arrache-clou', 'Quincaillerie', 'pièce'), ['Coffret de scies cloches', 'Quincaillerie', 'pièce'], ['Grillage', 'Quincaillerie', 'rouleau'], ['Vernis', 'Peinture', 'bidon'], ['Ruban de masquage (papier collant)', 'Peinture', 'pièce'],
     // Ajoutés le 13/12/2026 (marques confirmées par Aziz)
     ['Lait Jadu 1 L', 'Épicerie', 'boîte'], ['Mayonnaise Nita', 'Épicerie', 'pot'], ['Jus Rani (bouteille en verre)', 'Boissons', 'bouteille'], ['Eau Casamançaise 1,5 L', 'Boissons', 'bouteille'], ['Eau Casamançaise 10 L', 'Boissons', 'bidon'],
+    // Ajoutés le 13/12/2026 (demandés par Aziz) : tissus, mercerie, maroquinerie — pour les boutiques de tissus
+    ['Tissu wax (pagne 6 yards)', 'Tissus', 'pièce'], ['Tissu wax (pièce 12 yards)', 'Tissus', 'pièce'], ['Tissu wax au mètre', 'Tissus', 'mètre'],
+    ['Tissu designer au mètre', 'Tissus', 'mètre'], ['Tissu designer (coupon)', 'Tissus', 'pièce'],
+    ['Bazin riche au mètre', 'Tissus', 'mètre'], ['Bazin riche (pièce)', 'Tissus', 'pièce'], ['Bazin Getzner', 'Tissus', 'pièce'],
+    ['Tissu fil à fil au mètre', 'Tissus', 'mètre'], ['Pagne tissé', 'Tissus', 'pièce'], ['Voile au mètre', 'Tissus', 'mètre'], ['Satin au mètre', 'Tissus', 'mètre'],
+    ['Dentelle au mètre', 'Tissus', 'mètre'], ['Lin au mètre', 'Tissus', 'mètre'], ['Coton au mètre', 'Tissus', 'mètre'], ['Tissu brodé au mètre', 'Tissus', 'mètre'],
+    ['Fil à coudre (bobine)', 'Mercerie', 'pièce'], ['Fil à broder', 'Mercerie', 'pièce'], ['Aiguilles à coudre', 'Mercerie', 'paquet'], ['Boutons', 'Mercerie', 'paquet'],
+    ['Fermeture éclair', 'Mercerie', 'pièce'], ['Élastique (rouleau)', 'Mercerie', 'rouleau'], ['Ciseaux de couture', 'Mercerie', 'pièce'], ['Mètre ruban de couture', 'Mercerie', 'pièce'],
+    ['Craie de tailleur', 'Mercerie', 'pièce'], ['Perles', 'Mercerie', 'paquet'],
+    ['Valise', 'Maroquinerie', 'pièce'], ['Sac à main', 'Maroquinerie', 'pièce'], ['Sac de voyage', 'Maroquinerie', 'pièce'],
   ];
   // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
   const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
