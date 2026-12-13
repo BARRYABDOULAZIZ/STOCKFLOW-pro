@@ -5553,6 +5553,8 @@ nav.tabs button.mode-switch { opacity: 0.85; font-size: 13px; margin-top: 10px; 
     ['Orangina 50 cl', 'Boissons', 'bouteille'], ['Eau Kirène 1,5 L', 'Boissons', 'bouteille'], ['Eau Kirène 10 L', 'Boissons', 'bidon'], ['Eau Céleste 0,5 L', 'Boissons', 'bouteille'], ['Eau Céleste 1,5 L', 'Boissons', 'bouteille'],
     ['Détergent en poudre', 'Entretien', 'sachet'], ['Papier hygiénique Lotus', 'Hygiène', 'paquet'],
     ...suggTailles('Marteau arrache-clou', 'Quincaillerie', 'pièce'), ['Coffret de scies cloches', 'Quincaillerie', 'pièce'], ['Grillage', 'Quincaillerie', 'rouleau'], ['Vernis', 'Peinture', 'bidon'], ['Ruban de masquage (papier collant)', 'Peinture', 'pièce'],
+    // Ajoutés le 13/12/2026 (marques confirmées par Aziz)
+    ['Lait Jadu 1 L', 'Épicerie', 'boîte'], ['Mayonnaise Nita', 'Épicerie', 'pot'], ['Jus Rani (bouteille en verre)', 'Boissons', 'bouteille'], ['Eau Casamançaise 1,5 L', 'Boissons', 'bouteille'], ['Eau Casamançaise 10 L', 'Boissons', 'bidon'],
   ];
   // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
   const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
