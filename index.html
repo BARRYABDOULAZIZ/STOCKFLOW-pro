@@ -5539,6 +5539,20 @@ nav.tabs button.mode-switch { opacity: 0.85; font-size: 13px; margin-top: 10px; 
     // Ajoutés le 08/12/2026 (noms donnés par Aziz)
     ['Nova déo pour chambre', 'Entretien', 'bombe'], ['Gel douche antibactérien', 'Hygiène', 'bouteille'], ['Insecticide Dragon', 'Entretien', 'bombe'], ['Insecticide Colyphto', 'Entretien', 'bombe'], ['Ampoule LED', 'Électricité', 'pièce'],
     ...suggTailles('Eau de Javel Noura', 'Entretien', 'bouteille', ['GM', 'MM', 'PM']), ...suggTailles('Vinaigre Adja', 'Épicerie', 'bouteille', ['GM', 'MM', 'PM']),
+    // Ajoutés le 13/12/2026 : noms bien écrits des produits saisis par les commerçants (marques vérifiées sur le web : Aya, Dinor, Pressea, Kirène, Céleste, Bonnet Rouge, Nido, Top Chef, Riz Maman, La Rizière, Orangina, Valda, Mentos, Biskrem, Lotus)
+    ['Foulard', 'Habillement', 'pièce'], ['Pantalon cargo', 'Habillement', 'pièce'], ['Robe jazz', 'Habillement', 'pièce'], ['T-shirt', 'Habillement', 'pièce'], ['Cuissard femme', 'Habillement', 'pièce'],
+    ['Gommage aloe vera', 'Beauté', 'pot'], ['Bicarbonate', 'Épicerie', 'sachet'], ['Mayonnaise sachet', 'Épicerie', 'sachet'],
+    ['Essence de vanille', 'Épicerie', 'bouteille'], ['Essence de banane', 'Épicerie', 'bouteille'], ['Essence de coco', 'Épicerie', 'bouteille'], ['Essence de fraise', 'Épicerie', 'bouteille'], ['Essence de menthe', 'Épicerie', 'bouteille'],
+    ...suggTailles("Eau de fleur d'oranger", 'Épicerie', 'bouteille'), ['Pastilles Valda', 'Épicerie', 'boîte'], ['Mentos', 'Épicerie', 'paquet'], ...suggTailles('Biscuit Biskrem', 'Épicerie', 'paquet'),
+    ['Café Kawsara 125 g', 'Épicerie', 'paquet'], ['Tomate Dieg bou Diar 60 g', 'Conserves', 'sachet'], ['Tomate Top Chef 70 g', 'Conserves', 'sachet'], ['Tomate Top Chef 370 g', 'Conserves', 'boîte'],
+    ['Lait Nido sachet', 'Épicerie', 'sachet'], ['Lait Bonnet Rouge sachet', 'Épicerie', 'sachet'], ['Riz Maman 900 g', 'Céréales', 'paquet'], ['Riz La Rizière 900 g', 'Céréales', 'paquet'],
+    ['Huile Aya 0,45 L', 'Huiles', 'bouteille'], ['Huile Aya 0,9 L', 'Huiles', 'bouteille'], ['Huile Aya 3 L', 'Huiles', 'bidon'], ['Huile Aya 5 L', 'Huiles', 'bidon'], ['Huile Aya 20 L', 'Huiles', 'bidon'], ['Huile Aya 25 L', 'Huiles', 'bidon'],
+    ['Huile Dinor 0,9 L', 'Huiles', 'bouteille'], ['Huile de tournesol', 'Huiles', 'bouteille'], ['Huile 25 L', 'Huiles', 'bidon'],
+    ['Canette Fanta orange', 'Boissons', 'canette'], ['Canette Fanta ananas', 'Boissons', 'canette'], ['Canette Sprite', 'Boissons', 'canette'], ['Canette Vimto', 'Boissons', 'canette'],
+    ['Canette Pressea orange', 'Boissons', 'canette'], ['Canette Pressea mangue', 'Boissons', 'canette'], ['Canette Pressea ananas', 'Boissons', 'canette'], ['Canette Pressea tropical', 'Boissons', 'canette'], ['Canette Pressea goyave', 'Boissons', 'canette'], ['Canette Pressea coco', 'Boissons', 'canette'],
+    ['Orangina 50 cl', 'Boissons', 'bouteille'], ['Eau Kirène 1,5 L', 'Boissons', 'bouteille'], ['Eau Kirène 10 L', 'Boissons', 'bidon'], ['Eau Céleste 0,5 L', 'Boissons', 'bouteille'], ['Eau Céleste 1,5 L', 'Boissons', 'bouteille'],
+    ['Détergent en poudre', 'Entretien', 'sachet'], ['Papier hygiénique Lotus', 'Hygiène', 'paquet'],
+    ...suggTailles('Marteau arrache-clou', 'Quincaillerie', 'pièce'), ['Coffret de scies cloches', 'Quincaillerie', 'pièce'], ['Grillage', 'Quincaillerie', 'rouleau'], ['Vernis', 'Peinture', 'bidon'], ['Ruban de masquage (papier collant)', 'Peinture', 'pièce'],
   ];
   // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
   const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
@@ -9225,7 +9239,7 @@ nav.tabs button.mode-switch { opacity: 0.85; font-size: 13px; margin-top: 10px; 
       if (pc > 0 && n > 0) document.getElementById('p-stock').value = Math.round(n * pc * 100) / 100;
       if (pc > 0 && a > 0) document.getElementById('p-prixachat').value = Math.round(a / pc);
       if (pc > 0 && (n > 0 || a > 0)) {
-        const u = document.getElementById('p-unite'); if (u && (!u.value.trim() || u.value.trim() === 'unité')) u.value = 'sachet';
+        const u = document.getElementById('p-unite'); if (u && (!u.value.trim() || u.value.trim() === 'unité')) u.value = 'pièce';
         res.innerHTML = '= <b>' + (n > 0 ? Math.round(n * pc * 100) / 100 : '?') + '</b> ' + escapeHtml(tr('pièces en stock')) + (a > 0 ? ' · ' + escapeHtml(tr('achat')) + ' <b>' + euros(Math.round(a / pc)) + '</b> / ' + escapeHtml(tr('pièce')) : '') + ' ✅';
       }
       try { if (typeof achatHint === 'function') achatHint(); } catch (e) {}

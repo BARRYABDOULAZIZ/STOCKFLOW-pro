@@ -346,7 +346,7 @@
       if (pc > 0 && n > 0) document.getElementById('p-stock').value = Math.round(n * pc * 100) / 100;
       if (pc > 0 && a > 0) document.getElementById('p-prixachat').value = Math.round(a / pc);
       if (pc > 0 && (n > 0 || a > 0)) {
-        const u = document.getElementById('p-unite'); if (u && (!u.value.trim() || u.value.trim() === 'unité')) u.value = 'sachet';
+        const u = document.getElementById('p-unite'); if (u && (!u.value.trim() || u.value.trim() === 'unité')) u.value = 'pièce';
         res.innerHTML = '= <b>' + (n > 0 ? Math.round(n * pc * 100) / 100 : '?') + '</b> ' + escapeHtml(tr('pièces en stock')) + (a > 0 ? ' · ' + escapeHtml(tr('achat')) + ' <b>' + euros(Math.round(a / pc)) + '</b> / ' + escapeHtml(tr('pièce')) : '') + ' ✅';
       }
       try { if (typeof achatHint === 'function') achatHint(); } catch (e) {}
