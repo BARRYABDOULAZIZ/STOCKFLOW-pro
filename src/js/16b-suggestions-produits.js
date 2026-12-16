@@ -199,6 +199,14 @@
     ['Fermeture éclair', 'Mercerie', 'pièce'], ['Élastique (rouleau)', 'Mercerie', 'rouleau'], ['Ciseaux de couture', 'Mercerie', 'pièce'], ['Mètre ruban de couture', 'Mercerie', 'pièce'],
     ['Craie de tailleur', 'Mercerie', 'pièce'], ['Perles', 'Mercerie', 'paquet'],
     ['Valise', 'Maroquinerie', 'pièce'], ['Sac à main', 'Maroquinerie', 'pièce'], ['Sac de voyage', 'Maroquinerie', 'pièce'],
+    // Ajoutés le 16/12/2026 (demandés par Aziz) : chaussures — tous les types + accessoires
+    ['Baskets homme', 'Chaussures', 'paire'], ['Baskets femme', 'Chaussures', 'paire'], ['Baskets enfant', 'Chaussures', 'paire'], ['Chaussures de sport', 'Chaussures', 'paire'], ['Chaussures de foot (crampons)', 'Chaussures', 'paire'],
+    ['Chaussures de ville homme', 'Chaussures', 'paire'], ['Mocassins', 'Chaussures', 'paire'], ['Derbies en cuir', 'Chaussures', 'paire'], ['Chaussures en cuir', 'Chaussures', 'paire'], ['Escarpins', 'Chaussures', 'paire'],
+    ['Chaussures à talons', 'Chaussures', 'paire'], ['Ballerines', 'Chaussures', 'paire'], ['Sandales homme', 'Chaussures', 'paire'], ['Sandales femme', 'Chaussures', 'paire'], ['Sandales enfant', 'Chaussures', 'paire'],
+    ['Sandales en cuir', 'Chaussures', 'paire'], ['Sandales plastique', 'Chaussures', 'paire'], ['Babouches', 'Chaussures', 'paire'], ['Mules', 'Chaussures', 'paire'], ['Claquettes', 'Chaussures', 'paire'],
+    ['Tongs', 'Chaussures', 'paire'], ['Bottes', 'Chaussures', 'paire'], ['Bottines', 'Chaussures', 'paire'], ['Bottes en caoutchouc', 'Chaussures', 'paire'], ['Espadrilles', 'Chaussures', 'paire'],
+    ['Chaussures enfant', 'Chaussures', 'paire'], ['Chaussures bébé', 'Chaussures', 'paire'], ['Chaussures d\'école', 'Chaussures', 'paire'], ['Cirage', 'Chaussures', 'boîte'], ['Lacets', 'Chaussures', 'paire'],
+    ['Semelles', 'Chaussures', 'paire'], ['Brosse à chaussures', 'Chaussures', 'pièce'],
   ];
   // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
   const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
