@@ -207,6 +207,13 @@
     ['Tongs', 'Chaussures', 'paire'], ['Bottes', 'Chaussures', 'paire'], ['Bottines', 'Chaussures', 'paire'], ['Bottes en caoutchouc', 'Chaussures', 'paire'], ['Espadrilles', 'Chaussures', 'paire'],
     ['Chaussures enfant', 'Chaussures', 'paire'], ['Chaussures bébé', 'Chaussures', 'paire'], ['Chaussures d\'école', 'Chaussures', 'paire'], ['Cirage', 'Chaussures', 'boîte'], ['Lacets', 'Chaussures', 'paire'],
     ['Semelles', 'Chaussures', 'paire'], ['Brosse à chaussures', 'Chaussures', 'pièce'],
+    // Ajoutés le 16/12/2026 (demandés par Aziz) : abayas — tous les types + hijabs
+    ['Abaya simple', 'Habillement', 'pièce'], ['Abaya noire', 'Habillement', 'pièce'], ['Abaya de couleur', 'Habillement', 'pièce'], ['Abaya brodée', 'Habillement', 'pièce'], ['Abaya perlée', 'Habillement', 'pièce'],
+    ['Abaya de luxe', 'Habillement', 'pièce'], ['Abaya Dubaï', 'Habillement', 'pièce'], ['Abaya saoudienne', 'Habillement', 'pièce'], ['Abaya turque', 'Habillement', 'pièce'], ['Abaya marocaine', 'Habillement', 'pièce'],
+    ['Abaya ouverte (kimono)', 'Habillement', 'pièce'], ['Abaya fermée', 'Habillement', 'pièce'], ['Abaya papillon', 'Habillement', 'pièce'], ['Abaya avec hijab', 'Habillement', 'pièce'], ['Abaya 2 pièces', 'Habillement', 'pièce'],
+    ['Abaya en crêpe', 'Habillement', 'pièce'], ['Abaya en soie', 'Habillement', 'pièce'], ['Abaya en satin', 'Habillement', 'pièce'], ['Abaya en jersey', 'Habillement', 'pièce'], ['Abaya en lin', 'Habillement', 'pièce'],
+    ['Abaya en mousseline', 'Habillement', 'pièce'], ['Abaya de prière', 'Habillement', 'pièce'], ['Abaya enfant', 'Habillement', 'pièce'], ['Abaya fillette', 'Habillement', 'pièce'], ['Abaya grande taille', 'Habillement', 'pièce'],
+    ['Hijab', 'Habillement', 'pièce'], ['Khimar', 'Habillement', 'pièce'], ['Jilbab', 'Habillement', 'pièce'], ['Sous-hijab (bonnet)', 'Habillement', 'pièce'], ['Épingles à hijab', 'Habillement', 'paquet'],
   ];
   // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
   const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
