@@ -223,6 +223,12 @@
     const password = document.getElementById('join-password').value;
     if (!code || !nom || !email || !password) { showAuthError('Remplis tous les champs.'); return; }
     if (password.length < 8) { showAuthError('Le mot de passe doit faire au moins 8 caractères.'); return; }
+    // Le code est vérifié AVANT de créer le compte : un code faux ne doit pas laisser un compte sans boutique
+    // (si la vérification elle-même échoue, on laisse passer : join_commerce refusera de toute façon un code faux)
+    try {
+      const { data: codeOk, error: codeErr } = await supabaseClient.rpc('code_invitation_valide', { p_code: code });
+      if (!codeErr && codeOk === false) { showAuthError('🔑 Ce code d\'invitation n\'existe pas. Demande le bon code au propriétaire de la boutique : il le trouve dans l\'onglet « 💾 Données », carte « 🔑 Inviter ton équipe » (un code de 16 lettres et chiffres). Tu veux plutôt créer ta propre boutique ? Touche l\'onglet « Créer mon commerce ».'); return; }
+    } catch (e) { console.error(e); }
     state.signupInProgress = true;
     const { data, error } = await withCaptcha((t) => supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: location.origin, captchaToken: t, data: { sf_action: 'join', sf_code: code, sf_nom: nom } } }));
     if (error) { state.signupInProgress = false; showAuthError(captchaMsg(error) || error.message); return; }
