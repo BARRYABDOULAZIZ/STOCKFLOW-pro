@@ -31,9 +31,9 @@
     ['Chocolat en poudre', 'Épicerie', 'boîte'], ['Beurre', 'Frais', 'pot'], ['Chocolat à tartiner', 'Épicerie', 'pot'], ['Œufs', 'Frais', 'plateau'],
     // Détail (vendu au kilo / au litre : boutons ¼ ½ ¾ et « 💰 Montant » à la vente)
     ['Lait en poudre au kilo', 'Détail', 'kg'], ['Café en grains au kilo', 'Détail', 'kg'], ['Café Touba au kilo', 'Détail', 'kg'], ['Thé vert au kilo', 'Détail', 'kg'],
-    ['Sucre au kilo', 'Détail', 'kg'], ['Sel au kilo', 'Détail', 'kg'], ['Farine au kilo', 'Détail', 'kg'], ['Semoule au kilo', 'Détail', 'kg'], ['Couscous au kilo', 'Détail', 'kg'],
-    ['Poivre au kilo', 'Détail', 'kg'], ['Piment au kilo', 'Détail', 'kg'], ['Gingembre au kilo', 'Détail', 'kg'], ['Ail au kilo', 'Détail', 'kg'], ['Clou de girofle au kilo', 'Détail', 'kg'],
-    ['Haricots secs au kilo', 'Détail', 'kg'], ['Arachides au kilo', 'Détail', 'kg'], ['Pâte d\'arachide au kilo', 'Détail', 'kg'], ['Beurre de karité au kilo', 'Détail', 'kg'],
+    ['Sucre au kilo', 'Détail', 'kg'], ['Sel au kilo (khorome)', 'Détail', 'kg'], ['Farine au kilo', 'Détail', 'kg'], ['Semoule au kilo', 'Détail', 'kg'], ['Couscous au kilo', 'Détail', 'kg'],
+    ['Poivre en grains au kilo (pobar)', 'Détail', 'kg'], ['Piment au kilo (kani)', 'Détail', 'kg'], ['Gingembre au kilo', 'Détail', 'kg'], ['Ail au kilo', 'Détail', 'kg'], ['Clou de girofle au kilo', 'Détail', 'kg'],
+    ['Haricots secs au kilo', 'Détail', 'kg'], ['Arachides au kilo (guerté)', 'Détail', 'kg'], ['Pâte d\'arachide au kilo (tiguedegué)', 'Détail', 'kg'], ['Beurre de karité au kilo', 'Détail', 'kg'],
     ['Lessive en poudre au kilo', 'Détail', 'kg'], ['Charbon au kilo', 'Détail', 'kg'], ['Vinaigre au litre', 'Détail', 'litre'], ['Pétrole lampant au litre', 'Détail', 'litre'], ['Lait caillé au litre', 'Détail', 'litre'],
     // Vendu au sachet (boîte ou carton ouvert)
     ['Nescafé sachet', 'Épicerie', 'sachet'], ['Lait Laicran sachet', 'Épicerie', 'sachet'], ['Café Touba sachet', 'Épicerie', 'sachet'],
@@ -111,7 +111,7 @@
     // Ajoutés le 02/12/2026 : demandés par Aziz + produits saisis par la boutique « Alimentation » (Ba)
     ['Corned beef', 'Conserves', 'boîte'], ['Bonbons 25 pièces', 'Épicerie', 'paquet'], ['Bonbons Bégué', 'Épicerie', 'paquet'], ['Bonbons Freegells', 'Épicerie', 'paquet'],
     ['Fanta 1,5 L', 'Boissons', 'bouteille'], ['Beurre Jadida carton', 'Frais', 'carton'], ['Chocolat Chocopain 500 g', 'Épicerie', 'pot'],
-    ['Riz parfumé au kilo', 'Détail', 'kg'], ['Maïs au kilo', 'Détail', 'kg'], ['Oignons au kilo', 'Détail', 'kg'],
+    ['Riz parfumé au kilo', 'Détail', 'kg'], ['Maïs au kilo (mbokou)', 'Détail', 'kg'], ['Oignons au kilo', 'Détail', 'kg'],
     // Ajoutés le 04/12/2026 (demandés par Aziz) : beauté et maison
     ...suggTailles('Teinture noire pour cheveux Black Hair', 'Beauté', 'tube'), ...suggTailles('Crème défrisante cheveux', 'Beauté', 'pot'),
     ...suggTailles('Lait de beauté', 'Beauté', 'bouteille'), ...suggTailles('Crème de beauté', 'Beauté', 'pot'), ...suggTailles('Désodorisant pour chambre', 'Maison', 'pièce'),
@@ -214,6 +214,13 @@
     ['Abaya en crêpe', 'Habillement', 'pièce'], ['Abaya en soie', 'Habillement', 'pièce'], ['Abaya en satin', 'Habillement', 'pièce'], ['Abaya en jersey', 'Habillement', 'pièce'], ['Abaya en lin', 'Habillement', 'pièce'],
     ['Abaya en mousseline', 'Habillement', 'pièce'], ['Abaya de prière', 'Habillement', 'pièce'], ['Abaya enfant', 'Habillement', 'pièce'], ['Abaya fillette', 'Habillement', 'pièce'], ['Abaya grande taille', 'Habillement', 'pièce'],
     ['Hijab', 'Habillement', 'pièce'], ['Khimar', 'Habillement', 'pièce'], ['Jilbab', 'Habillement', 'pièce'], ['Sous-hijab (bonnet)', 'Habillement', 'pièce'], ['Épingles à hijab', 'Habillement', 'paquet'],
+    // Ajoutés le 19/12/2026 (confirmés par Aziz) : produits vendus au détail, nom français + nom wolof entre parenthèses
+    ['Niébé rouge au kilo (niébé bou khonk)', 'Détail', 'kg'], ['Niébé noir au kilo (niébé bou nioul)', 'Détail', 'kg'], ['Arachides décortiquées au kilo (noflay)', 'Détail', 'kg'],
+    ['Bissap blanc au kilo (bissap bou wekh)', 'Détail', 'kg'], ['Poivre moulu au kilo (pobar bou mok)', 'Détail', 'kg'], ['Piment moulu au kilo (kani bou mok)', 'Détail', 'kg'],
+    ['Nététou au kilo (soumbala)', 'Détail', 'kg'], ['Nététou moulu au kilo (nététou bou mok)', 'Détail', 'kg'], ['Nététou en bâtonnet (nététou barr)', 'Détail', 'pièce'],
+    ['Lalo au kilo (poudre de baobab)', 'Détail', 'kg'], ['Laurier au kilo (lorier)', 'Détail', 'kg'], ['Bouye au kilo (pain de singe, bouy)', 'Détail', 'kg'],
+    ['Tamarin au kilo (dakhar)', 'Détail', 'kg'], ['Poudre de gombo au kilo (sougouf kandja)', 'Détail', 'kg'], ['Mil au kilo (dougoup)', 'Détail', 'kg'],
+    ['Bleu de lessive (gomme bleu)', 'Entretien', 'pièce'], ['Eau de Javel en pastilles (javel grain)', 'Entretien', 'pièce'], ['Produit blanchissant pour linge (wekhal)', 'Entretien', 'sachet'],
   ];
   // Catalogue complet pour les comptes de test (sans doublon avec la liste de base)
   const SUGG_ALL = (() => { const seen = new Set(), out = []; SUGG_CATALOGUE.concat(SUGG_EXTRA).forEach(e => { const k = String(e[0]).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(e); } }); return out; })();
