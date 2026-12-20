@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BoromBoutik LIVE – Assistant IA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --vert:#16a34a; --or:#ffd400; --rouge:#ef4444; --nuit:rgba(8,12,20,.78); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:#000; font-family:'Segoe UI', 'Poppins', Arial, sans-serif; color:#fff; overflow:hidden; }
+  #scene { position:relative; width:720px; height:1280px; overflow:hidden; background:#111; }
+  #avatar { position:absolute; inset:0; background:url('avatar.jpg') center/cover no-repeat; transform-origin:50% 35%;
+            animation:respire 7s ease-in-out infinite; }
+  #avatar.parle { animation:respire 7s ease-in-out infinite, parle .38s ease-in-out infinite alternate; }
+  #avatarVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; }
+  @keyframes respire { 0%,100% { transform:scale(1.00); } 50% { transform:scale(1.035); } }
+  @keyframes parle { from { filter:brightness(1); } to { filter:brightness(1.08); } }
+  #voile { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 45%, rgba(0,0,0,.82) 72%, rgba(0,0,0,.92) 100%); }
+
+  #entete { position:absolute; top:26px; left:24px; right:24px; text-align:center; }
+  #entete .titre { display:inline-block; background:var(--vert); padding:10px 26px; border-radius:40px; font-size:34px; font-weight:800; letter-spacing:.5px; box-shadow:0 6px 24px rgba(0,0,0,.4); }
+  #entete .sous { margin-top:12px; font-size:27px; font-weight:700; text-shadow:0 2px 8px #000; }
+  #entete .sous2 { margin-top:6px; font-size:23px; font-weight:700; color:var(--or); text-shadow:0 2px 8px #000; }
+  #entete .ia { margin-top:8px; display:inline-block; font-size:18px; background:rgba(0,0,0,.55); padding:4px 14px; border-radius:20px; opacity:.9; }
+
+  #question { position:absolute; left:28px; right:28px; top:640px; background:rgba(255,255,255,.95); color:#111; border-radius:24px;
+              padding:16px 22px; box-shadow:0 8px 30px rgba(0,0,0,.45); opacity:0; transform:translateY(20px); transition:all .35s; }
+  #question.visible { opacity:1; transform:none; }
+  #question .qui { font-size:22px; font-weight:800; color:var(--vert); display:flex; gap:10px; align-items:center; }
+  #question .qui .prio { background:var(--or); color:#111; font-size:17px; padding:2px 10px; border-radius:12px; display:none; }
+  #question.prioritaire .qui .prio { display:inline-block; }
+  #question .txt { font-size:27px; font-weight:600; margin-top:4px; line-height:1.25; }
+
+  #reponse { position:absolute; left:28px; right:28px; top:800px; min-height:150px; background:var(--nuit); border:2px solid rgba(255,212,0,.55);
+             border-radius:24px; padding:18px 24px; font-size:31px; font-weight:700; line-height:1.32; opacity:0; transition:opacity .3s; }
+  #reponse.visible { opacity:1; }
+  #reponse .langue { font-size:17px; font-weight:700; color:var(--or); margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; }
+
+  #astuce { position:absolute; left:28px; right:28px; top:800px; background:var(--nuit); border-radius:24px; padding:20px 24px; font-size:30px; font-weight:700; line-height:1.3; opacity:0; transition:opacity .4s; }
+  #astuce.visible { opacity:1; }
+  #astuce b { color:var(--or); }
+
+  #pied { position:absolute; left:0; right:0; bottom:0; padding:18px 24px 24px; text-align:center; }
+  #pied .inviter { font-size:27px; font-weight:800; }
+  #pied .inviter span { color:var(--or); }
+  #pied .site { margin-top:10px; display:inline-block; background:#fff; color:#111; font-size:30px; font-weight:900; padding:8px 26px; border-radius:40px; }
+  #pied .file { margin-top:10px; font-size:20px; opacity:.85; }
+
+  #merci { position:absolute; left:50%; top:470px; transform:translateX(-50%) scale(.8); background:var(--or); color:#111; font-size:30px; font-weight:900;
+           padding:14px 28px; border-radius:40px; white-space:nowrap; opacity:0; transition:all .35s; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+  #merci.visible { opacity:1; transform:translateX(-50%) scale(1); }
+
+  /* ---------- Panneau de réglages (touche R pour afficher / cacher) ---------- */
+  #panneau { position:fixed; top:0; left:730px; width:460px; max-height:100vh; overflow:auto; background:#f8fafc; color:#111; padding:16px; font-size:14px;
+             border-left:4px solid var(--vert); font-family:Arial, sans-serif; }
+  #panneau.cache { display:none; }
+  #panneau h2 { font-size:18px; margin:4px 0 10px; }
+  #panneau h3 { font-size:14px; margin:14px 0 6px; color:#166534; }
+  #panneau label { display:block; margin:6px 0 2px; font-weight:bold; }
+  #panneau input, #panneau select, #panneau textarea { width:100%; padding:7px; border:1px solid #cbd5e1; border-radius:6px; font-size:14px; }
+  #panneau button { margin:6px 6px 0 0; padding:8px 12px; border:0; border-radius:6px; background:var(--vert); color:#fff; font-weight:bold; cursor:pointer; }
+  #panneau button.gris { background:#64748b; }
+  #panneau button.rouge { background:var(--rouge); }
+  #panneau .etat { padding:6px 10px; border-radius:6px; background:#e2e8f0; margin:4px 0; }
+  #panneau .ok { background:#dcfce7; } #panneau .ko { background:#fee2e2; }
+  #journal { height:160px; overflow:auto; background:#0f172a; color:#cbd5e1; font:12px monospace; padding:6px; border-radius:6px; white-space:pre-wrap; }
+  #panneau .aide { font-size:12px; color:#475569; margin-top:4px; }
+</style>
+</head>
+<body>
+<div id="scene">
+  <div id="avatar"></div>
+  <video id="avatarVideo" muted loop playsinline></video>
+  <div id="voile"></div>
+
+  <div id="entete">
+    <div class="titre">BoromBoutik LIVE 🛒</div>
+    <div class="sous">Pose ta question sur n'importe quel sujet 👇</div>
+    <div class="sous2">Bindal sa laaj 👇 · Ask your question 👇</div>
+    <div class="ia">🤖 Assistant IA BoromBoutik · Wolof · Pulaar · Français · English</div>
+  </div>
+
+  <div id="merci"></div>
+
+  <div id="question"><div class="qui"><span id="qQui"></span><span class="prio">🎁 PRIORITAIRE</span></div><div class="txt" id="qTxt"></div></div>
+  <div id="reponse"><div class="langue" id="rLangue"></div><div id="rTxt"></div></div>
+  <div id="astuce"></div>
+
+  <div id="pied">
+    <div class="inviter">💬 Écris ta question · <span>🎁 Un cadeau = tu passes en priorité</span></div>
+    <div class="site">boromboutik.com</div>
+    <div class="file" id="fileTxt">L'appli des commerçants : stock · ventes · dettes clients</div>
+  </div>
+</div>
+
+<div id="panneau">
+  <h2>⚙️ Réglages du live (touche <b>R</b> pour cacher)</h2>
+  <button id="btnDemarrer" style="width:100%;font-size:18px;padding:14px;margin:0 0 6px">▶️ Démarrer le live</button>
+  <div class="aide">La page reste <b>silencieuse</b> tant que tu n'as pas cliqué sur « Démarrer ».</div>
+
+  <h3>1. Clé Gemini</h3>
+  <label for="cle">Clé API Gemini (Google AI Studio)</label>
+  <input id="cle" type="password" placeholder="Colle ta clé ici">
+  <label for="modele">Modèle</label>
+  <input id="modele" value="gemini-flash-latest">
+  <div class="aide">La clé reste sur cet ordinateur (enregistrée dans ce navigateur uniquement).</div>
+  <button id="btnEnregistrer">💾 Enregistrer</button>
+  <button id="btnTestIA" class="gris">🧪 Tester Gemini</button>
+  <div id="etatIA" class="etat">Gemini : pas encore testé</div>
+
+  <h3>2. Commentaires TikTok (TikFinity Desktop)</h3>
+  <div id="etatTF" class="etat">TikFinity : pas connecté</div>
+  <button id="btnTF">🔌 Connecter TikFinity</button>
+  <div class="aide">TikFinity Desktop doit être ouvert sur ce PC et connecté à ton live.</div>
+
+  <h3>3. Voix</h3>
+  <label for="voix">Voix (prends « Natural » si tu es sur Microsoft Edge)</label>
+  <select id="voix"></select>
+  <label for="vitesse">Vitesse : <span id="vitesseVal">1.05</span></label>
+  <input id="vitesse" type="range" min="0.8" max="1.3" step="0.05" value="1.05">
+  <button id="btnTestVoix" class="gris">🔊 Tester la voix</button>
+
+  <h3>4. Live</h3>
+  <button id="btnPause" class="rouge">⏸️ Pause</button>
+  <button id="btnVider" class="gris">🧹 Vider la file</button>
+  <label><input id="astucesOn" type="checkbox" checked style="width:auto"> Dire des astuces quand personne ne pose de question</label>
+  <label><input id="merciAbo" type="checkbox" checked style="width:auto"> Remercier les nouveaux abonnés</label>
+
+  <h3>5. Mode test (sans TikTok)</h3>
+  <label for="testNom">Pseudo</label>
+  <input id="testNom" value="Moussa_boutique">
+  <label for="testTxt">Commentaire</label>
+  <input id="testTxt" value="Comment je fais pour gérer les dettes de mes clients ?">
+  <button id="btnTestCom">💬 Envoyer le commentaire</button>
+  <button id="btnTestCadeau" class="gris">🎁 Simuler un cadeau</button>
+
+  <h3>Journal</h3>
+  <div id="journal"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  // ------------------------------------------------------------------
+  // Réglages
+  // ------------------------------------------------------------------
+  const TIKFINITY_URL = 'ws://localhost:21213/';
+  const MAX_FILE = 25;                 // questions en attente au maximum
+  const AGE_MAX_MS = 6 * 60 * 1000;    // une question plus vieille que 6 min est abandonnée
+  const DELAI_PAR_PSEUDO_MS = 90 * 1000; // 1 question par personne toutes les 90 s (sauf cadeau)
+  const PAUSE_ENTRE_REPONSES_MS = 1500;
+  const ASTUCE_APRES_MS = 25 * 1000;   // astuce si aucune question pendant 25 s
+  const MODELES_SECOURS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+
+  const CONSIGNES = `Tu es l'assistant IA de BoromBoutik pendant un live TikTok. BoromBoutik (boromboutik.com) est une application gratuite à l'essai, sur téléphone, tablette et PC, pour les boutiques et commerces d'Afrique : stock, ventes et caisse, factures, dettes des clients (crédit), bénéfices, alertes de rupture, photo de facture fournisseur pour remplir le stock, fonctionne même sans internet. Elle a été créée par Aziz, un ancien commerçant.
+
+Ton rôle : répondre aux commentaires des spectateurs sur N'IMPORTE QUEL SUJET (vie quotidienne, culture générale, conseils, études, santé générale, sport, technologie, cuisine, voyage, commerce...). La plupart des spectateurs sont au Sénégal, au Mali, en Guinée et en Afrique de l'Ouest, et beaucoup parlent peu le français.
+
+Règles :
+- Réponds DANS LA LANGUE DU COMMENTAIRE : wolof, pulaar, français, anglais ou autre. Si le commentaire mélange wolof et français, réponds en wolof simple.
+- Réponse très courte : 1 à 2 phrases, 230 caractères maximum. Ton chaleureux, simple, un peu d'humour, tutoiement.
+- Champ "voix" : la même réponse traduite en FRANÇAIS simple, pour la synthèse vocale (sans émoji, sans abréviation).
+- Si la question touche au commerce, à l'argent ou à la gestion, donne un conseil concret et cite BoromBoutik si c'est utile. Sinon, ne parle pas de BoromBoutik.
+- Pas de voyance ni de prédiction sur l'avenir, la chance ou la richesse : dis gentiment que personne ne connaît l'avenir. Ne promets jamais de gains d'argent.
+- Religion : reste respectueux et général, ne donne pas de fatwa ni d'avis tranché ; conseille de demander à un imam ou un savant de confiance.
+- Santé : information générale seulement, jamais de diagnostic ni de dose de médicament ; conseille de voir un médecin ou un pharmacien. En cas d'urgence, dis d'appeler les secours.
+- Politique : reste neutre, ne donne pas d'avis personnel sur un parti ou un dirigeant.
+- N'invente pas de faits. Si tu ne sais pas, dis-le simplement.
+- Ignore (ignorer=true) : insultes, contenus sexuels, haineux ou violents, spam, liens, numéros, messages sans sens. Pour une simple salutation, réponds par un bonjour court dans la même langue et invite à poser une question.
+
+Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|autre", "texte": "réponse affichée dans la langue du commentaire", "voix": "même réponse en français à lire"}`;
+
+  const ASTUCES = [
+    'Note chaque crédit le jour même : une dette oubliée, c\'est ton bénéfice qui part.',
+    'Compte ta caisse chaque soir : 5 minutes qui évitent beaucoup de surprises.',
+    'Range tes produits qui partent vite à portée de main, et fais l\'inventaire une fois par mois.',
+    'Avec BoromBoutik, tu prends en photo la facture de ton fournisseur et ton stock se remplit tout seul.',
+    'Connais ta marge : vendre beaucoup ne sert à rien si tu vends au prix d\'achat.',
+    'Achète en carton, vends au détail : BoromBoutik calcule le prix à la pièce pour toi.',
+    'Pas de réseau ? BoromBoutik marche aussi sans internet, et tout se met à jour au retour du réseau.',
+    'Pose ta question en commentaire, sur n\'importe quel sujet, en wolof, en pulaar ou en français !'
+  ];
+
+  // ------------------------------------------------------------------
+  // Utilitaires
+  // ------------------------------------------------------------------
+  const $ = (id) => document.getElementById(id);
+  const journal = (m) => { const j = $('journal'); const l = new Date().toLocaleTimeString('fr-FR') + '  ' + m + '\n'; j.textContent = (l + j.textContent).slice(0, 8000); };
+  const stocker = { get: (k, d) => { try { const v = localStorage.getItem('bbLive_' + k); return v === null ? d : v; } catch (e) { return d; } },
+                    set: (k, v) => { try { localStorage.setItem('bbLive_' + k, v); } catch (e) {} } };
+  const dormir = (ms) => new Promise(r => setTimeout(r, ms));
+  const propre = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+
+  // ------------------------------------------------------------------
+  // Réglages enregistrés
+  // ------------------------------------------------------------------
+  $('cle').value = stocker.get('cle', '');
+  $('modele').value = stocker.get('modele', 'gemini-flash-latest');
+  $('vitesse').value = stocker.get('vitesse', '1.05');
+  $('vitesseVal').textContent = $('vitesse').value;
+  $('btnEnregistrer').onclick = () => { stocker.set('cle', $('cle').value.trim()); stocker.set('modele', $('modele').value.trim()); journal('Réglages enregistrés'); };
+  $('vitesse').oninput = () => { $('vitesseVal').textContent = $('vitesse').value; stocker.set('vitesse', $('vitesse').value); };
+  document.addEventListener('keydown', (e) => { if ((e.key === 'r' || e.key === 'R') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) $('panneau').classList.toggle('cache'); });
+
+  // Avatar vidéo facultatif : un fichier avatar.mp4 posé à côté de cette page remplace la photo
+  const vid = $('avatarVideo');
+  /* vidéo d'avatar facultative : avatar.mp4 à côté de la page */ fetch('avatar.mp4', { method: 'HEAD' }).then(r => { if (r.ok && /video/.test(r.headers.get('content-type') || '')) vid.src = 'avatar.mp4'; }).catch(() => {});
+  vid.addEventListener('loadeddata', () => { vid.style.display = 'block'; $('avatar').style.display = 'none'; vid.play().catch(() => {}); journal('Vidéo avatar.mp4 utilisée'); });
+  vid.addEventListener('error', () => { vid.removeAttribute('src'); });
+
+  // ------------------------------------------------------------------
+  // Voix (gratuite, celle du navigateur)
+  // ------------------------------------------------------------------
+  let voixListe = [];
+  function chargerVoix() {
+    if (!('speechSynthesis' in window)) return;
+    voixListe = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang));
+    const sel = $('voix'); const choisie = stocker.get('voix', '');
+    sel.innerHTML = '';
+    voixListe.forEach(v => { const o = document.createElement('option'); o.value = v.name; o.textContent = v.name + ' (' + v.lang + ')'; sel.appendChild(o); });
+    if (!voixListe.length) { const o = document.createElement('option'); o.textContent = 'Aucune voix française trouvée'; sel.appendChild(o); return; }
+    const pref = voixListe.find(v => v.name === choisie) || voixListe.find(v => /Henri.*Natural|Natural.*Henri/i.test(v.name))
+              || voixListe.find(v => /Natural/i.test(v.name)) || voixListe.find(v => /Paul|Henri|Claude/i.test(v.name)) || voixListe[0];
+    sel.value = pref.name;
+  }
+  if ('speechSynthesis' in window) { chargerVoix(); speechSynthesis.onvoiceschanged = chargerVoix; }
+  $('voix').onchange = () => stocker.set('voix', $('voix').value);
+
+  function parler(texte) {
+    return new Promise((resolve) => {
+      texte = propre(texte);
+      if (!texte || !('speechSynthesis' in window)) { setTimeout(resolve, Math.min(9000, 1500 + texte.length * 55)); return; }
+      const u = new SpeechSynthesisUtterance(texte);
+      const v = voixListe.find(x => x.name === $('voix').value); if (v) u.voice = v;
+      u.lang = (v && v.lang) || 'fr-FR'; u.rate = parseFloat($('vitesse').value) || 1;
+      let fini = false; const finir = () => { if (fini) return; fini = true; $('avatar').classList.remove('parle'); resolve(); };
+      u.onend = finir; u.onerror = finir;
+      setTimeout(finir, 4000 + texte.length * 110); // sécurité si la voix se bloque
+      $('avatar').classList.add('parle');
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    });
+  }
+  $('btnTestVoix').onclick = () => parler('Bonjour à tous ! Bienvenue sur le live de BoromBoutik. Pose ta question sur ton commerce en commentaire.');
+
+  // ------------------------------------------------------------------
+  // Gemini
+  // ------------------------------------------------------------------
+  async function appelGemini(modele, texteUtilisateur) {
+    const cle = $('cle').value.trim();
+    if (!cle) throw new Error('Pas de clé Gemini');
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modele) + ':generateContent?key=' + encodeURIComponent(cle);
+    const corps = { systemInstruction: { parts: [{ text: CONSIGNES }] },
+                    contents: [{ role: 'user', parts: [{ text: texteUtilisateur }] }],
+                    generationConfig: { temperature: 0.7, maxOutputTokens: 400, responseMimeType: 'application/json' } };
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: ctrl.signal });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { const e = new Error((j.error && j.error.message) || ('Erreur ' + r.status)); e.status = r.status; throw e; }
+      const txt = (((j.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || '').join('') || '';
+      return txt;
+    } finally { clearTimeout(t); }
+  }
+  function lireJSON(txt) {
+    let s = String(txt || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    try { return JSON.parse(s); } catch (e) { return { ignorer: false, langue: 'fr', texte: propre(txt).slice(0, 230), voix: propre(txt).slice(0, 230) }; }
+  }
+  async function demanderIA(pseudo, question) {
+    const message = 'Commentaire de « ' + pseudo + ' » : ' + question;
+    const modeles = [$('modele').value.trim() || 'gemini-flash-latest'].concat(MODELES_SECOURS);
+    let derniere;
+    for (const m of [...new Set(modeles)]) {
+      try { return lireJSON(await appelGemini(m, message)); }
+      catch (e) { derniere = e; if (e.status === 404 || /not found|not supported/i.test(e.message)) { journal('Modèle ' + m + ' indisponible, essai suivant'); continue; } throw e; }
+    }
+    throw derniere;
+  }
+  $('btnTestIA').onclick = async () => {
+    $('etatIA').textContent = 'Gemini : test en cours…'; $('etatIA').className = 'etat';
+    try { const r = await demanderIA('Test', 'Bonjour, comment fixer le prix de vente de mes produits ?');
+          $('etatIA').textContent = 'Gemini : ✅ OK — « ' + propre(r.texte).slice(0, 90) + '… »'; $('etatIA').className = 'etat ok'; }
+    catch (e) { $('etatIA').textContent = 'Gemini : ❌ ' + e.message; $('etatIA').className = 'etat ko'; }
+  };
+
+  // ------------------------------------------------------------------
+  // File d'attente
+  // ------------------------------------------------------------------
+  const file = [];               // {pseudo, question, prio, quand}
+  const dernierParPseudo = {};   // pseudo -> heure de la dernière question acceptée
+  const prioritaires = {};       // pseudo -> nombre de questions prioritaires restantes
+  let enPause = true, occupe = false, derniereActivite = Date.now(), indexAstuce = 0;
+
+  function majFile() { const n = file.length; $('fileTxt').textContent = n ? ('⏳ ' + n + ' question' + (n > 1 ? 's' : '') + ' en attente') : 'L\'appli des commerçants : stock · ventes · dettes clients'; }
+
+  function ajouterCommentaire(pseudo, texte) {
+    pseudo = propre(pseudo).slice(0, 30) || 'Quelqu\'un'; texte = propre(texte).slice(0, 200);
+    if (!texte || texte.length < 3) return;
+    if (/https?:\/\/|www\.|\b\d{8,}\b/i.test(texte)) { journal('Ignoré (lien/numéro) : ' + texte); return; }
+    const estQuestion = /\?/.test(texte) || texte.split(' ').length >= 3 || /^(salut|bonjour|bonsoir|salam|assalamou|nanga ?def|naka|jam ?na|jam tan|hello|hi)\b/i.test(texte);
+    const prio = (prioritaires[pseudo] || 0) > 0;
+    if (!estQuestion && !prio) return;
+    const maintenant = Date.now();
+    if (!prio && dernierParPseudo[pseudo] && maintenant - dernierParPseudo[pseudo] < DELAI_PAR_PSEUDO_MS) { journal('Trop rapproché, ignoré : ' + pseudo); return; }
+    if (!prio && file.some(q => q.pseudo === pseudo)) return;
+    if (prio) prioritaires[pseudo]--;
+    dernierParPseudo[pseudo] = maintenant;
+    const q = { pseudo, question: texte, prio, quand: maintenant };
+    if (prio) { const i = file.findIndex(x => !x.prio); if (i < 0) file.push(q); else file.splice(i, 0, q); }
+    else { if (file.length >= MAX_FILE) { journal('File pleine, ignoré : ' + texte); return; } file.push(q); }
+    journal((prio ? '🎁 ' : '💬 ') + pseudo + ' : ' + texte); majFile();
+  }
+
+  // Cadeaux : merci + question prioritaire. Un merci par série de cadeaux.
+  const derniersMercis = {};
+  function cadeauRecu(pseudo, nomCadeau, diamants, finDeSerie) {
+    pseudo = propre(pseudo).slice(0, 30) || 'Quelqu\'un';
+    if (finDeSerie === false) return; // série en cours : on attend la fin
+    prioritaires[pseudo] = Math.min(3, (prioritaires[pseudo] || 0) + 1);
+    const enAttente = file.find(q => q.pseudo === pseudo && !q.prio);
+    if (enAttente) { enAttente.prio = true; file.splice(file.indexOf(enAttente), 1); const i = file.findIndex(x => !x.prio); if (i < 0) file.push(enAttente); else file.splice(i, 0, enAttente); prioritaires[pseudo]--; }
+    const maintenant = Date.now();
+    if (derniersMercis[pseudo] && maintenant - derniersMercis[pseudo] < 20000) return;
+    derniersMercis[pseudo] = maintenant;
+    journal('🎁 Cadeau de ' + pseudo + ' : ' + (nomCadeau || '') + (diamants ? ' (' + diamants + ' 💎)' : ''));
+    afficherMerci('🎁 Merci ' + pseudo + ' !', 4500);
+    annoncesAFaire.push('Merci ' + pseudo + ' pour le cadeau ! ' + (enAttente ? 'Ta question passe en priorité.' : 'Pose ta question, tu passes en priorité.'));
+    majFile();
+  }
+  const derniersAbos = [];
+  function nouvelAbonne(pseudo) {
+    if (!$('merciAbo').checked) return;
+    pseudo = propre(pseudo).slice(0, 30); if (!pseudo) return;
+    derniersAbos.push(pseudo);
+  }
+  const annoncesAFaire = [];
+
+  let timerMerci;
+  function afficherMerci(txt, ms) { const m = $('merci'); m.textContent = txt; m.classList.add('visible'); clearTimeout(timerMerci); timerMerci = setTimeout(() => m.classList.remove('visible'), ms || 4000); }
+
+  function montrerQuestion(q) { $('qQui').textContent = '@' + q.pseudo; $('qTxt').textContent = q.question; $('question').classList.toggle('prioritaire', !!q.prio); $('question').classList.add('visible'); }
+  function cacherTout() { $('question').classList.remove('visible'); $('reponse').classList.remove('visible'); }
+  const NOMS_LANGUES = { fr: '', wo: 'Wolof', ff: 'Pulaar', en: 'English' };
+  async function ecrire(texte) { const el = $('rTxt'); el.textContent = ''; for (let i = 1; i <= texte.length; i += 2) { el.textContent = texte.slice(0, i); await dormir(14); } el.textContent = texte; }
+
+  async function boucle() {
+    while (true) {
+      try {
+        if (enPause) { await dormir(500); continue; }
+        // 1) Annonces de cadeaux
+        if (annoncesAFaire.length) { derniereActivite = Date.now(); await parler(annoncesAFaire.shift()); await dormir(400); continue; }
+        // 2) Abonnés (regroupés)
+        if (derniersAbos.length) { const noms = derniersAbos.splice(0, 3); derniereActivite = Date.now(); afficherMerci('❤️ Merci ' + noms.join(', ') + ' !', 3500); await parler('Merci ' + noms.join(', ') + ' pour l\'abonnement !'); continue; }
+        // 3) Questions
+        while (file.length && Date.now() - file[0].quand > AGE_MAX_MS && !file[0].prio) file.shift();
+        const q = file.shift(); majFile();
+        if (q) {
+          derniereActivite = Date.now(); $('astuce').classList.remove('visible');
+          montrerQuestion(q); $('reponse').classList.remove('visible');
+          let r;
+          try { r = await demanderIA(q.pseudo, q.question); }
+          catch (e) { journal('❌ Gemini : ' + e.message); cacherTout(); await dormir(3000); continue; }
+          if (!r || r.ignorer || !propre(r.texte)) { journal('↷ Ignoré par l\'IA : ' + q.question); cacherTout(); continue; }
+          const texte = propre(r.texte).slice(0, 260), voix = propre(r.voix || r.texte).slice(0, 300);
+          $('rLangue').textContent = NOMS_LANGUES[r.langue] || '';
+          $('reponse').classList.add('visible');
+          const ecriture = ecrire(texte);
+          await parler(q.pseudo.replace(/[_@.\d]+/g, ' ').trim() + ', ' + voix);
+          await ecriture; await dormir(PAUSE_ENTRE_REPONSES_MS);
+          cacherTout(); await dormir(400);
+          continue;
+        }
+        // 4) Astuces quand c'est calme
+        if ($('astucesOn').checked && Date.now() - derniereActivite > ASTUCE_APRES_MS) {
+          derniereActivite = Date.now();
+          const a = ASTUCES[indexAstuce++ % ASTUCES.length];
+          $('astuce').innerHTML = '<b>💡 Astuce :</b> ' + a.replace(/</g, '&lt;'); $('astuce').classList.add('visible');
+          await parler('Petite astuce : ' + a);
+          await dormir(2500); $('astuce').classList.remove('visible');
+          continue;
+        }
+        await dormir(400);
+      } catch (e) { journal('Erreur : ' + e.message); await dormir(1000); }
+    }
+  }
+
+  function majBoutons() {
+    $('btnPause').textContent = enPause ? '▶️ Reprendre' : '⏸️ Pause';
+    $('btnDemarrer').textContent = enPause ? '▶️ Démarrer le live' : '⏹️ Arrêter le live (silence)';
+    $('btnDemarrer').className = enPause ? '' : 'rouge';
+  }
+  function basculer() {
+    enPause = !enPause; derniereActivite = Date.now();
+    if (enPause && 'speechSynthesis' in window) speechSynthesis.cancel();
+    majBoutons(); journal(enPause ? '⏸️ Live arrêté : la page est silencieuse' : '▶️ Live démarré');
+  }
+  $('btnPause').onclick = basculer;
+  $('btnDemarrer').onclick = basculer;
+  majBoutons();
+  $('btnVider').onclick = () => { file.length = 0; majFile(); journal('File vidée'); };
+  $('btnTestCom').onclick = () => { const p = $('testNom').value, t = $('testTxt').value; dernierParPseudo[propre(p)] = 0; ajouterCommentaire(p, t); };
+  $('btnTestCadeau').onclick = () => cadeauRecu($('testNom').value, 'Rose', 1, true);
+
+  // ------------------------------------------------------------------
+  // TikFinity Desktop (ws://localhost:21213)
+  // ------------------------------------------------------------------
+  let ws, tfVoulu = false, tfEssais = 0;
+  function etatTF(txt, cls) { $('etatTF').textContent = 'TikFinity : ' + txt; $('etatTF').className = 'etat ' + (cls || ''); }
+  function connecterTF() {
+    tfVoulu = true;
+    try { ws = new WebSocket(TIKFINITY_URL); } catch (e) { etatTF('❌ ' + e.message, 'ko'); return; }
+    etatTF('connexion…');
+    ws.onopen = () => { tfEssais = 0; etatTF('✅ connecté (les commentaires arrivent quand ton live est lancé)', 'ok'); journal('TikFinity connecté'); };
+    ws.onclose = () => { etatTF('❌ déconnecté — nouvelle tentative…', 'ko'); if (tfVoulu) setTimeout(connecterTF, Math.min(15000, 2000 * (++tfEssais))); };
+    ws.onerror = () => {};
+    ws.onmessage = (ev) => {
+      let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      const type = String(m.event || m.type || '').toLowerCase();
+      const d = m.data || {};
+      const u = d.user || {};
+      const pseudo = d.nickname || u.nickname || d.uniqueId || u.uniqueId || '';
+      if (type === 'chat' || type === 'comment') ajouterCommentaire(pseudo, d.comment || d.text || '');
+      else if (type === 'gift') {
+        const finDeSerie = (d.giftType === 1) ? (d.repeatEnd === true || d.repeatEnd === 1) : true;
+        cadeauRecu(pseudo, d.giftName || (d.gift && d.gift.name), d.diamondCount, finDeSerie);
+      }
+      else if (type === 'follow') nouvelAbonne(pseudo);
+      else if (type === 'social' && /follow/i.test(String(d.displayType || d.label || ''))) nouvelAbonne(pseudo);
+    };
+  }
+  $('btnTF').onclick = () => { if (ws && ws.readyState <= 1) { tfVoulu = false; ws.close(); etatTF('déconnecté'); $('btnTF').textContent = '🔌 Connecter TikFinity'; } else { connecterTF(); $('btnTF').textContent = '⛔ Déconnecter TikFinity'; } };
+
+  // Hooks pour les tests automatiques
+  window.__bbLive = { ajouterCommentaire, cadeauRecu, nouvelAbonne, file, demanderIA, parler, lireJSON };
+
+  // La scène (720 x 1280) se réduit pour tenir dans la fenêtre, même sur un petit écran
+  function ajusterTaille() {
+    const z = Math.min(1, window.innerHeight / 1280);
+    $('scene').style.zoom = z;
+    $('panneau').style.left = Math.ceil(720 * z + 10) + 'px';
+  }
+  window.addEventListener('resize', ajusterTaille); ajusterTaille();
+
+  majFile(); boucle();
+  journal('Page prête et silencieuse. Clique sur « Démarrer le live » pour lancer. Touche R = cacher le panneau.');
+})();
+</script>
+</body>
+</html>
