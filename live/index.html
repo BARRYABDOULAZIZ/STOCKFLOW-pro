@@ -200,7 +200,7 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
   $('vitesseVal').textContent = $('vitesse').value;
   $('btnEnregistrer').onclick = () => { stocker.set('cle', $('cle').value.trim()); stocker.set('modele', $('modele').value.trim()); journal('Réglages enregistrés'); };
   $('vitesse').oninput = () => { $('vitesseVal').textContent = $('vitesse').value; stocker.set('vitesse', $('vitesse').value); };
-  document.addEventListener('keydown', (e) => { if ((e.key === 'r' || e.key === 'R') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { $('panneau').classList.toggle('cache'); ajusterTaille(); } });
+  document.addEventListener('keydown', (e) => { if ((e.key === 'r' || e.key === 'R') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) $('panneau').classList.toggle('cache'); });
 
   // Avatar vidéo facultatif : un fichier avatar.mp4 posé à côté de cette page remplace la photo
   const vid = $('avatarVideo');
@@ -438,9 +438,6 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
     const z = Math.min(1, window.innerHeight / 1280);
     $('scene').style.zoom = z;
     $('panneau').style.left = Math.ceil(720 * z + 10) + 'px';
-    // Panneau caché : la scène se met au centre de la fenêtre (cadrage facile dans LIVE Studio)
-    const centre = $('panneau').classList.contains('cache');
-    $('scene').style.marginLeft = centre ? Math.max(0, (window.innerWidth - 720 * z) / 2 / z) + 'px' : '0px';
   }
   window.addEventListener('resize', ajusterTaille); ajusterTaille();
 
