@@ -644,7 +644,9 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
       else if (type === 'social' && /follow/i.test(String(d.displayType || d.label || ''))) nouvelAbonne(pseudo);
     };
   }
-  $('btnTF').onclick = () => { if (ws && ws.readyState <= 1) { tfVoulu = false; ws.close(); etatTF('déconnecté'); $('btnTF').textContent = '🔌 Connecter TikFinity'; } else { connecterTF(); $('btnTF').textContent = '⛔ Déconnecter TikFinity'; } };
+  $('btnTF').onclick = () => { if (ws && ws.readyState <= 1) { tfVoulu = false; stocker.set('tfAuto', ''); ws.close(); etatTF('déconnecté'); $('btnTF').textContent = '🔌 Connecter TikFinity'; } else { stocker.set('tfAuto', '1'); connecterTF(); $('btnTF').textContent = '⛔ Déconnecter TikFinity'; } };
+  // Reconnexion automatique à TikFinity à chaque ouverture de la page (après F5 ou un redémarrage)
+  if (stocker.get('tfAuto', '1') === '1') { connecterTF(); $('btnTF').textContent = '⛔ Déconnecter TikFinity'; }
 
   // Hooks pour les tests automatiques
   window.__bbLive = { ajouterCommentaire, cadeauRecu, nouvelAbonne, file, demanderIA, parler, lireJSON };
