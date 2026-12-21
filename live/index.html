@@ -238,7 +238,8 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
       const v = voixListe.find(x => x.name === $('voix').value); if (v) u.voice = v;
       u.lang = (v && v.lang) || 'fr-FR'; u.rate = parseFloat($('vitesse').value) || 1;
       let fini = false; const finir = () => { if (fini) return; fini = true; $('avatar').classList.remove('parle'); resolve(); };
-      u.onend = finir; u.onerror = finir;
+      u.onend = finir; u.onerror = (ev) => { journal('🔇 Voix en erreur : ' + (ev.error || '?') + ' (connexion ? essaie une voix sans « Online »)'); finir(); };
+      const relance = setInterval(() => { if (fini) clearInterval(relance); else if (speechSynthesis.paused) speechSynthesis.resume(); }, 3000);
       setTimeout(finir, 4000 + texte.length * 110); // sécurité si la voix se bloque
       $('avatar').classList.add('parle');
       speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -539,8 +540,22 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
     $('btnDemarrer').textContent = enPause ? '▶️ Démarrer le live' : '⏹️ Arrêter le live (silence)';
     $('btnDemarrer').className = enPause ? '' : 'rouge';
   }
+  // Garde la page « active » quand LIVE Studio est devant : un son inaudible empêche
+  // Edge de mettre la page en veille (sinon la voix et la boucle s'arrêtent au bout de quelques minutes)
+  let audioVeille = null;
+  function garderEveille(oui) {
+    try {
+      if (oui && !audioVeille) {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = 40; g.gain.value = 0.0008; o.connect(g).connect(ac.destination); o.start();
+        audioVeille = ac;
+      } else if (!oui && audioVeille) { audioVeille.close(); audioVeille = null; }
+    } catch (e) { journal('Veille : ' + e.message); }
+  }
   function basculer() {
     enPause = !enPause; derniereActivite = Date.now();
+    garderEveille(!enPause);
     if (enPause && 'speechSynthesis' in window) speechSynthesis.cancel();
     majBoutons(); journal(enPause ? '⏸️ Live arrêté : la page est silencieuse' : '▶️ Live démarré');
   }
