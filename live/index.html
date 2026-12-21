@@ -12,7 +12,7 @@
   #avatar { position:absolute; inset:0; background:url('avatar.jpg') center/cover no-repeat; transform-origin:50% 35%;
             animation:respire 7s ease-in-out infinite; }
   #avatar.parle { animation:respire 7s ease-in-out infinite, parle .38s ease-in-out infinite alternate; }
-  #avatarVideo.parle { animation:parle .38s ease-in-out infinite alternate; }
+  #avatarVideo.parle:not([data-bouche]) { animation:parle .38s ease-in-out infinite alternate; }
   #avatarVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; }
   @keyframes respire { 0%,100% { transform:scale(1.00); } 50% { transform:scale(1.035); } }
   @keyframes parle { from { filter:brightness(1); } to { filter:brightness(1.08); } }
@@ -72,6 +72,7 @@
 <div id="scene">
   <div id="avatar"></div>
   <video id="avatarVideo" muted loop playsinline></video>
+  <canvas id="boucheCanvas" width="720" height="1280" style="position:absolute;inset:0;pointer-events:none"></canvas>
   <canvas id="avatarCanvas" width="720" height="1280" style="position:absolute;inset:0;display:none"></canvas>
   <div id="voile"></div>
 
@@ -388,6 +389,7 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
   const VIDEOS = { sage: 'sage.mp4', princesse: 'princesse.mp4' };
   function choisirAvatar(type) {
     avatarAnime.activer(type === 'anime');
+    if (BOUCHES[type]) vid.dataset.bouche = '1'; else delete vid.dataset.bouche;
     if (VIDEOS[type]) {
       if (!vid.src.endsWith(VIDEOS[type])) vid.src = VIDEOS[type];
       vid.style.display = 'block'; vid.play().catch(() => {});
@@ -401,6 +403,37 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
     const v = enLigne.find(x => /Natural|Online/i.test(x.name)) || enLigne[0];
     if (v) { $('voix').value = v.name; stocker.set('voix', v.name); journal('Voix choisie : ' + v.name); }
   }
+  // Bouche qui bouge sur les avatars vidéo : la lèvre du bas et le menton descendent au rythme de la voix
+  const BOUCHES = { sage: { cx: 366, y: 798, rx: 92 } };
+  const bc = $('boucheCanvas'), bx = bc.getContext('2d');
+  const patch = document.createElement('canvas'); patch.width = 300; patch.height = 210; const px = patch.getContext('2d');
+  let ouvB = 0, bDessin = false;
+  function boucheImage(now) {
+    requestAnimationFrame(boucheImage);
+    const b = BOUCHES[$('typeAvatar').value];
+    if (bDessin) { bx.clearRect(0, 0, 720, 1280); bDessin = false; }
+    if (!b || vid.style.display !== 'block' || vid.readyState < 2) { ouvB = 0; return; }
+    const t = now / 1000, parle = vid.classList.contains('parle');
+    const cible = parle ? 0.25 + 0.75 * Math.abs(Math.sin(t * 9.5) * Math.sin(t * 3.7 + 1)) : 0;
+    ouvB += (cible - ouvB) * 0.4;
+    if (ouvB < 0.03) return;
+    const d = ouvB * 26, W = 300, H = 210, sx = b.cx - 150, sy = b.y;
+    // intérieur de la bouche
+    bx.fillStyle = 'rgba(18,6,4,.96)'; bx.beginPath(); bx.ellipse(b.cx, b.y + d * 0.5, b.rx * (0.82 + 0.12 * ouvB), d * 0.5 + 1.5, 0, 0, 6.29); bx.fill();
+    if (ouvB > 0.35) { bx.fillStyle = 'rgba(120,40,35,' + (0.45 * ouvB) + ')'; bx.beginPath(); bx.ellipse(b.cx, b.y + d * 0.8, b.rx * 0.45, d * 0.18, 0, 0, 6.29); bx.fill(); }
+    // lèvre du bas + menton, décalés vers le bas avec des bords fondus
+    px.globalCompositeOperation = 'source-over'; px.clearRect(0, 0, W, H);
+    px.drawImage(vid, sx, sy, W, H, 0, 0, W, H);
+    px.globalCompositeOperation = 'destination-in';
+    let g = px.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.18, '#000'); g.addColorStop(0.82, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    px.fillStyle = g; px.fillRect(0, 0, W, H);
+    g = px.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#000'); g.addColorStop(0.6, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    px.fillStyle = g; px.fillRect(0, 0, W, H);
+    bx.drawImage(patch, sx, sy + d); bDessin = true;
+  }
+  requestAnimationFrame(boucheImage);
+
   $('typeAvatar').value = stocker.get('typeAvatar', 'photo');
   if (!$('typeAvatar').value) $('typeAvatar').value = 'photo';
   choisirAvatar($('typeAvatar').value);
