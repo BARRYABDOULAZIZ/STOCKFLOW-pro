@@ -210,6 +210,7 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
 
   // Avatars vidéo (vieux sage, princesse) : vidéos en boucle posées à côté de la page
   const vid = $('avatarVideo');
+  vid.addEventListener('loadeddata', () => { if (VIDEOS[$('typeAvatar').value]) { $('avatar').style.visibility = 'hidden'; journal('✅ Vidéo de l\'avatar prête'); } });
   vid.addEventListener('error', () => { journal('⚠️ Vidéo d\'avatar introuvable : retour à la photo'); vid.style.display = 'none'; $('avatar').style.visibility = 'visible'; });
 
   // ------------------------------------------------------------------
@@ -391,10 +392,12 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
     avatarAnime.activer(type === 'anime');
     if (BOUCHES[type]) vid.dataset.bouche = '1'; else delete vid.dataset.bouche;
     if (VIDEOS[type]) {
-      if (!vid.src.endsWith(VIDEOS[type])) vid.src = VIDEOS[type];
+      if (!vid.src.endsWith(VIDEOS[type])) { vid.src = VIDEOS[type]; journal('⏳ Chargement de la vidéo de l\'avatar…'); }
       vid.style.display = 'block'; vid.play().catch(() => {});
     } else { vid.pause(); vid.style.display = 'none'; }
-    $('avatar').style.visibility = type === 'photo' ? 'visible' : 'hidden';
+    // Tant que la vidéo n'est pas prête (connexion lente), on garde la photo à l'écran
+    const videoPrete = VIDEOS[type] && vid.readyState >= 2;
+    $('avatar').style.visibility = (type === 'photo' || (VIDEOS[type] && !videoPrete)) ? 'visible' : 'hidden';
   }
   // Voix conseillée pour chaque avatar (si elle existe sur ce PC)
   function voixPour(type) {
