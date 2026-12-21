@@ -71,6 +71,7 @@
 <div id="scene">
   <div id="avatar"></div>
   <video id="avatarVideo" muted loop playsinline></video>
+  <canvas id="avatarCanvas" width="720" height="1280" style="position:absolute;inset:0;display:none"></canvas>
   <div id="voile"></div>
 
   <div id="entete">
@@ -112,6 +113,9 @@
   <div id="etatTF" class="etat">TikFinity : pas connecté</div>
   <button id="btnTF">🔌 Connecter TikFinity</button>
   <div class="aide">TikFinity Desktop doit être ouvert sur ce PC et connecté à ton live.</div>
+
+  <h3>Avatar</h3>
+  <select id="typeAvatar"><option value="photo">📷 Ma photo</option><option value="anime">✨ Avatar animé (lumière dorée)</option></select>
 
   <h3>3. Voix</h3>
   <label for="voix">Voix (prends « Natural » si tu es sur Microsoft Edge)</label>
@@ -240,6 +244,152 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     });
   }
+  // ------------------------------------------------------------------
+  // Avatar animé « lumière dorée » dessiné dans la page (aucune vidéo, très léger)
+  // ------------------------------------------------------------------
+  const avatarAnime = (() => {
+    const cv = $('avatarCanvas'), ctx = cv.getContext('2d');
+    const W = 720, H = 1280, CX = 360, CY = 440, S = 150; // centre et taille de la tête
+    let actif = false, ouv = 0, cligne = 0, prochainCligne = 2, t0 = performance.now();
+    const alea = (a, b) => a + Math.random() * (b - a);
+
+    // Forme de la tête (coordonnées en unités de S)
+    function tete(c) {
+      c.beginPath(); c.moveTo(0, -1.38);
+      c.bezierCurveTo(0.64, -1.38, 1.0, -1.05, 1.0, -0.55);
+      c.bezierCurveTo(1.03, -0.15, 1.0, 0.12, 0.92, 0.36);
+      c.bezierCurveTo(0.8, 0.86, 0.38, 1.26, 0, 1.26);
+      c.bezierCurveTo(-0.38, 1.26, -0.8, 0.86, -0.92, 0.36);
+      c.bezierCurveTo(-1.0, 0.12, -1.03, -0.15, -1.0, -0.55);
+      c.bezierCurveTo(-1.0, -1.05, -0.64, -1.38, 0, -1.38); c.closePath();
+    }
+    const dansTete = (() => { const o = document.createElement('canvas').getContext('2d'); return (x, y) => { tete(o); return o.isPointInPath(x, y); }; })();
+
+    // Veines lumineuses : 3 groupes dessinés une fois, qui pulsent chacun à leur rythme
+    function eclair(lignes, x, y, ang, long, ep, prof) {
+      let pts = [[x, y]];
+      for (let i = 0; i < long; i++) {
+        ang += alea(-0.55, 0.55); const nx = x + Math.cos(ang) * 0.07, ny = y + Math.sin(ang) * 0.07;
+        if (!dansTete(nx, ny)) break;
+        pts.push([nx, ny]); x = nx; y = ny;
+        if (prof < 2 && Math.random() < 0.12) eclair(lignes, x, y, ang + alea(-1.2, 1.2), long * 0.5 | 0, ep * 0.6, prof + 1);
+      }
+      if (pts.length > 1) lignes.push({ pts, ep });
+    }
+    const groupes = [0, 1, 2].map(() => {
+      const g = document.createElement('canvas'); g.width = 2.4 * S; g.height = 2.9 * S;
+      const c = g.getContext('2d'); c.lineCap = 'round'; c.lineJoin = 'round';
+      const lignes = [];
+      for (let i = 0; i < 4; i++) { let x, y; do { x = alea(-0.9, 0.9); y = alea(-1.25, 1.15); } while (!dansTete(x, y)); eclair(lignes, x, y, alea(0, 6.28), 14 + (Math.random() * 16 | 0), 1, 0); }
+      const trace = (col, larg, flou) => {
+        c.strokeStyle = col; c.shadowColor = 'rgba(255,180,40,.9)'; c.shadowBlur = flou;
+        lignes.forEach(l => { c.lineWidth = larg * l.ep; c.beginPath(); l.pts.forEach(([x, y], i) => { const px = 1.2 * S + x * S, py = 1.45 * S + y * S; i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); });
+      };
+      trace('rgba(255,190,60,.55)', 6, 14); trace('rgba(255,246,210,.95)', 2.2, 6);
+      return { g, phase: alea(0, 6.28), vit: alea(0.6, 1.3) };
+    });
+
+    // Étoiles et poussières dorées
+    const etoiles = Array.from({ length: 170 }, () => ({ x: alea(0, W), y: alea(0, H), r: alea(0.4, 1.8), p: alea(0, 6.28), v: alea(0.5, 2) }));
+    const poussieres = Array.from({ length: 55 }, () => ({ x: alea(0, W), y: alea(0, H), r: alea(1, 3), v: alea(8, 28), p: alea(0, 6.28) }));
+
+    function oeil(x, y, t, parle) {
+      const h = Math.max(0.08, 1 - cligne);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 0.34 * S);
+      g.addColorStop(0, 'rgba(255,255,240,1)'); g.addColorStop(0.18, 'rgba(255,230,140,.95)');
+      g.addColorStop(0.45, 'rgba(255,180,40,' + (parle ? .5 : .35) + ')'); g.addColorStop(1, 'rgba(255,160,0,0)');
+      ctx.save(); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, 0.34 * S, 0.34 * S * (0.4 + 0.6 * h), 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.ellipse(x, y, 0.13 * S, 0.055 * S * h, 0, 0, 6.29); ctx.fill(); ctx.restore();
+    }
+
+    function image(now) {
+      if (!actif) return;
+      const t = (now - t0) / 1000, parle = $('avatar').classList.contains('parle');
+      // bouche : s'ouvre et se ferme au rythme de la parole
+      const cible = parle ? 0.35 + 0.65 * Math.abs(Math.sin(t * 9.5) * Math.sin(t * 3.7 + 1)) : 0;
+      ouv += (cible - ouv) * 0.35;
+      if (t > prochainCligne) { cligne = Math.min(1, cligne + 0.25); if (cligne >= 1) { prochainCligne = t + alea(2.5, 6); } } else cligne = Math.max(0, cligne - 0.2);
+
+      // fond : nuit étoilée
+      const fond = ctx.createRadialGradient(CX, CY, 50, CX, CY, 900);
+      fond.addColorStop(0, '#1d1530'); fond.addColorStop(0.45, '#0b0b1d'); fond.addColorStop(1, '#030308');
+      ctx.globalAlpha = 1; ctx.fillStyle = fond; ctx.fillRect(0, 0, W, H);
+      etoiles.forEach(e => { ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t * e.v + e.p)); ctx.fillStyle = '#fff'; ctx.fillRect(e.x, e.y, e.r, e.r); });
+      poussieres.forEach(p => { const y = (p.y - t * p.v) % H; const yy = y < 0 ? y + H : y; ctx.globalAlpha = 0.4 + 0.4 * Math.sin(t + p.p); ctx.fillStyle = '#ffd45a'; ctx.beginPath(); ctx.arc(p.x + Math.sin(t * 0.7 + p.p) * 12, yy, p.r, 0, 6.29); ctx.fill(); });
+      ctx.globalAlpha = 1;
+
+      // anneaux qui tournent (motifs inspirés du tissage africain)
+      [[285, 0.08, 48, '#22c55e'], [318, -0.05, 72, '#ffd45a']].forEach(([r, v, n, col], j) => {
+        ctx.save(); ctx.translate(CX, CY); ctx.rotate(t * v);
+        ctx.strokeStyle = col; ctx.globalAlpha = 0.35; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.stroke();
+        ctx.globalAlpha = 0.75; ctx.fillStyle = col;
+        for (let i = 0; i < n; i++) { const a = i / n * 6.2832; ctx.save(); ctx.rotate(a); ctx.translate(r, 0); ctx.rotate(0.785);
+          const s = (i % (j ? 6 : 4) === 0) ? 7 : 3; ctx.fillRect(-s / 2, -s / 2, s, s); ctx.restore(); }
+        ctx.restore();
+      });
+
+      // halo derrière la tête
+      const halo = ctx.createRadialGradient(CX, CY, 0.6 * S, CX, CY, 2.1 * S);
+      halo.addColorStop(0, 'rgba(255,190,60,' + (parle ? .38 : .26) + ')'); halo.addColorStop(1, 'rgba(255,190,60,0)');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(CX, CY, 2.1 * S, 0, 6.29); ctx.fill();
+
+      // tête : légère respiration et balancement
+      const resp = 1 + 0.015 * Math.sin(t * 0.9), bal = Math.sin(t * 0.45) * 0.035;
+      ctx.save(); ctx.translate(CX, CY); ctx.rotate(bal * 0.4); ctx.scale(S * resp, S * resp);
+      tete(ctx);
+      const peau = ctx.createRadialGradient(bal * 2, -0.3, 0.1, 0, 0, 1.5);
+      peau.addColorStop(0, '#8a6418'); peau.addColorStop(0.55, '#4a3209'); peau.addColorStop(1, '#140d03');
+      ctx.fillStyle = peau; ctx.fill();
+      ctx.save(); ctx.clip();
+      // relief du visage
+      ctx.fillStyle = 'rgba(0,0,0,.35)';
+      ctx.beginPath(); ctx.ellipse(-0.38 + bal, -0.12, 0.3, 0.16, 0, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0.38 + bal, -0.12, 0.3, 0.16, 0, 0, 6.29); ctx.fill();
+      ctx.restore();
+      ctx.restore();
+
+      // veines (sans le zoom de la tête pour garder la netteté)
+      groupes.forEach(gr => {
+        const p = 0.35 + 0.65 * Math.pow(Math.abs(Math.sin(t * gr.vit + gr.phase)), 2);
+        ctx.globalAlpha = Math.min(1, p * (parle ? 1.15 : 0.85));
+        ctx.save(); ctx.translate(CX, CY); ctx.rotate(bal * 0.4); ctx.scale(resp, resp);
+        ctx.drawImage(gr.g, -1.2 * S, -1.45 * S); ctx.restore();
+      });
+      ctx.globalAlpha = 1;
+
+      // traits lumineux : sourcils, nez, bouche
+      ctx.save(); ctx.translate(CX, CY); ctx.rotate(bal * 0.4); ctx.scale(resp, resp);
+      const dx = bal * S * 0.8;
+      ctx.lineCap = 'round'; ctx.shadowColor = '#ffcc55'; ctx.shadowBlur = 14;
+      ctx.strokeStyle = 'rgba(255,230,160,.75)'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(-0.62 * S + dx, -0.36 * S); ctx.quadraticCurveTo(-0.38 * S + dx, -0.5 * S, -0.14 * S + dx, -0.38 * S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0.62 * S + dx, -0.36 * S); ctx.quadraticCurveTo(0.38 * S + dx, -0.5 * S, 0.14 * S + dx, -0.38 * S); ctx.stroke();
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,230,160,.5)';
+      ctx.beginPath(); ctx.moveTo(0.02 * S + dx, -0.15 * S); ctx.quadraticCurveTo(0.1 * S + dx, 0.2 * S, 0.0 * S + dx, 0.33 * S); ctx.lineTo(-0.12 * S + dx, 0.3 * S); ctx.stroke();
+      // bouche
+      const my = 0.66 * S, mw = 0.27 * S, mh = (0.02 + 0.16 * ouv) * S;
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,236,170,.95)'; ctx.fillStyle = 'rgba(20,8,0,.9)';
+      ctx.beginPath(); ctx.moveTo(-mw + dx, my); ctx.quadraticCurveTo(dx, my - mh * 0.55, mw + dx, my);
+      ctx.quadraticCurveTo(dx, my + mh * 1.3 + 0.03 * S, -mw + dx, my); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      oeil(-0.38 * S + dx, -0.12 * S, t, parle); oeil(0.38 * S + dx, -0.12 * S, t, parle);
+      ctx.restore();
+
+      requestAnimationFrame(image);
+    }
+    return {
+      activer(oui) {
+        actif = oui; cv.style.display = oui ? 'block' : 'none';
+        $('avatar').style.visibility = oui ? 'hidden' : 'visible';
+        $('avatarVideo').style.visibility = oui ? 'hidden' : 'visible';
+        if (oui) requestAnimationFrame(image);
+      }
+    };
+  })();
+  $('typeAvatar').value = stocker.get('typeAvatar', 'photo');
+  avatarAnime.activer($('typeAvatar').value === 'anime');
+  $('typeAvatar').onchange = () => { stocker.set('typeAvatar', $('typeAvatar').value); avatarAnime.activer($('typeAvatar').value === 'anime'); };
+
   $('btnTestVoix').onclick = () => parler('Bonjour à tous ! Bienvenue sur le live de BoromBoutik. Pose ta question sur ton commerce en commentaire.');
 
   // ------------------------------------------------------------------
