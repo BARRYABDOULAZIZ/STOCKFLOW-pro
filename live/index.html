@@ -12,6 +12,7 @@
   #avatar { position:absolute; inset:0; background:url('avatar.jpg') center/cover no-repeat; transform-origin:50% 35%;
             animation:respire 7s ease-in-out infinite; }
   #avatar.parle { animation:respire 7s ease-in-out infinite, parle .38s ease-in-out infinite alternate; }
+  #avatarVideo.parle { animation:parle .38s ease-in-out infinite alternate; }
   #avatarVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; }
   @keyframes respire { 0%,100% { transform:scale(1.00); } 50% { transform:scale(1.035); } }
   @keyframes parle { from { filter:brightness(1); } to { filter:brightness(1.08); } }
@@ -115,7 +116,7 @@
   <div class="aide">TikFinity Desktop doit être ouvert sur ce PC et connecté à ton live.</div>
 
   <h3>Avatar</h3>
-  <select id="typeAvatar"><option value="photo">📷 Ma photo</option><option value="anime">✨ Avatar animé (lumière dorée)</option></select>
+  <select id="typeAvatar"><option value="photo">📷 Ma photo</option><option value="sage">🧙🏿 Le vieux sage (vidéo)</option><option value="princesse">🧜‍♀️ La princesse (vidéo)</option><option value="anime">✨ Visage doré (dessiné)</option></select>
 
   <h3>3. Voix</h3>
   <label for="voix">Voix (prends « Natural » si tu es sur Microsoft Edge)</label>
@@ -206,11 +207,9 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
   $('vitesse').oninput = () => { $('vitesseVal').textContent = $('vitesse').value; stocker.set('vitesse', $('vitesse').value); };
   document.addEventListener('keydown', (e) => { if ((e.key === 'r' || e.key === 'R') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) $('panneau').classList.toggle('cache'); });
 
-  // Avatar vidéo facultatif : un fichier avatar.mp4 posé à côté de cette page remplace la photo
+  // Avatars vidéo (vieux sage, princesse) : vidéos en boucle posées à côté de la page
   const vid = $('avatarVideo');
-  /* vidéo d'avatar facultative : avatar.mp4 à côté de la page */ fetch('avatar.mp4', { method: 'HEAD' }).then(r => { if (r.ok && /video/.test(r.headers.get('content-type') || '')) vid.src = 'avatar.mp4'; }).catch(() => {});
-  vid.addEventListener('loadeddata', () => { vid.style.display = 'block'; $('avatar').style.display = 'none'; vid.play().catch(() => {}); journal('Vidéo avatar.mp4 utilisée'); });
-  vid.addEventListener('error', () => { vid.removeAttribute('src'); });
+  vid.addEventListener('error', () => { journal('⚠️ Vidéo d\'avatar introuvable : retour à la photo'); vid.style.display = 'none'; $('avatar').style.visibility = 'visible'; });
 
   // ------------------------------------------------------------------
   // Voix (gratuite, celle du navigateur)
@@ -237,11 +236,11 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
       const u = new SpeechSynthesisUtterance(texte);
       const v = voixListe.find(x => x.name === $('voix').value); if (v) u.voice = v;
       u.lang = (v && v.lang) || 'fr-FR'; u.rate = parseFloat($('vitesse').value) || 1;
-      let fini = false; const finir = () => { if (fini) return; fini = true; $('avatar').classList.remove('parle'); resolve(); };
+      let fini = false; const finir = () => { if (fini) return; fini = true; $('avatar').classList.remove('parle'); $('avatarVideo').classList.remove('parle'); resolve(); };
       u.onend = finir; u.onerror = (ev) => { journal('🔇 Voix en erreur : ' + (ev.error || '?') + ' (connexion ? essaie une voix sans « Online »)'); finir(); };
       const relance = setInterval(() => { if (fini) clearInterval(relance); else if (speechSynthesis.paused) speechSynthesis.resume(); }, 3000);
       setTimeout(finir, 4000 + texte.length * 110); // sécurité si la voix se bloque
-      $('avatar').classList.add('parle');
+      $('avatar').classList.add('parle'); $('avatarVideo').classList.add('parle');
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     });
   }
@@ -380,16 +379,32 @@ Réponds UNIQUEMENT avec un JSON : {"ignorer": false, "langue": "fr|wo|ff|en|aut
     }
     return {
       activer(oui) {
+        if (oui === actif) return;
         actif = oui; cv.style.display = oui ? 'block' : 'none';
-        $('avatar').style.visibility = oui ? 'hidden' : 'visible';
-        $('avatarVideo').style.visibility = oui ? 'hidden' : 'visible';
         if (oui) requestAnimationFrame(image);
       }
     };
   })();
+  const VIDEOS = { sage: 'sage.mp4', princesse: 'princesse.mp4' };
+  function choisirAvatar(type) {
+    avatarAnime.activer(type === 'anime');
+    if (VIDEOS[type]) {
+      if (!vid.src.endsWith(VIDEOS[type])) vid.src = VIDEOS[type];
+      vid.style.display = 'block'; vid.play().catch(() => {});
+    } else { vid.pause(); vid.style.display = 'none'; }
+    $('avatar').style.visibility = type === 'photo' ? 'visible' : 'hidden';
+  }
+  // Voix conseillée pour chaque avatar (si elle existe sur ce PC)
+  function voixPour(type) {
+    const nom = type === 'princesse' ? /Denise|Vivienne|Eloise|Hortense|Julie/i : /Henri|Remy|Paul/i;
+    const enLigne = voixListe.filter(v => nom.test(v.name));
+    const v = enLigne.find(x => /Natural|Online/i.test(x.name)) || enLigne[0];
+    if (v) { $('voix').value = v.name; stocker.set('voix', v.name); journal('Voix choisie : ' + v.name); }
+  }
   $('typeAvatar').value = stocker.get('typeAvatar', 'photo');
-  avatarAnime.activer($('typeAvatar').value === 'anime');
-  $('typeAvatar').onchange = () => { stocker.set('typeAvatar', $('typeAvatar').value); avatarAnime.activer($('typeAvatar').value === 'anime'); };
+  if (!$('typeAvatar').value) $('typeAvatar').value = 'photo';
+  choisirAvatar($('typeAvatar').value);
+  $('typeAvatar').onchange = () => { const t = $('typeAvatar').value; stocker.set('typeAvatar', t); choisirAvatar(t); voixPour(t); };
 
   $('btnTestVoix').onclick = () => parler('Bonjour à tous ! Bienvenue sur le live de BoromBoutik. Pose ta question sur ton commerce en commentaire.');
 
